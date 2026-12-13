@@ -1,0 +1,66 @@
+---
+title: "La engañosa aceleración exponencial de la IA"
+subtitle: "Sobre cómo una aparente aceleración exponencial se basa en sucesivas mejoras sigmoidales y una mayor inversión"
+author: Álvaro Barbero Jiménez
+date: 2024-12-27
+image: media/fig-01.webp
+toc: true
+toc-title: En este artículo
+lightbox: true
+---
+
+En el [artículo anterior](../que-ha-llegado-la-agi-spoiler-no/index.qmd) comentábamos sobre la historia de la IA, los excesos de expectativas y las consecuentes decepciones. Hoy vamos a analizar la supuesta evolución exponencial en capacidades de la IA.
+
+## Aceleración exponencial basada en mejoras incrementales
+
+Es innegable que en los últimos años los avances en IA se han sucedido a una velocidad vertiginosa, que se han trasladado a toda la sociedad. Esta cadena de espectaculares resultados ha cristalizado en movimientos sociales como el [aceleracionismo efectivo](https://es.wikipedia.org/wiki/Aceleracionismo_eficaz), que en resumidas cuentas pone su fe en que seguir propiciando estas mejoras exponenciales en tecnologías como la IA nos llevará a resolver problemas fundamentales de la humanidad: el cambio climático, las guerras o la pobreza.
+
+Hay muchos indicadores que revelan cómo la calidad de vida de las personas ha mejorado sustancialmente en los últimos dos siglos, guardando esto una fuerte relación con el desarrollo científico y tecnológico:
+
+-   La [esperanza media de vida ha pasado de los ~30 años a los ~75 años](https://ourworldindata.org/grapher/life-expectancy).
+-   La [mortalidad infantil se ha reducido del 30% a menos del 1%](https://ourworldindata.org/grapher/child-mortality), y la [mortalidad maternal durante el parto del 0.9% al 0.005%](https://ourworldindata.org/grapher/maternal-mortality?tab=chart&country=FIN~DEU~IRL~JPN~MYS~NLD).
+-   La [insuficiencia de alimentos en países desarrollados se ha reducido del 34.75% al 12.9%](https://ourworldindata.org/grapher/prevalence-of-undernourishment-in-developing-countries-since-1970) (aunque siguen existiendo [muchas zonas del mundo con graves problemas](https://ourworldindata.org/grapher/prevalence-of-undernourishment?tab=map)).
+-   Se ha incrementado significativamente la eficiencia (producción / hectáreas) en el cultivo de alimentos básicos como el [arroz](https://ourworldindata.org/explorers/crop-yields?hideControls=false&Crop=Rice&Metric=Actual+yield&country=IND~USA~ITA~GBR~NGA~LKA~BRA~PER~AGO), el [trigo](https://ourworldindata.org/explorers/crop-yields?facet=none&hideControls=false&Crop=Wheat&Metric=Actual+yield&country=IND~USA~ITA~GBR~NGA~LKA~BRA~PER~AGO) o las [patatas](https://ourworldindata.org/explorers/crop-yields?hideControls=false&Crop=Potato&Metric=Actual+yield&country=IND~USA~ITA~GBR~NGA~LKA~BRA~PER~AGO).
+-   La [pobreza extrema (menos de 2.15\$/día) se ha reducido del 75% al 10%](https://ourworldindata.org/grapher/share-of-population-living-in-extreme-poverty-cost-of-basic-needs).
+-   Y también ha habido mejoras en [muchas otras métricas](https://ourworldindata.org/a-history-of-global-living-conditions) como el nivel educativo o la tasa de vacunación frente a enfermedades.
+
+No obstante, la mejora en todos estos índices no implica la erradicación total de los problemas subyacentes. Y además, sostener estas mejoras en calidad de vida también ha requerido un [aumento en la producción de energía](https://ourworldindata.org/grapher/electricity-production-by-source).
+
+Cuando uno es un observador externo al desarrollo de algunas tecnologías ciertamente puede observarse un crecimiento exponencial en sus capacidades. Un caso típico es el de la [”Ley” de Moore](https://es.wikipedia.org/wiki/Ley_de_Moore), enunciada por Gordon E. Moore en 1965, la cual pronosticaba que el número de transistores de los microprocesadores se duplicarían cada 2 años. El señor Moore no se equivocó: 60 años después su “ley” se sigue cumpliendo.
+
+![Evolución en los parámetros técnicos de los microprocesadores durante los últimos 50 años. Nótese el eje Y exponencial. [Karl Rupp](https://github.com/karlrupp/microprocessor-trend-data?tab=readme-ov-file).](media/fig-02.png)
+
+Pero si analizamos un poco el detalle la gráfica anterior nos daremos cuenta de algo peculiar, y es que algunas características de los microprocesadores han saturado, y otras han aparecido recientemente. En torno a 2005 la velocidad en MHz de los procesadores se estancó, y las mejoras en rendimiento monohilo empezaron a amortiguarse. Por otro lado, surgió una nueva tendencia de aumentar el número de núcleos de cada procesador. O sea, que aunque nuestros microprocesadores siguen mejorando, ahora lo hacen empleando estrategias de cálculo en paralelo que antes no existían. Aunque a nivel global la mejora sigue siendo exponencial, esto ha requerido de cambios de paradigma y nuevas tecnologías. Y esto sin tener en cuenta los detalles de todas las optimizaciones y mejoras diferenciales que se incluyen en cada nueva generación de microprocesadores.
+
+Esta misma regla aplica a todas las tecnologías, y en particular al desarrollo de la IA: aunque a nivel macro pueda apreciarse una mejora exponencial en la tecnología, al aumentar el nivel de zoom observamos que esta mejora exponencial es el efecto multiplicativo de múltiples innovaciones y cambios de paradigma, cada uno de ellos con un impacto limitado. De hecho, mi intuición es que cada uno de estos pasos de mejora sigue una forma sigmoidal: los avances son costosos y lentos al inicio, para después despegar y conseguir mejoras significativas en poco tiempo, y finalmente saturarse y ofrecer solo mejoras marginales a alto coste. Esta idea no es nueva: ya hace años leí una tesis similar de la mano del [profesor Manuel Alfonseca](https://divulciencia.blogspot.com/2021/06/los-limites-de-la-tecnologia.html). No obstante, difiero en sus ideas en que creo que el efecto **multiplicativo** de muchas mejoras sigmoidales nos lleva a una mejora global exponencial.
+
+Podemos ver todo esto en el siguiente ejemplo: supongamos que a lo largo del tiempo se desarrollan una serie de mejoras sucesivas, cada una de ellas pudiendo aumentar la eficiencia de un proceso al doble, y estas mejoras siguen una relación sigmoidal entre el tiempo invertido en ellas y la eficiencia conseguida:
+
+![Sucesivas mejoras sigmoidales a lo largo del tiempo. [Elaboración propia](https://colab.research.google.com/drive/1g6-Bgrfb0IhZF40_AaJCltFiPmgBth4A?usp=sharing)](media/fig-03.png)
+
+Si todas estas mejoras pueden aplicarse sin fricciones al proceso que estamos optimizando su efecto su multiplica, y al considerar el rendimiento conjunto observamos una aceleración exponencial:
+
+![Aceleración exponencial como resultado del efecto multiplicativo de mejoras sigmoidales sucesivas. Nótese el eje Y logarítmico. [Elaboración propia](https://colab.research.google.com/drive/1g6-Bgrfb0IhZF40_AaJCltFiPmgBth4A?usp=sharing).](media/fig-04.png)
+
+El resultado es que tras haber introducido 10 innovaciones que doblaban la eficiencia del proceso nos encontramos con un proceso 1024 veces más eficiente. Y al haber ocurrido estas de manera solapada en el tiempo, el efecto macro es una aceleración exponencial. No obstante, no debemos perder de vista que esta aceleración no es el resultado de una única mejora que se retroalimenta, sino de una sucesión de mejoras pequeñas, cada una de las cuales requiere de inversión, nuevas ideas y un consumo mayor de energía. De hecho, ya en 2020 un [análisis de investigadores de Stanford](https://web.stanford.edu/~chadj/IdeaPF.pdf) señalaba que la ley de Moore se está cumpliendo a costa de cada vez mayores costes en investigación: los nuevos desarrollos requieren 18 veces más investigadores que en 1970. Esto a su vez conlleva que la eficiencia de los esfuerzos de investigación para encontrar nuevas ideas ha venido disminuyendo.
+
+![Crecimiento en productividad respecto a los factores de producción (TFP growth) VS número efectivo de investigadores (gasto en personal cualificado, deflactado). [Bloom et al](https://web.stanford.edu/~chadj/IdeaPF.pdf), comentado previamente por [Alfonseca](https://divulciencia.blogspot.com/2019/11/ley-de-moore.html).](media/fig-05.png)
+
+El campo de la IA y los LLMs no es ajeno a esta evolución: es evidente que los desarrollos e innovaciones se han acelerado, pero la inversión también ha crecido muy significativamente en los últimos años:
+
+![Inversión en Inteligencia Artificial a lo largo de los años. [Our World in Data](https://ourworldindata.org/ai-investments).](media/fig-06.png)
+
+## ¿Por qué esto es importante?
+
+Cabría argumentar que todo esto está muy bien, pero que si el efecto neto es un crecimiento exponencial, entonces los aceleracionistas tienen razón. Pero comprender los fenómenos subyacentes que crean esta aceleración nos permite detectar los puntos flacos en esta evolución:
+
+-   El crecimiento exponencial requiere de innovaciones constantes, cada una de ellas con saturación rápida. Desconocemos cuántas de estas innovaciones son posibles, y si es que se agotarán en algún momento.
+-   Incluso si no se agotan, el coste en recursos de cada innovación es superior a la anterior.
+
+Es por ello que creer en una evolución exponencial infinita parece una postura demasiado optimista. Lo razonable en la situación actual es creer que la IA seguirá mejorando, sí, pero a costa de mayores inversiones. Y sin la garantía de que mejore hasta alcanzarnos o sobrepasarnos.
+
+En el siguiente y último artículo de la serie analizaremos concretamente los resultados presentados por el modelo o3:
+
+-   [Análisis de o3](../analisis-de-o3/index.qmd)
+
+\*Imágenes de apoyo creadas con el modelo [FLUX.1 Schnell](https://huggingface.co/spaces/black-forest-labs/FLUX.1-schnell).

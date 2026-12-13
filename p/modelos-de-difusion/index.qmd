@@ -1,0 +1,335 @@
+---
+title: "Modelos de difusión"
+subtitle: "Una revisión a los fundamentos de la tecnología detrás de las IAs de generación de imágenes y vídeos"
+author: Álvaro Barbero Jiménez
+date: 2024-11-03
+image: media/fig-01.png
+toc: true
+toc-title: En este artículo
+lightbox: true
+---
+
+![“Darkness Dawning”, [creación propia](https://www.deviantart.com/albarji/art/Darkness-Dawning-937866263) usando Stable Diffusion y Mixture of Diffusers](media/fig-01.png)
+
+En los últimos años hemos tenido una explosión de Inteligencias Artificiales que son capaces de generar imágenes en base a una descripción en texto. Aunque al principio bastante limitadas, hoy día son capaces de crear incluso imágenes fotorrealistas bastante convincentes. Pero, ¿cómo es esto posible? ¿Cómo funcionan estos sistemas?
+
+La tecnología base a estos sistemas de IA son los **procesos de difusión**. En este artículo vamos a revisar sus principios básicos, los cuales nos permitirán **generar datos sintéticos** de cualquier clase.
+
+## Repartiendo galletas
+
+![](media/fig-02.png)
+
+Comencemos con un pequeño ejercicio que nos ayude a entender los conceptos que vamos a manejar. Supongamos que tenemos dos perros muy majos, que se han portado muy bien y a los que queremos dar un premio. Sin embargo, andamos un poco escasos y contamos con un única galleta a modo de premio. Teniendo en cuenta que solo podemos entregar la galleta a uno de los dos perros, ¿cuál sería una forma justa de decidir quién se la lleva?
+
+![](media/fig-03.png)
+
+$$
+p(x_1) = 1 / 2 \quad  \quad  \quad p(x_2) = 1 / 2
+$$
+
+Dado que ambos perros son igualmente merecedores del premio, una forma sencilla de determinar quién se lleva la galleta es tirar una moneda al aire y con eso tomar la decisión: cara para el perro marrón, y cruz para el perro negro. De esta forma la distribución de la galleta es igual de probable para ambos perros.
+
+### 6 perros
+
+![](media/fig-04.png)
+
+Poniéndolo un poco más difícil, digamos que estamos ahora en la situación de repartir una galleta entre 6 perros, y de nuevo debemos hacerlo de forma equitativa. En este caso no es suficiente con una moneda, pero podemos lanzar un dado al aire y elegir así qué perro es el afortunado.
+
+![](media/fig-05.png)
+
+$$
+p(x_1) = 1 / 6 \quad p(x_2) = 1 / 6 \quad
+p(x_3) = 1 / 6 \quad   p(x_4) = 1 / 6 \quad
+p(x_5) = 1 / 6 \quad  p(x_6) = 1 / 6
+$$
+
+Este nuevo sistema que hemos ideado también es justo, ya que todos los perros tienen la misma probabilidad de ganar el premio, 1/6.
+
+### 20 perros
+
+![](media/fig-06.png)
+
+¡Pero siguen llegando más perros! Y ya son 20. Aquí los adeptos a los juegos de rol ya habrán intuido cuál es la solución, puesto que podemos hacer uso de un dado de 20 caras para elegir qué perro se lleva su galleta.
+
+![](media/fig-07.png)
+
+$$
+p(x_1) = 1 / 20 \quad p(x_2) = 1 / 20 \quad
+... \quad  p(x_{19}) = 1 / 20 \quad p(x_{20}) = 1 / 20
+$$
+
+De este modo conseguimos una vez más que todos los perros tengan la misma probabilidad de conseguir la galleta.
+
+### Perros VIP
+
+![](media/fig-08.png)
+
+Pero amigos, ¡la vida no siempre da las mismas oportunidades! En esta ocasión contamos con dos perros, uno de los cuales se ha portado especialmente bien. En esta situación creemos que el perro estrella ⭐ debería tener el doble de oportunidades de conseguir la galleta. ¿Cómo podemos ahora realizar la asignación galletera?
+
+Aquí no nos salva ningún dado, por muy fans del rol que seamos… o al menos no si lo utilizamos de la manera habitual. Porque podemos emplear un dado estándar de 6 caras y realizar la siguiente asignación:
+
+![](media/fig-09.png)
+
+$$
+p(\star) = 4 / 6 = 2 / 3  \quad\quad p(\emptyset) = 2 / 6 = 1 / 3
+$$
+
+Esto es, si el resultado del dado es un número del 1 al 4 le daremos la galleta al perro  ⭐, mientras que con un resultado de 5 o 6 el ganador será el perro que no ha hecho méritos. Con esta asignación es fácil comprobar que, tal y como queríamos, el perro ⭐ tiene el doble de posibilidades de resultar premiado.
+
+## Distribuciones y muestreos
+
+![](media/fig-10.webp)
+
+Para resolver todos los casos anteriores hemos hecho uso de dos conceptos matemáticos: **distribuciones de probabilidad** y **mecanismos de muestreo** de esas distribuciones.
+
+La [distribuciones de probabilidad](https://es.wikipedia.org/wiki/Distribuci%C3%B3n_de_probabilidad) son un elemento básico de la estadística, que nos indica cómo de probable es que un evento suceda. En el caso de eventos discretos como los que tenemos aquí, una distribución puede definirse fácilmente como una lista con la probabilidad que tiene cada posible evento; eso sí, asegurándonos de que la suma total de probabilidades sea 1, para que la distribución esté bien definida.
+
+Menos conocidos pero también importantes son los mecanismos para **tomar muestras de una distribución**. Esto implica contar con algún algoritmo que genere eventos dentro de la distribución, de forma que sigan las probabilidades definidas. Generar muestras de una distribución es más complejo que definir la propia distribución, pero en los casos anteriores hemos visto cómo empleando distintos generadores aleatorios (monedas, dados) y algo de ingenio es posible hacerlo.
+
+### Muestras de distribuciones sobre conjuntos de objetos
+
+![Generando aleatoriamente un perro, gato o llama usando el “algoritmo de la bolsa”, teniendo en cuenta diferentes probabilidades para cada animal.](media/fig-11.png){width="618px"}
+
+Los primeros casos que hemos visto, donde teníamos que repartir una galleta entre varios perros, son situaciones donde crear un algoritmo de muestreo es fácil. Intuitivamente, lo único que debemos hacer es meter todos los candidatos posibles en una bolsa, “remover”, y sacar un objeto cualquiera de ella. Esto es fácil de implementar a nivel de código: basta con asignar a cada candidato un número único desde el 0 hasta N-1 (N = número de candidatos), y luego utilizar un generador de números aleatorios para crear un número entero entre 0 y N-1 que nos indique quién es el ganador.[^1]
+
+El caso más complejo tratado hasta ahora, cuando queríamos dar más probabilidades de ganar a un candidato, se puede resolver también fácilmente creando varias copias de ese candidato. Por ejemplo, en el caso de dos perros en donde queríamos que uno de ellos tuviera el doble de probabilidades de ganar (perro ⭐**)** basta con introducir 1 perro normal y 2 perros ⭐ en la bolsa.[^2]
+
+Con esto hemos visto cómo podemos modelar una distribución de probabilidad arbitraria, y cómo podemos después tomar muestras de la misma. Vamos entonces a ver cómo esto podría ayudarnos a generar imágenes.
+
+## Distribuciones sobre imágenes {#distribuciones-sobre-imagenes}
+
+![Número de imágenes indexadas por Google Images a lo largo de los años. [Photutorial](https://photutorial.com/photos-statistics/)](media/fig-12.webp)
+
+Las imágenes, una vez almacenadas en un ordenador, son un dato más. En formato bruto (sin compresión) una imagen de 1024 x 1024 píxeles se almacena como los valores de rojo, verde y azul de cada uno de sus píxeles. Si empleamos 1 byte para cada uno de esos colores, una imagen ocupará 1024 · 1024 · 3 · 1 = 3MB. Pero lo relevante de esto es que el espacio de todas las imágenes posibles con este tamaño es un espacio discreto, dado que los píxeles se expresan con valores enteros y el número de píxeles está fijo. Por tanto, se podrían generar nuevas imágenes usando el “algoritmo de la bolsa” que ya hemos visto.
+
+No obstante, hay un problema fundamental con esta aproximación, y es que para poder aplicar el algoritmo primero necesitaríamos contar con una “bolsa” que contenga todas las imágenes posibles. Podríamos invocar al dios del Big Data y lanzarnos a la épica cruzada de recopilar todas las imágenes existentes en internet… pero este empeño sería inútil porque todos los días observamos imágenes nuevas que no existían antes, por lo que nuestra información será incompleta.
+
+Podemos ponerle números a cuántas imágenes posibles hay: asumiendo de nuevo un tamaño de 1024 x 1024 píxeles con una representación de colores de 1 byte nos encontramos con que hay 256<sup>3·1024·1024 </sup> = 256<sup>3145728 </sup>=  2<sup>25165824 </sup>configuraciones posibles de esos píxeles. Esta es una cantidad astronómica: se estima que a día de hoy Google Images indexa 136 mil millones de imágenes, lo que es aproximadamente 2<sup>37</sup> imágenes, un número ridículo en comparación con la cifra anterior. De hecho, si asimilamos el espacio de todas las posibles imágenes al tamaño del Universo, la humanidad no habría explorado aún ni 1 átomo de ese espacio[^3]. Una maravillosa noticia que para los creativos, ya que nos dice que el espacio de todas las imágenes que podrían existir aún permanece prácticamente inexplorado. Pero una muy mala noticia para los matemáticos que intenten modelarlo.
+
+### Aproximando la distribución de las imágenes
+
+![](media/fig-13.webp)
+
+Dado que no podemos trabajar con la distribución de todas las imágenes porque apenas la conocemos, lo que podemos hacer es aproximarla. Y aquí es donde vienen a nuestra ayuda los modelos de aprendizaje automático, ya que lo que hacen estos modelos es aprender a replicar un fenómeno en base a un conjunto de datos limitado de ese fenómeno. De esta forma podemos identificar si un correo es spam aunque ese correo concreto no lo hayamos visto nunca, o a detectar que en una imagen aparece un gato aunque nunca hayamos visto ese gato en concreto.
+
+¿Cómo es esto posible? Básicamente, cada modelo de aprendizaje automático asume unas ciertas hipótesis sobre cómo rellenar (interpolar) el espacio que existe entre los datos proporcionados.
+
+![Formas de interpolación de diferentes modelos de aprendizaje automático, demostradas sobre una versión del dataset de clasificación binaria [Iris](https://en.wikipedia.org/wiki/Iris_flower_data_set). Gráficas generadas con [este notebook](https://colab.research.google.com/drive/1mQLKPp1BHockwfowQZtlqkWTcdybepaN?usp=sharing).](media/fig-14.png)
+
+En el caso de los modelos lineales, todo el espacio se toma como un plano con cierta inclinación: a medida que avanzamos en una dirección del espacio, el modelo devolverá un resultado cada vez más grande o más pequeño, según una proporción fija. Los árboles de decisión dividen el espacio en rectángulos, y los vecinos próximos en polígonos, mientras que las máquinas de vectores de soporte (SVMs) y las redes neuronales construyen una superficie suave (diferenciable). Es gracias a estos métodos de interpolación que podemos cubrir todo el espacio, aunque solo contemos con unos pocos datos del mismo.[^4]
+
+Por tanto, la solución para aproximar la distribución de todas las imágenes pasa por usar modelos de aprendizaje automático entrenados con las imágenes que tengamos disponibles. Pero… ¿cómo entrenamos estos modelos? Tenemos datos en forma de imágenes, pero no es evidente cómo usarlos para aprender una distribución de probabilidad. Incluso si nos las ingeniáramos para hacerlo, ¿cómo tomaríamos muestras de esa distribución? Hemos visto cómo hacerlo en distribuciones discretas, pero nuestro modelo de machine learning produciría una distribución continua.
+
+Necesitamos una pieza más: los modelos de difusión.
+
+## Procesos de difusión
+
+![](media/fig-15.png)
+
+Un proceso de difusión define cómo un dato dado va “difuminándose” poco a poco hasta convertirse en ruido totalmente aleatorio. Se trata de una secuencia de pasos que parte de un dato original (x₀), al que paso por paso se le va añadiendo ruido aleatorio según la ecuación
+
+$$
+𝑞(𝑥_𝑡|𝑥_{(𝑡−1)})=𝑁(𝑥_𝑡;\sqrt{1−𝛽_𝑡 } 𝑥_{𝑡−1},𝛽_𝑡 𝐼).
+$$
+
+Donde q(x<sub>t</sub>|x<sub>t-1</sub>) indica la distribución de probabilidad del dato en el paso de ruido t dado el dato en el paso de ruido anterior, y N(x<sub>t</sub>;√(1-β<sub>t</sub>) x<sub>t-1</sub>, β<sub>t</sub> I) indica que x<sub>t </sub>sigue una distribución de probabilidad gaussiana con media √(1-β<sub>t</sub>) x<sub>t-1 </sub>y matriz de covarianzas β<sub>t</sub> I. β<sub>t </sub>es un parámetro que regula la intensidad del ruido que se añade en el paso t del proceso de difusión, e I es una matriz identidad de la misma dimensión que el espacio de las x. Aunque esto pueda parecer complicado, obtener una muestra de esta distribución es muy sencillo, reduciéndose al cálculo
+
+$$
+x_t = \sqrt{1-\beta_t} x_{t-1}  + \beta_t \epsilon
+$$
+
+donde ϵ ∼ N(0,I) es un vector de números aleatorios del mismo tamaño que x<sub>t</sub>, cada uno de ellos siendo un número aleatorio tomando de una distribución normal con media 0 y varianza 1, para lo cual también [existen algoritmos de generación bien conocidos](https://es.wikipedia.org/wiki/M%C3%A9todo_de_Box-Muller).
+
+Muy bien, entonces un proceso de difusión es una forma particular de ir metiendo ruido aleatorio a un dato, ya sea una imagen o cualquier otra cosa. Pero, ¿por qué esto es interesante? La clave es que el proceso de difusión cuenta con unas propiedades de mucha utilidad, que nos van a permitir tanto modelar como tomar muestras de la distribución de la que parte el dato original.
+
+### Propiedades de los procesos de difusión
+
+![](media/fig-16.png)
+
+La propiedad más básica de un proceso de difusión ya la hemos visto, y es la que permite avanzar un paso en el proceso, añadiendo un poco de ruido al dato. Esta propiedad puede extenderse para saltar directamente desde el paso 0 del proceso hasta un paso dado t. Para ello se definen las siguientes cantidades derivadas de los parámetros de ruido:
+
+$$
+𝛼_𝑡=1−𝛽_𝑡, \quad\quad \bar 𝛼_𝑡=\prod_{i=t}^t 𝛼_𝑖
+$$
+
+La regla entonces es
+
+$$
+𝑞(𝑥_𝑡|𝑥_0 )=𝑁(𝑥_𝑡;\sqrt{\bar 𝛼_𝑡} 𝑥_0, (1−\bar 𝛼_𝑡 )𝐼)
+$$
+
+lo cual parece bastante sensato, porque lo que se está haciendo aquí es multiplicar el efecto del ruido que estaríamos aplicando en cada paso, e introducirlo todo de golpe.
+
+![](media/fig-17.png)
+
+Otra propiedad interesante es que podemos dar un paso atrás en el proceso si contamos con información sobre el dato original. En este caso las ecuaciones se complican un poco, requiriendo definir los siguientes parámetros derivados
+
+$$
+\tilde 𝜇(𝑥_𝑡,𝑥_0 )=\frac{\sqrt{\bar 𝛼_{𝑡−1} } 𝛽_𝑡}{1−\bar 𝛼_𝑡} 𝑥_0+ \frac{\sqrt{𝛼_𝑡}(1−\bar 𝛼_{𝑡−1})}{1−\bar 𝛼_𝑡 } 𝑥_𝑡,
+\quad\quad  \tilde 𝛽_𝑡=\frac{1− \bar 𝛼_{𝑡−1}}{1− \bar 𝛼_𝑡 } 𝛽_𝑡
+$$
+
+y con esto la ecuación para el paso atrás es
+
+$$
+𝑞(𝑥_{𝑡−1}|𝑥_𝑡,𝑥_0 )=𝑁(𝑥_{𝑡−1};\tilde 𝜇(𝑥_𝑡,𝑥_0), \tilde 𝛽_𝑡  𝐼).
+$$
+
+Es relevante que de nuevo todo se reduce a una distribución gaussiana, aunque tengamos que realizar cierto trabajo previo para calcular su media y la magnitud de su desviación.
+
+![](media/fig-18.png)
+
+Especialmente interesante es que se puede demostrar que, si los parámetros de ruido β<sub>t</sub> son suficientemente pequeños y el número de pasos T suficientemente grande, al final del proceso tendremos un dato x<sub>T</sub> que se distribuye como N(x<sub>T</sub>;0,I), esto es, una gaussiana con media cero y matriz de covarianzas unidad. Como ya hemos comentado, esta es una distribución muy estudiada de la cual podemos extraer muestras fácilmente. Por tanto, el proceso de difusión es capaz de llevarnos desde el espacio de la distribución que queremos modelar, p<sup>*</sup>(x), al espacio de una distribución de probabilidad conocida y de la que podemos tomar muestras fácilmente.
+
+![](media/fig-19.png)
+
+La propiedad final, y la que ya nos permite operar totalmente el proceso, es la que nos permite **invertir el proceso**, retrocediendo un paso sin conocer el dato original. La ecuación que corresponde a este paso toma la forma
+
+$$
+𝑝(𝑥_{𝑡−1}|𝑥_𝑡  )=𝑁(𝑥_{𝑡−1};𝜇(𝑥_𝑡,𝑡),\Sigma(𝑥_𝑡,𝑡))
+$$
+
+donde de nuevo tenemos una distribución gaussiana. Lo particular de esta ecuación es que la media y la matriz de covarianzas a utilizar no son parámetros fijos que podamos precalcular, sino que son funciones que dependen tanto del dato actual x<sub>t </sub>como del paso t en el que nos encontramos. ¿Por qué pasa esto? Es un efecto derivado de que no conocemos la distribución original p<sup>*</sup>(x). Tomar un dato cualquiera y meterle ruido hasta que quede irreconocible es fácil, pero partir de un dato con ruido y “limpiarlo” hasta recuperar el dato original es imposible si no sabemos nada sobre ese dato. Necesitamos información extra, algo que nos diga cómo son los datos de la distribución original.
+
+## Modelos de difusión
+
+![](media/fig-20.png){width="576px"}
+
+En este punto es donde cerramos el círculo y unimos los modelos de aprendizaje automático con la teoría de los procesos de difusión: vamos a aprender en base a datos cómo realizar el paso inverso del proceso de difusión.
+
+Las [primeras propuestas de modelos de difusión](https://arxiv.org/abs/1503.03585) consistían en crear un modelo de aprendizaje automático capaz de predecir las medias y covarianzas necesarias para realizar el paso inverso de difusión. De esta forma somos capaces de aprender funciones μ<sub>θ</sub>(x<sub>t</sub>,t) y Σ<sub>θ</sub>(x<sub>t</sub>,t) que, tomando como entrada el dato en el punto actual del proceso x<sub>t </sub>y el punto en el que estamos en el proceso t, nos devuelvan las medias y covarianzas a aplicar para dar un paso atrás en el proceso. θ son los parámetros del modelo de aprendizaje automático, que iremos aprendiendo para que la inversión del proceso sea lo más fidedigna posible.
+
+¿Cómo se realiza ese aprendizaje? Dado que todo el proceso de difusión es probabilístico, una forma de aprender es ajustar los parámetros θ de manera que, partiendo de una distribución de datos x<sub>T</sub> que sean ruido puro, al aplicar el proceso inverso acabemos llegando a una distribución tal que se maximice la verosimilitud de los datos de entrenamiento que tenemos disponibles. O dicho de otra manera, que con alta probabilidad se generen datos como los que tenemos para aprender. Esto se formaliza en la siguiente función objetivo:
+
+$$
+\max_{\theta} E_{x_0 \sim p^*(x)} \left[p_{\theta}(x_0) \right] = \max_{\theta} E_{x_0 \sim p^*(x)} \left[p(x_T) \prod_{t=1}^T p_{\theta}(x_{t-1} | x_t) \right]
+$$
+
+que no es sino el producto de las probabilidades de cada paso del proceso inverso, partiendo del dato generado como ruido puro p(x<sub>T</sub>) y aplicando cada paso del proceso inverso p<sub>θ</sub>(x<sub>t-1</sub>|x<sub>t</sub>) = N(x<sub>t-1</sub>; μ<sub>θ</sub>(x<sub>t</sub>,t), Σ<sub>θ</sub>(x<sub>t</sub>,t)) hasta llegar a un dato x<sub>0</sub> de la distribución que queremos modelar.
+
+Este problema de optimización puede resolverse empleando técnicas provenientes del mundo de los modelos bayesianos, en concreto la técnica [ELBO](https://en.wikipedia.org/wiki/Evidence_lower_bound). No obstante, se ha comprobado que existe una forma alternativa, más directa y práctica, de realizar este aprendizaje.
+
+### Aprendiendo en base al ruido
+
+![](media/fig-21.webp)
+
+Si analizamos la regla del proceso de difusión que saltaba varios pasos en el proceso partiendo del dato original, podemos extraer algunas conclusiones interesantes. La regla era
+
+$$
+𝑞(𝑥_𝑡|𝑥_0 )=𝑁(𝑥_𝑡;\sqrt{\bar 𝛼_𝑡} 𝑥_0, (1−\bar 𝛼_𝑡 )𝐼)
+$$
+
+Como ya hicimos en el caso de la regla de un paso hacia adelante, podemos obtener una muestra de esta distribución con la siguiente expresión
+
+$$
+x_t = \sqrt{\bar 𝛼_𝑡}  x_0 + (1−\bar 𝛼_𝑡 ) \epsilon
+$$
+
+donde ϵ ∼ N(0,I), de nuevo una muestra de una gaussiana con media 0 y matriz de covarianzas unitaria. Esta ecuación es interesante, porque pone en relación el dato en un cierto paso del proceso (x<sub>t</sub>), el dato original (x<sub>0</sub>) y ruido aleatorio ϵ. Podemos representar esta ecuación visualmente de la siguiente forma:
+
+![](media/fig-22.png)
+
+Lo que se propone sobre esta ecuación es que nuestro modelo de aprendizaje automático no trate de aprender medias y covarianzas del proceso inverso, sino que trate de **aprender el ruido** ϵ que existe en un dato, en base al dato contaminado con ruido (x<sub>t</sub>) y el punto del proceso en el que nos encontramos (t): ϵ<sub>θ</sub>(x<sub>t</sub>, t). De esta forma la función objetivo del aprendizaje queda simplificada a
+
+$$
+\min_{\theta} 𝐸_{𝑡 \sim [1,𝑇],𝑥_0 \sim p^* (𝑥),𝜖 \sim 𝑁(0,𝐼)} [||𝜖−𝜖_𝜃 \left( \sqrt{\bar \alpha_t} 𝑥_0+\sqrt{1− \bar 𝛼_𝑡} 𝜖,𝑡 \right)||^2]
+$$
+
+O sea, buscamos los parámetros θ tales que minimizen la diferencia entre el ruido que se ha introducido en un dato (ϵ) y el ruido que nuestro modelo cree que existe en el dato corrompido por ruido (x<sub>t</sub>), este último expresado según la ecuación anterior. Esta minimización debe hacerse para todos los posibles pasos del proceso (t∼\[1,T\]), datos de entrenamiento disponibles (x<sub>0</sub>∼p<sup>*</sup>(x)), y posibles ruidos (ϵ∼N(0,I)). Con esta idea resulta el siguiente algoritmo de entrenamiento para un modelo que aprenda mediante descenso por gradiente (como una red neuronal):
+
+![Algoritmo de entrenamiento de un modelo de difusión mediante el aprendizaje del ruido. [Ho et al - Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239)](media/fig-23.png){width="558px"}
+
+Tras este aprendizaje tendremos disponible un modelo de machine learning que, dado un dato ruidoso x<sub>t</sub>, será capaz de decirnos cuál es la componente de ruido ϵ de ese dato. Ya solo nos queda ver cómo usar este modelo para realizar todo el proceso de generación.
+
+### Algoritmo de muestreo
+
+Ahora que tenemos un modelo que nos dice cuál es la componente de ruido de un dato, podríamos volver a aplicar la ecuación del proceso en varios pasos, y reorganizar sus términos para que quede de la siguiente manera:
+
+$$
+𝑥_0=\frac{1}{\sqrt{\bar 𝛼_𝑡}} \left(𝑥_𝑡  − \sqrt{1−\bar 𝛼_𝑡} 𝜖_𝜃 (𝑥_𝑡,𝑡) \right)
+$$
+
+De esta forma estaríamos usando el modelo de aprendizaje automático para saber cuánto ruido hay en el dato, y eliminándolo para recuperar el dato original. Si hacemos esto con un dato que sea ruido puro, x<sub>T</sub>∼N(0, I), deberíamos ser capaces de generar un dato limpio de la distribución original.
+
+Sin embargo, esto no funciona bien. ¿Cuál es el motivo? Pensemos: estamos intentando dar un salto directamente desde un dato completamente aleatorio a un dato que siga nuestra distribución de probabilidad objetivo. Este nivel de limpieza de ruido es absurdamente difícil, puesto que el modelo de machine learning no tiene absolutamente ninguna pista sobre el dato original, ya que ha quedado totalmente diluido por el proceso de difusión, y lo único que le damos para trabajar es ruido puro. Por tanto el modelo va a tener unos niveles de error muy altos en sus predicciones sobre el ruido.
+
+Una estrategia mucho más efectiva es realizar este proceso en varios saltos. En su forma más “bruta”, esto implica desandar el proceso de difusión paso a paso.
+
+![](media/fig-24.png)
+
+En este esquema, generar un dato nuevo de nuestra distribución objetivo consiste en partir de un dato completamente aleatorio x<sub>T</sub>∼N(0, I) e ir inviertiendo cada paso del proceso hasta llegar a un dato x<sub>0</sub> que debería tomar la forma de una muestra de la distribución deseada. Ya teníamos una regla del proceso de difusión que nos permitía dar esos pasos hacia atrás, pero esta se definía en términos de un modelo que predijera medias y covarianzas, cosa que nuestro modelo de predicción del ruido no hace. Pero sí podemos hacer uso de otra regla: la que dado un dato ruidoso (x<sub>t</sub>) y el dato original (x<sub>0</sub>) nos permitía dar un paso atrás en el proceso:
+
+$$
+\tilde 𝜇(𝑥_𝑡,𝑥_0 )=\frac{\sqrt{\bar 𝛼_{𝑡−1} } 𝛽_𝑡}{1−\bar 𝛼_𝑡} 𝑥_0+ \frac{\sqrt{𝛼_𝑡}(1−\bar 𝛼_{𝑡−1})}{1−\bar 𝛼_𝑡 } 𝑥_𝑡,
+\quad\quad  \tilde 𝛽_𝑡=\frac{1− \bar 𝛼_{𝑡−1}}{1− \bar 𝛼_𝑡 } 𝛽_𝑡
+$$
+
+$$
+𝑞(𝑥_{𝑡−1}|𝑥_𝑡,𝑥_0 )=𝑁(𝑥_{𝑡−1};\tilde 𝜇(𝑥_𝑡,𝑥_0), \tilde 𝛽_𝑡  𝐼).
+$$
+
+No conocemos el dato original x<sub>0</sub>, pero sí podemos obtener una aproximación usando el modelo de predicción de ruido a través de la ecuación que abría esta sección. Mezclando estas ecuaciones y simplificando términos tenemos que podemos tomar una muestra de x<sub>t-1</sub> con:
+
+$$
+𝑥_{𝑡−1}\sim\frac{1}{\sqrt{\bar 𝛼_𝑡}} \left(𝑥_𝑡− \frac{1−𝛼_𝑡}{ \sqrt{1−\bar 𝛼_𝑡}} 𝜖_𝜃 (𝑥_𝑡,𝑡) \right)+\sqrt{\frac{1−\bar 𝛼_{𝑡−1}}{1− \bar 𝛼_𝑡 } 𝛽_𝑡 }⋅𝑁(0, 𝐼)
+$$
+
+Aplicando este proceso paso a paso obtenemos el algoritmo popularmente conocido con el nombre del paper que lo presentó: [Denoising Diffusion Probabilistic Models (DDPM)](https://arxiv.org/abs/2006.11239).
+
+![Algoritmo de muestreo DDPM. El término σ<sub>t</sub> se refiere a la expresión que multiplica a N(0,I) en la ecuación anterior.](media/fig-25.png){width="528px"}
+
+Y con esto ya lo tenemos todo: podemos aprender a generar muestras de una distribución solo conocida a partir de una muestra limitada de datos. El proceso de difusión nos da las herramientas teóricas para generar nuevas muestras, mientras que el modelo de aprendizaje automático nos ayuda a modelar de forma aproximada todo el espacio de esa distribución.[^5]
+
+## Y ahora un ejemplo práctico
+
+![](media/fig-26.webp)
+
+Dado que en mi caso me resulta más fácil entender cómo funciona algo si lo puedo construir yo mismo, he estado trabajando en [un notebook que implementa los algoritmos aquí presentados](https://colab.research.google.com/drive/1E8eslK710TFKnwqHM7jPYbwcJMhzWmjA?usp=sharing). El código completo está ahí disponible para los más curiosos, de modo que aquí contaré los puntos fundamentales.
+
+Vamos a intentar crear un modelo de difusión para generar muestras de una distribución básica y fácil de visualizar, pero que presente cierto desafío. Para ello vamos a utilizar el famoso dataset [Swiss Roll](https://scikit-learn.org/dev/modules/generated/sklearn.datasets.make_swiss_roll.html), pero proyectándolo a dos dimensiones, lo cual nos genera el siguiente patrón en espiral.
+
+![Proyección a un plano del dataset Swiss Roll. Junji Ito estaría orgulloso.](media/fig-27.png)
+
+A continuación podemos comprobar si el proceso de difusión efectivamente transforma estos datos con una estructura tan particular a una distribución gaussiana. Aplicando un proceso de 40 pasos con coeficientes β<sub>t </sub>escogidos según las recomendaciones de [Nichol y Dariwal](https://arxiv.org/abs/2102.09672) obtenemos la siguiente forma, que efectivamente sigue bastante el aspecto de una gaussiana de 2 dimensiones.
+
+![Muestras de la distribución original (naranja) y de la distribución tras aplicar el proceso de difusión (azul)](media/fig-28.png)
+
+Ahora vamos a crear el modelo de difusión que predice el ruido, ϵ<sub>θ</sub>(x<sub>t</sub>, t). Para ello usaremos una red neuronal sencilla, formada por varios bloques de capas densas + ReLU. La red recibe como entrada las dos variables que conforman un dato x<sub>t</sub>, así como el paso del proceso t, y devuelve la estimación del ruido ϵ<sub>t</sub>.
+
+![Arquitectura de la red neuronal utilizada para el modelo de predicción de errores](media/fig-29.png){width="546px"}
+
+Aplicando el algoritmo de aprendizaje visto, entrenamos la red durante 100 épocas usando 100K muestras de la distribución original. Una vez finalizado el proceso de entrenamiento, utilizamos el algoritmo de muestreo DDPM para generar 10K muestras nuevas de la distribución original, resultando en la siguiente forma:
+
+![Muestras de de la distribución original (azul) y de la distribución generada por el proceso de difusión (naranja).](media/fig-30.png)
+
+Si bien el resultado no es perfecto, podemos comprobar que efectivamente las muestras generadas siguen bastante decentemente la distribución original. En el siguiente vídeo vemos todo el proceso de generación, partiendo desde ruido gaussiano completamente aleatorio y aplicando los pasos de difusión de manera inversa para obtener muestras de la distribución deseada:
+
+<video controls loop playsinline preload="metadata" src="media/video-01.mp4"></video>
+
+## ¿Y dónde están las imágenes?
+
+![](media/fig-31.webp)
+
+En este artículo hemos revisado los fundamentos de los modelos de difusión, los cuales se aplican también a la generación de objetos más complejos, como son imágenes, vídeos, … pero para poder llegar a ese punto necesitaremos introducir algunos componentes adicionales:
+
+-   Modelos de aprendizaje automático que puedan predecir el ruido presente en imágenes, a nivel de cada píxel individual: U-Nets.
+-   Bases de datos de imágenes masivas.
+-   Algoritmos que permitan un proceso de muestreo más eficiente que DDPM.
+
+Si además queremos **guiar la generación**, de forma que podamos indicar mediante un texto cómo debe ser la imagen generada, tendremos que introducir también técnicas de guiado del proceso de difusión, y de procesamiento del lenguaje natural.
+
+En resumen, que en este artículo hemos dado el primer paso, pero aún nos queda camino por recorrer. ¡Esperen próximos capítulos!
+
+[^6]
+
+[^1]: En realidad generar números aleatorios en un ordenador es básicamente imposible, aunque sí podemos generar números pseudo-aletorios que comparten muchas de sus propiedades. Esto no es una tarea trivial, pero ya contamos con muchos algoritmos convenientes para ello, por ejemplo en el [módulo rand de Python](https://docs.python.org/3/library/random.html) o en la librería [NumPy](https://numpy.org/).
+
+[^2]: La cuestión se complica si los pesos de estas probabilidades no son enteros, pero tal discusión la dejaremos para otra ocasión.
+
+[^3]: Se estima que el número de átomos del universo es 10<sup>80</sup>. 1 contra 10<sup>80</sup> es una proporción mucho más pequeña que 2<sup>37 </sup>contra 2<sup>25165824</sup>.
+
+[^4]: En el ejemplo mostramos un espacio bidimensional, pero en el caso de espacios de N-dimensiones los objetos interpoladores son también versiones N-dimensionales: hiperplanos, poliedros y variedades.
+
+[^5]: Siendo estrictos, en realidad no estamos modelando directamente la distribución de probabilidad objetivo, sino la distribución del ruido que puede aparecer en diferentes pasos del proceso de difusión, lo cual es más efectivo en la práctica.
+
+[^6]: Imágenes de apoyo creadas con los modelos [FLUX.1 Schnell](https://huggingface.co/spaces/black-forest-labs/FLUX.1-schnell) y [ReV Animated](https://civitai.com/models/7371/rev-animated).

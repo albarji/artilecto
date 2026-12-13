@@ -1,0 +1,108 @@
+---
+title: "Las llamas ya no son europeas"
+subtitle: "La prohibición de usar en la Unión Europea los últimos modelos multimodales Llama ha causado revuelo. ¿Qué nos estamos perdiendo en la UE? ¿Cuáles son los motivos reales detrás de esta prohibición?"
+author: Álvaro Barbero Jiménez
+date: 2024-09-29
+image: media/fig-01.webp
+toc: true
+toc-title: En este artículo
+lightbox: true
+---
+
+Esta semana se ha liberado en open-source la nueva gama de modelos [Llama-3.2](https://huggingface.co/collections/meta-llama/llama-32-66f448ffc8c32f949b04c8cf), de Meta, la cual nos ha traído dos novedades de mucha relevancia para el mundo de la IA Generativa:
+
+-   **Modelos de lenguaje de tamaño muy reducido** (1B y 3B), pero con aprendizaje destilado en base a sus modelos hermanos de mayor tamaño. El tamaño de estos modelos permite desplegarlos en GPUs de gama baja, o incluso cuantizados en CPUs con una velocidad de respuesta razonable.
+-   **Modelos de mayor tamaño** (11B y 90B) con **capacidad de procesar tanto texto como imágenes** de entrada, lo que permite aumentar su aplicación a nuevos casos de uso. La capacidad de procesar imágenes se consigue mediante la inclusión de un nuevo adaptador de visión, que inyecta la información de las imágenes en las capas de atención de un modelo pre-entrenado Llama-3.1.
+
+Todo esto con una licencia que permite su explotación tanto en proyectos abiertos como comerciales, lo que es una buena noticia para **una gran parte** de las organizaciones o individuos que crean soluciones basadas en la IA generativa… ¿una gran parte? Sí, porque si vamos a descargar estos nuevos modelos multimodales nos encontraremos con esta nota:
+
+![Nota de acceso de [Llama-3.2-90B-Vision-Instruct](https://huggingface.co/meta-llama/Llama-3.2-90B-Vision-Instruct)](media/fig-02.png)
+
+Para todos los que hacemos nuestra actividad dentro de la Unión Europea no está permitido hacer uso de estos modelos. ¿Y cuál es el motivo?
+
+## La estrategia de IA de Meta abandona a la Unión Europea
+
+Ya hace 2 meses Meta [anunció que no publicaría futuras versiones de sus modelos multimodales Llama en la Unión Europea](https://www.theverge.com/2024/7/18/24201041/meta-multimodal-llama-ai-model-launch-eu-regulations), debido a “un entorno regulatorio impredecible”. Su jefe de IA, Yann LeCun, se hacía eco de estas declaraciones.
+
+![Fuente: [LinkedIn](https://www.linkedin.com/posts/yann-lecun_meta-wont-release-its-multimodal-llama-ai-activity-7220074024104570881-G6PT/)](media/fig-03.png)
+
+Pues bien, Meta ha cumplido con sus amenazas, limitando el acceso a toda su nueva gama de modelos Llama-3.2-Vision. Esto ha causado revuelo en la comunidad open-source de IA, dado que los modelos Llama han venido demostrando una muy alta calidad para todo tipo de tareas, acercándose incluso al rendimiento de modelos comerciales. Y aunque muchos usuarios se están tomando la situación a risa, optando por hacer uso de VPNs para ignorar esta restricción, el asunto es grave: las empresas o desarrolladores profesionales de la UE que quieran construir servicios de IA basados en open-source no podrán hacerlo con estos nuevos modelos. Y eso implica una reducción en su competitividad frente a actores extranjeros.
+
+Por supuesto, Meta es una empresa privada, y como defendí en mi anterior [artículo sobre el software libre](../comunismo-libertad-y-capitalismo/index.qmd), puede decidir cómo sacar partido a sus inversiones en nuevos modelos de IA, ya sea obteniendo provecho comercial directo o haciéndolos open-source. Pero la pregunta clave aquí es: ¿tiene razón Meta en que la regulación Europa es mala?
+
+## La legislación europea sobre la IA
+
+Los angloparlantes que no son abogados de oficio suelen preceder cualquier opinión sobre leyes con la expresión “[IANAL](https://en.wikipedia.org/wiki/IANAL)”, que en español no suena demasiado bien, pero que quiere decir “I Am Not A Lawyer” (no soy un abogado). Efectivamente, yo no soy abogado ni hablo demasiado bien el idioma “legalés” que pobla las normativas oficiales, pero puedo dar aquí una interpretación como tecnólogo de la normativa europea.
+
+La pieza legislativa fundamental es el [AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj), cuya contribución principal es la definición de unos niveles de riesgo para las aplicaciones basadas en IA:
+
+![Categorización de sistemas de IA según su nivel de riesgo. Fuente: [Parlamento Europeo](https://www.europarl.europa.eu/thinktank/en/document/EPRS_BRI(2021)698792)](media/fig-04.png)
+
+-   Las **prácticas de IA prohibidas** incluyen actividades como el uso de sistemas de IA para manipular de forma subliminal el comportamiento de las personas, explotar vulnerabilidades de ciertos grupos sociales, identificar las emociones en los lugares de trabajo o centros educativos, o la identificación biométrica en tiempo real en espacios públicos, entre otras. Es ilegal crear sistemas así en la UE.
+-   Los **sistemas de IA de riesgo alto** son aquellos que supongan un riesgo significativo de daños a la salud, la seguridad o los derechos fundamentales de las personas. También se incluyen los sistemas que hacen perfilado de personas. Las empresas que creen sistemas de este nivel deberán pasar asesorías de control.
+-   Los **sistemas de IA de riesgo de transparencia** son aquellos que interactúen con personas, o que generen contenidos, al considerarse que pueden usarse para actividades de impersonación o de engaño. Aquí entrarían sistemas de IA como los infames deep fakes, o los generadores sintéticos de contenidos. Los usuarios de estos sistemas deberán estar informados de que están interactuando con IA, y los contenidos generados por IA deberán estar así marcados.
+-   El resto de sistemas se consideran de **riesgo bajo**, y no deben cumplir ninguna normativa adicional a las ya existentes previamente.
+
+Algunos puntos de esta categorización pueden ser objeto de debate. Por ejemplo, las prácticas de IA prohibidas parecen razonables, pero existen excepciones que permiten la monitorización masiva de lugares públicos en caso de “amenazas inminentes a la seguridad”. Esto, que puede sonar lógico, también podría ser un agujero legal para justificar una monitorización permanente. Por ejemplo por considerar que la guerra de Ucrania es una amenaza para la Unión Europa. ¿Suena conspiranoico? No sería la primera vez que se limitan derechos fundamentales por razones bastante mal traídas.
+
+Sí que estoy bastante de acuerdo con la normativa aplicable a los sistemas con riesgo de transparencia, ya que creo que cada vez será más importante informar a las personas de que están dialogando con IAs y no con humanos. Igualmente pienso, y [así lo he venido haciendo desde hace años](https://www.deviantart.com/albarji), que todo el contenido generado por IAs debería estar así anunciado. Aunque puede que no siempre sea técnicamente posible marcar los propios contenidos como “generados por IA”.
+
+Donde sí aprecio cierta indefinición es en los sistemas de riesgo alto. Hasta el punto en el que conozco la normativa, no está bien definido cómo va a funcionar el proceso de control para este tipo de sistemas. Se están montando agencias de supervisión de IA en los diferentes países miembros de la UE, pero hasta donde sé de momento no hay unas guías muy definidas.
+
+### El caso especial de los modelos fundacionales
+
+![](media/fig-05.webp)
+
+Ahora bien, donde creo que está el problema fundamental es en que esta normativa crea una categoría aparte para los “**modelos de IA de uso general**”. Aquí se incluirían los modelos fundacionales de diferentes tipos, como los LLMs o los modelos de generación de imágenes. A estos modelos se les exige **documentación sobre el contenido usado** para su entrenamiento, así como establecer **políticas para cumplir con la normativa de derechos de autor**. En el caso de modelos open-source estas restricciones se relajan, dado que se entiende que benefician a la innovación europea.
+
+La puntilla viene con la consideración adicional de “**modelos de IA de uso general y riesgo sistémico**”. Se denomina así a los modelos que pueden tener un impacto negativo significativo debido a sus capacidades. ¿Qué capacidades concretamente? La ley no lo indica, pero sí que aporta una medida técnica: **cualquier modelo que haya empleado más de 10<sup>25</sup> FLOPS** (operaciones en coma flotante) para su entrenamiento **se considerará de riesgo sistémico**. Esta cifra parece algo arbitraria, pero es notorio que en Estados Unidos existe una ley análoga, la cual impone un punto de corte 10 veces más alto, en los **10<sup>26</sup>** FLOPS. Y no queda ahí la cosa: la Comisión Europea se reserva el derecho de marcar un modelo de IA como de riesgo sistémico si, aún habiendo utilizado menos FLOPS, demuestra capacidades o impacto similares a los de un modelos que sí supere este umbral.
+
+Que un modelo sea marcado como de riesgo sistémico no es baladí, pues supone que sus creadores deban **realizar de forma constante una evaluación y mitigación de los riesgos** que puedan generar estos modelos, y de **asegurar protecciones en el campo de la ciberseguridad**.
+
+A mí esto me suena un poco al típico escenario de película serie B en la que de repente una IA se vuelve mala y lo hackea todo en 5 segundos, y por eso hay que monitorizarla constantemente. Las IAs de hoy no pueden generar súbitamente nuevas capacidades, ya que se sabe que los LLMs no pueden tener capacidades fuera de las demostradas en sus datos de entrenamiento, y no parece que este paradigma vaya a cambiar en el corto plazo. Pero tener que poner en marcha estos controles lastra a las organizaciones que quieran crear estos modelos. Igualmente, las limitaciones de FLOPS son una barrera que limita el desarrollo de modelos de IA de alto potencial, como los que se están desarrollando ya en Estados Unidos o China.
+
+## De aquellos polvos, estos lodos
+
+Es importante recordar que todo este esfuerzo regulatorio de la Unión Europea parece haber venido **motivado** en parte **por actores como Sam Altman** (CEO de OpenAI), que a lo largo de 2023 estuvo haciendo una importante campaña de lobbying para fomentar la regulación gubernamental de la IA, [llegando a defender que mitigar los riesgos de la IA debía ser una prioridad mundial, al nivel de otros riesgos como las pandemias o la guerra nuclear](https://fortune.com/2023/05/30/sam-altman-ai-risk-of-extinction-pandemics-nuclear-warfare/). Fue también particularmente notorio su [tour por Europa](https://techcrunch.com/2023/05/25/sam-altman-european-tour/), en el que se entrevistó con presidentes de gobierno como Emmanuel Macron, Rishi Sunak o Pedro Sánchez; esta última visita probablemente motivada por la inminente presidencia de la UE por parte de España (de julio a diciembre de 2023).
+
+![](media/fig-06.png)
+
+Como es evidente, ningún sector empresarial suele pedir que los gobiernos regulen su actividad con nuevas leyes, ya que esto puede obligarles a pasar nuevos controles o modificar sus procesos, algo que supone **un coste extra**. Personalmente dudo mucho que el propio Sam Altman u OpenAI en general crean que la IA supone un riesgo tan grande, sobre todo teniendo en cuenta factores como que a día de hoy es una entidad principalmente orientada al lucro financiero, que decidieron abrir ChatGPT a toda la población mundial sin mucha preocupación por el fin del mundo, o que [su equipo de seguridad estuvo trabajando jornadas de 20 horas diarias para poder acelerar la salida al mercado de GPT-4o](https://twitter.com/GarrisonLovely/status/1839655744850772272), sin tener siquiera tiempo de revisar adecuadamente sus evaluaciones.
+
+¿Por qué entonces interesa a OpenAI fomentar la regulación de la IA? Un motivo probable es que **los secretos detrás de ChatGPT no son realmente tan secretos**. La huida de trabajadores de esta empresa ha sido numerosa, lo que ha llevado a que su conocimiento interno se haya diseminado. Pero es que ni siquiera de partida OpenAI tenía la exclusiva de los LLMs o las IAs generativas, sino que hay multitud de empresas tecnológicas, universidades y organismos de investigación que han creado la tecnología base para ChatGPT, y que continúan contribuyendo y expandiendo este campo. Los desarrollos en IA no son fruto de cuatro locos en un laboratorio, sino un esfuerzo global de múltiples actores, cada uno aportando su granito de arena en el conocimiento global. Esto es bueno para el avance de la ciencia y la tecnología en general, pero malo para quienes quieran monopolizar el mercado de los grandes modelos de lenguaje.
+
+¿La solución? **Poner barreras legales para limitar a la comunidad open-source y los pequeños actores**. Mientras que los costes de cumplimiento implican una reducción de beneficios para una gran tecnológica, pueden convertir en inviables los proyectos de una start-up o un centro de investigación. Algunas voces incluso propusieron el prohibir totalmente los modelos de IA open-source, argumentando el riesgo para la sociedad que estos podrían suponer. Porque claro, ¿cómo vamos a permitir que lleguen compañías como Meta u otras, y pongan a disposición de todo el mundo LLMs de grandes capacidades? Es un golpe directo contra los beneficios de empresas como OpenAI o Google.
+
+## Meta, ¿la rompedora de cadenas?
+
+![](media/fig-07.webp)
+
+Con lo argumentado hasta ahora podría parecer que Meta son “los buenos”, los que vienen a romper el sistema creado por aquellos empresarios que quieren monopolizar la IA y aquellos políticos que están dispuestos a seguirles en sus actividades de lobbying. Pero la realidad nunca es tan sencilla, y en estas situaciones suele pasar que todo el mundo es culpable de algo.
+
+Recoger información sobre otros modelos publicados puede ayudar a entender la situación. En primer lugar, **Meta ya ha liberado modelos de gran tamaño**, como [Llama-3.1-405B](http://meta-llama/Llama-3.1-405B-Instruct), para los que ha requerido cálculos del orden de 3.8·10<sup>25</sup> FLOPS, como puede leerse en su [respectivo artículo técnico](https://arxiv.org/abs/2407.21783). Esto significa que **han superado el límite establecido por la normativa para modelos de riesgo sistémico**, pero tal cosa no ha sido óbice para su publicación en abierto en la UE, por lo que Meta ya está afectada por las exigencias legales de evaluar y mitigar los riesgos de su modelo.
+
+Curiosamente, y a pesar de las exigencias de la norma acerca de aportar información sobre los datos de entrenamiento utilizados por modelos de esta clase, **Meta ha indicado poco más allá de que su modelo está entrenado con “fuentes disponibles públicamente”**. Este nivel de “transparencia” parecer ser la tónica general en este tipo de modelos: OpenAI [declara](https://cdn.openai.com/o1-system-card-20240917.pdf) que su nuevo modelo o1 aprende de “datos públicos seleccionados” y “datos propietarios de socios”, mientras que Google [indica](https://web.swipeinsight.app/posts/google-s-gemini-training-data-sources-a-deep-dive-into-tech-companies-transparency-5846) que Gemini se ha entrenado “datos públicamente accesibles”.
+
+![](media/fig-08.png)
+
+Por otro lado, resulta peculiar que mientras tenemos este drama con los modelos Llama, **recientemente se ha publicado también en abierto el modelo multimodal [Qwen2-VL](https://huggingface.co/Qwen/Qwen2-VL-72B-Instruct)**, el cual puede usarse perfectamente en la Unión Europea. Este modelo está creado por [Alibaba Cloud](https://www.alibabacloud.com), la empresa de cloud más importante de China. ¿Por qué mientras que en Meta argumentan que el entorno regulatorio de la UE es impredecible, a Alibaba Cloud no parece importarle esto?
+
+En el propio repositorio de Llama-3.2-11B-Vision un usuario planteaba la pregunta de **[exactamente](https://huggingface.co/meta-llama/Llama-3.2-11B-Vision/discussions/22)**[ ](https://huggingface.co/meta-llama/Llama-3.2-11B-Vision/discussions/22)**[por qué](https://huggingface.co/meta-llama/Llama-3.2-11B-Vision/discussions/22)** este modelo no está disponible en la UE. En la discusión que sigue a esta cuestión se sugiere que **tal vez la razón real no sea la nueva ley de IA, sino el ya asentado [Reglamento General de Protección de Datos](https://eur-lex.europa.eu/eli/reg/2016/679/oj)** (o GDPR en inglés). Esto tendría sentido si Meta ha utilizado los datos que han subido sus usuarios a Facebook o Instagram para entrenar su modelo, dado que el Reglamento obliga a que cualquier tratamiento de datos personales haya sido aprobado de manera específica y explícita por las correspondientes personas. Pero a los usuarios de estas redes sociales no se les ha pedido permiso uno a uno para entrenar Llama-3.2-11B-Vision, por lo que en principio Meta estaría incumpliendo la GDPR. No obstante, se libra de la obligación de cumplirla porque al no ofrecer el servicio asociado a tal tratamiento (el modelo) en la UE, no entraría en el alcance de aplicación territorial de la ley, según su artículo 3.
+
+## El chiste final
+
+![](media/fig-09.webp)
+
+¿Cuál es chiste de todo esto? Veamos quién gana y quién pierde en toda esta fiesta:
+
+-   **Meta sigue con éxito su campaña de marketing y de hundimiento de su competencia** (OpenAI, Google, Anthropic) liberando sus modelos como open-source, y además tiene la oportunidad de atacar a los legisladores de la UE, que ya le han hecho pagar multas en el pasado.
+-   Sin embargo, **las empresas y profesionales de la UE no pueden hacer uso legal** de los últimos modelos de Meta, reduciendo su competitividad, todo ello bajo una ley motivada por intereses de empresas no europeas.
+-   Pero al mismo tiempo, si esos profesionales tienen Facebook o Instagram, muy probablemente **sus datos personales se han utilizado** para construir ese modelo, del cual pueden sacar partido todos menos ellos mismos.
+-   Y en general, Meta estaría eludiendo cumplir la GDPR, **aprovechándose del valor de los datos personales de ciudadanos de la UE, pero para beneficio exclusivo del resto del mundo**.
+-   Al mismo tiempo que las opciones open-source se reducen en la UE, **las empresas que facturan por el uso de modelos de IA comerciales** (OpenAI, Google) y que han motivado esta normativa **mantienen una opacidad casi total** sobre los datos utilizados y sus métodos de entrenamiento.
+
+A día de hoy Llama-3.2-Vision es solo un caso concreto de efectos negativos de esta ley, pero ya nos indica varios puntos flacos de la normativa de la UE en su conjunto. La Unión Europea no está precisamente en una posición privilegiada en el mundo de la IA, y una mala regulación puede avocarnos a ser simplemente integradores de los modelos de IA que hagan en otras regiones. Y si la IA es una tecnología “tan peligrosa” y tan crítica, **¿por qué dejamos un recurso tan valioso en manos de empresas que no responden a intereses de la Unión?**
+
+[^1]
+
+[^1]: Imáges de apoyo creadas con el modelo [FLUX.1 Schnell](https://huggingface.co/spaces/black-forest-labs/FLUX.1-schnell)

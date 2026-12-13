@@ -1,0 +1,102 @@
+---
+title: "El sabio-ignorante"
+subtitle: "¿El hombre que sabía demasiado? ¿O demasiado poco?"
+author: Álvaro Barbero Jiménez
+date: 2024-10-18
+image: media/fig-01.webp
+toc: true
+toc-title: En este artículo
+lightbox: true
+---
+
+**Empecemos con una historia**. En concreto, una tragicomedia.
+
+Corría el año 2012, y yo me encontraba formando equipo con un amigo y compañero de estudios, ambos con nuestro título de Doctor en Ingeniería Informática recién salido del horno tras 4 años de una ingeniería superior, 2 años de un máster, y 3 años de tesis. Un total de 9 años con tremendas jornadas en las que buenamente nos podríamos haber convertido en vampiros y no nos habríamos dado cuenta: casi todos los días entrábamos a la universidad a las 8.30 y salíamos a eso de las 20.00. Pero al fin lo habíamos conseguido: éramos Ingenieros Superiores con los mejores expedientes de nuestra promoción, Doctores Cum Laude con mención Europea en aprendizaje automático, y casi de milagro que no nos hubieran dado también el título de Másters del Universo. Así de ufanos estábamos.
+
+Y estábamos también trabajando en un proyecto puntero, optimizando y mejorando unos modelos de redes neuronales artificiales. Y aunque este tema no estaba estrictamente relacionado con nuestras tesis, allí nos lanzamos a aplicar todo nuestro conocimiento y saber hacer. Fue una tarea desafiante: en aquella época no existía Tensorflow ni PyTorch. Así que todo el desarrollo se hacía de forma muy manual, diseñando la arquitectura de la red, calculando a mano las derivadas de cada capa, y llevando luego esto a código C de bajo nivel.
+
+Encontramos y corregimos bugs en el código original, creamos herramientas para comprobar la corrección de los gradientes de la red, añadimos técnicas de regularización y parada anticipada para reducir el sobreajuste… Y por el lado de la eficiencia tampoco nos quedamos cortos. Integramos [librerías en Fortran](https://www.netlib.org/blas/) para mejorar el cálculo de operaciones con matrices, consiguiendo así acelerar muy sustancialmente la velocidad de entrenamiento de la red.
+
+![Ejemplo de juguete en el que se muestra la diferencia de velocidad de cálculo al realizar una multiplicación de matrices en código C implementado de forma básica, o empleando las librerías especializadas [BLAS](https://www.netlib.org/blas/) y [ATLAS](https://math-atlas.sourceforge.net/), en función del número de procesadores utilizados.](media/fig-02.png)
+
+Nos metimos también a optimizar los tipos de datos empleados, utilizando floats de 32 bits para los parámetros y la mayoría de los cálculos, pero manteniendo los acumuladores en floats de 64 bits para evitar desbordamientos, reduciendo así el consumo de memoria a prácticamente la mitad[^1]. También nos fuimos a Barcelona para asistir a un curso intensivo de programación en CUDA, adquirimos un servidor de GPUs y adaptamos el código para hacer uso de estas tarjetas, mejorando el rendimiento aún más si cabe.
+
+**Fue entonces**. Cuando nuestra “obra magna” estaba en su máximo apogeo. **Entonces llegó**.
+
+## El mazazo de la realidad
+
+![](media/fig-03.webp)
+
+Una nueva persona se incorporó al equipo con una beca, trayendo ideas frescas consigo, y afrontó el mismo problema que llevábamos todo este tiempo optimizando, pero con una técnica que nunca habíamos probado: [árboles de decisión](https://es.wikipedia.org/wiki/%C3%81rbol_de_decisi%C3%B3n). Usando un paquete en R que ya implementaba estos modelos, en poco tiempo construyó un ensemble con mucho tino y consiguió unos resultados espectaculares. Tanto, que **tuvimos que cambiar totalmente el rumbo del proyecto y abandonar las redes neuronales en las que tanto habíamos trabajado**.
+
+Ese fue **el mazazo**: tras tanto título, tanto conocimiento y tanta experiencia, alguien recién llegado demostró que se podían conseguir mejores resultados de manera mucho más sencilla. Os podéis imaginar la cara de tontos que se nos quedó.
+
+¿Cuál es la moraleja de esta historia? Que tuvimos un tremendo fallo de visión. Llevábamos tanto tiempo enfrascados en los temas que conocíamos, que tendíamos a ignorar las otras posibilidades que existían, incluso dentro de nuestro propio campo.
+
+Tras tanto estudio éramos unos sabios. Pero unos sabios ignorantes.
+
+## Ortega y Gasset sobre los “sabios-ignorantes”
+
+![](media/fig-04.jpeg)
+
+En 1930 el filósofo español [José Ortega y Gasset](https://es.wikipedia.org/wiki/Jos%C3%A9_Ortega_y_Gasset) nos dejó en su obra [La rebelión de las masas](https://es.wikipedia.org/wiki/La_rebeli%C3%B3n_de_las_masas) unas reflexiones extremadamente certeras sobre la figura que él bautizó como **sabio-ignorante**. En primer lugar nos describe los **conocimientos** de estos personajes:
+
+> Es un hombre que, de todo lo que hay que saber para ser un personaje discreto, **conoce sólo una ciencia determinada**, y aun de esa ciencia sólo conoce bien la pequeña porción en que él es active investigador. Llega a proclamar como una virtud el no enterarse de cuanto quede fuera del angosto paisaje que especialmente cultiva.
+
+Ortega y Gasset también nos explica cómo es posible que los antiguos hombres de ciencia del renacimiento, que estaban versados en múltiples materias, hayan llegado a este nivel de reduccionismo, y que aún así la ciencia y la técnica hayan seguido avanzando:
+
+> Para los efectos de innumerables investigaciones es posible dividir la ciencia en pequeños segmentos, encerrarse en uno y desentenderse de los demás. La firmeza y exactitud de los métodos permiten esta transitoria y práctica desarticulación del saber. Se trabaja con uno de esos métodos como con una máquina, y ni siquiera es forzoso, para obtener abundantes resultados, poseer ideas rigorosas sobre el sentido y fundamento de ellos. Así, **la mayor parte de los científicos empujan el progreso general de la ciencia encerrados en la celdilla de su laboratorio**, como la abeja en la de su panal o como el pachón de asador en su cajón.
+
+**El campo concreto de la Inteligencia Artificial es un ejemplo clarísimo** de esto: hoy día contamos con ejércitos de personas que pueden preparar datos y entrenar modelos de aprendizaje automático, sin que tengan por qué tener conocimiento de cómo funcionan realmente esos modelos. O incluso que puedan publicar artículos de investigación aún con conocimientos superficiales. Creo que esto en sí no es inherentemente malo, ya que permite una gran extensión de estas técnicas a todo tipo de ámbitos. Y que la ciencia se pueda compartimentar también es una virtud, ya que los campos científicos hoy son tan vastos e insondables que ningún ser humano podría abarcarlos todos. Por tanto, es esa fragmentación y desarticulación la que nos permite continuar avanzando en nuestros conocimientos como especie.
+
+No obstante a esto, sí que **debemos estar precavidos** ante lo siguiente:
+
+> Pero esto crea una casta de hombres sobremanera extraños. El investigador que ha descubierto un nuevo hecho de la naturaleza tiene por fuerza que sentir una impresión de dominio y seguridad en su persona. Con cierta aparente justicia, se considerará como «un hombre que sabe». Y, en efecto, en él se da un pedazo de algo que junto con otros pedazos no existentes en él constituyen verdaderamente el saber. \[…\] **El especialista «sabe» muy bien su mínimo rincón de universo; pero ignora de raíz todo el resto**.
+
+Finalmente, el filósofo nos advierte de las **nefastas consecuencias** que puede acarrear no ser consciente de que este conocimiento, aunque en apariencia amplio, es tremendamente reducido:
+
+> Porque antes los hombres podían dividirse, sencillamente, en sabios e ignorantes, en más o menos sabios y más o menos ignorantes. Pero el especialista no puede ser subsumido bajo ninguna de esas dos categorías. No es sabio, porque ignora formalmente cuanto no entra en su especialidad; pero tampoco es un ignorante, porque es «un hombre de ciencia» y conoce muy bien su porciúncula de universo. **Habremos de decir que es un sabio-ignorante, cosa sobremanera grave, pues significa que es un señor el cual se comportará en todas las cuestiones que ignora no como un ignorante, sino con toda la petulancia de quien en su cuestión especial es un sabio**.
+>
+> Y, en efecto, este es el comportamiento del especialista. En política, en arte, en los usos sociales, en las otras ciencias tomará posiciones de primitivo, de ignorantísimo; pero las tomará con energía y suficiencia, **sin admitir -y esto es lo paradójico- especialistas de esas cosas**.
+
+Basta observar cualquier tertulia televisiva para detectar instantáneamente a muchos de estos individuos. Quiero creer que en la anécdota que he relatado antes no llegamos a este nivel de petulancia, pero también creo haber cometido este y otros errores de juicio precisamente por la confianza que otorga conocer muy bien un campo minúsculo de la realidad, mientras que realmente ignoraba de todo lo demás a la par que lo consideraba poco importante.
+
+Pero creo que en esta situación en el pecado está la penitencia, pues también me ha tocado sufrir a unos cuantos sabios ignorantes. Hemos llegado a una época en la que la tecnología es tan accesible que personas con todo tipo de trasfondos pueden hacer uso de ellas. Como comentaba, el caso de la IA en particular a día de hoy es especialmente significativo, pues **absolutamente cualquiera puede interactuar con sistemas como ChatGPT** y sacarle provecho para su campo de especialidad, entronándose ya a sí mismo como “experto en IA”.
+
+Redes como **LinkedIn y su tendencia al autobombo agravan esta situación**. He tenido alumnos que tras superar a duras penas un curso y con una capacidad muy limitada de programar, rápidamente se asignaban en esta red el título de “experto en Big Data / Data Science / Inteligencia Artificial” o la palabreja que estuviera de moda en aquel momento. Y también proyectos de consultoría donde alguno de los involucrados, contando una formación somera en el tema, se sentía con total autoridad para despreciar la opinión de profesionales con muchos más años de experiencia real.
+
+Al contrario que en los tiempos de Ortega y Gasset, los sabios ignorantes ya han permeado en todas las capas de la sociedad.
+
+## ¿Cómo hemos llegado a esta situación?
+
+![The Illustrated Guide to a PhD (condensed version). [Open Culture](https://www.openculture.com/2017/06/the-illustrated-guide-to-a-phd-12-simple-pictures-that-will-put-the-daunting-degree-into-perspective.html)](media/fig-05.jpeg)
+
+Pecaría flagrantemente de sabio ignorante si ahora pretendiera dar una explicación social e histórica a este fenómeno. Así que me limitaré a exponer un factor del que sí conozco algo.
+
+El profesor [Matt Might](https://matt.might.net/articles/phd-school-in-pictures/) publicó hace unos años su “**guía ilustrada a un doctorado**”, la cual se volvió muy famosa en círculos académicos, y que reproduzco en la imagen superior en forma condensada. Es una visualización muy reveladora, que nos muestra cómo durante nuestros años de educación primaria y secundaria vamos aprendiendo acerca de distintas facetas del conocimiento, pero al pasar a la universidad empezamos a especializarnos en un campo concreto. Y **cuanto más avanzamos en la carrera académica**, más nos adentramos en ese campo y **más específico se vuelve nuestro conocimiento** dentro del mismo. Hasta que llegamos el límite del conocimiento humano, y en ese punto nuestra tesis doctoral trata de empujar esa frontera y moverla un poco más allá.
+
+La clave es que no conviene perder la visión general. Sí, con nuestro tremendo esfuerzo individual hemos aumentado la ciencia humana. Pero en el contexto general de las cosas, es tan solo una contribución milimétrica a nuestro campo. **Un gran paso para un hombre, pero un pequeño paso para la humanidad**. Y tampoco podemos olvidar que hay una infinidad de campos de los que solo sabemos lo más básico o nada.
+
+![Porcentaje de la población estadounidense con un graduado en educación secundaria o superior (azul), y con un graduado universitario o superior (negro). [Statista](https://www.statista.com/statistics/184260/educational-attainment-in-the-us/)](media/fig-06.png)
+
+Obviamente no todo el mundo hace un doctorado ni es necesario que lo haga. Pero sí estamos en una época única en la historia, en la que **el porcentaje de la población que tiene una carrera universitaria**, o incluso un máster, **es mucho más grande que en épocas pasadas**. Podemos comprobarlo en la gráfica superior, donde se observa que en los últimos 60 años en Estados Unidos se ha pasado de un 7.7% de la población con titulación universitaria a un 37.5%. No he encontrado datos similares en España, pero sospecho de una evolución similar.
+
+Muchas veces hemos oído el lema de “**somos la generación más formada de la historia**”, lo cual parece ser cierto a la vista de los datos. Pero, ¿tal vez no será ese el problema? ¿**No nos habremos convertido todos en sabios ignorantes**, creyendo que nuestra titulación y conocimiento debería ser suficientes para se nos abran todas las puertas del éxito?
+
+## ¿Y cómo nos volvemos sabios-sabios?
+
+![Here to help. [xkcd](https://xkcd.com/1831/)](media/fig-07.png)
+
+Pues ni idea. Dada la complejidad actual del mundo, tal vez sea imposible. Pero también tal vez no estaría mal intentar ir en esa dirección.
+
+El problema del sabio-ignorante no es su conocimiento especializado, sino la soberbia que se destila de él. Siendo la soberbia uno de los [siete pecados capitales](https://es.wikipedia.org/wiki/Pecados_capitales), su contrapartida se encuentra en la virtud de la **humildad**. Pero esta es una virtud extraña, puesto que uno podría declarar de sí mismo “soy paciente” o “soy diligente”, y tal vez sea cierto. Pero en el momento que declara “soy humilde” ya ha dejado de serlo.
+
+El [origen de la palabra](https://es.wikipedia.org/wiki/Humildad) “humildad” es “humus” en latín, lo cual significa “suelo” o “tierra”, ya que se entendía que alguien que trabajara la tierra era necesariamente más humilde que un aristócrata. Pero de esta lectura me gusta más la interpretación de “tener los pies en el suelo”, o incluso de **“tirarse al barro”**. Porque es francamente difícil ser humilde cuando nos movemos por campos que ya conocemos muy bien y donde todo lo hacemos con facilidad y podemos destacar. Pero el momento en el que vamos a un campo extraño y nos toca hacer a nosotros el trabajo es cuando nos damos cuenta de que no es tan fácil, que resulta penoso, y que caemos en errores básicos una y otra vez.
+
+Así que la moraleja de esta historia, al menos para mí, es que **es conveniente no dejar de tocar el barro**. Y mientras estamos ahí enfangados, no está de más mantener los ojos y los oídos abiertos, y escuchar lo que otros tengan que decir: puede que también sean unos sabios-ignorantes, pero es seguro que de algo sabrán más que nosotros.
+
+[^2]
+
+[^1]: Más información sobre tipos de datos, en [este artículo](../el-formato-de-datos-bfloat16/index.qmd).
+
+[^2]: Imágenes de acompañamiento creadas con el modelo [FLUX.1 Schnell](https://huggingface.co/spaces/black-forest-labs/FLUX.1-schnell).

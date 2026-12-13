@@ -1,0 +1,119 @@
+---
+title: "Comunismo, libertad y capitalismo del software"
+subtitle: "MIT, Apache, BSD, GPL, .... sobre las diferencias licencias de software y cómo impactan en el mundo del desarrollo"
+author: Álvaro Barbero Jiménez
+date: 2024-09-21
+image: media/fig-01.webp
+toc: true
+toc-title: En este artículo
+lightbox: true
+---
+
+Las ocasiones en las que he hablado del mundo del software open-source con profesionales de campos lejanos a esta materia, estos suelen mostrarse atónitos. **¿Que los informáticos trabajan gratis? ¿Por qué?**
+
+El efecto es aún más pronunciado si entro a cifras sobre la comunidad open-source en su totalidad. Existen [más de 100 millones de desarrolladores registrados en GitHub,](https://github.blog/news-insights/company-news/100-million-developers-and-counting/) la comunidad open-source más grande del mundo. Si preferimos un análisis económico, un reciente estudio de la [Harvard Business School](https://www.hbs.edu/ris/Publication%20Files/24-038_51f8444f-502c-4139-8bf2-56eb4b65c58a.pdf) concluye que si todo el software open-source desapareciera y tuviera que ser recreado desde 0, esto supondría un coste de **4.150 millones de dólares**. Pero no se queda ahí la cosa: si el propio movimiento open-source dejara completamente de existir como tal, y todas las empresas tuvieran que desarrollar internamente el software open-source que usan a día de hoy, su gasto en desarrollo se **multiplicaría por 3.5**. Acumulando este gasto extra al total de todas las empresas que hacen uso de software, el coste global ascendería hasta los **8.8 billones de dólares**.
+
+## ¿Por qué hay open-source?
+
+O sea que, **¿no solo hay informáticos que trabajan gratis, sino que hay millones de ellos y generan una actividad económica enorme?** Bueno, no es exactamente así, ya que en realidad hay muchos motivos y agentes integrando esta comunidad de desarrollo open-source, no todos ellos motivados por razones altruistas. Por mencionar algunos de ellos:
+
+**Universidades y centros de investigación**: muchas de estas entidades tienen un sistema de financiación basado en indicadores como el número de publicaciones en revistas científicas, o el número de citas que reciben esas publicaciones. Generar software open-source es un incentivo para ellas, ya que aumenta las posibilidades de conseguir más citas a sus trabajos. Y en términos fuera de lo puramente económico, el software open-source aporta garantías sobre reproducibilidad de los experimentos, una aspecto fundamental del método científico.
+
+**Empresas tecnológicas**: muchas empresas pagan a parte de sus empleados para hacer desarrollos open-source. ¿Qué ganan con ello? El motivo principal suele ser que la empresa utiliza ese software como una pieza importante dentro de su actividad, y por tanto le interesa garantizarse que el mismo está bien mantenido, que no sufre problemas de seguridad, y que además puede orientar la evolución y el desarrollo de nuevas características para que se alinee con sus objetivos.
+
+En algunos casos muy notorios, una empresa puede incluso **asentar un estándar de facto en el mercado**. En 2015 Google publicó en abierto [Tensorflow](https://www.tensorflow.org), su librería de deep learning, la cual durante varios años fue una referencia en el desarrollo e investigación de modelos punteros de machine learning. Esto garantiza que las nuevas investigaciones se realicen en este estándar y por tanto son fáciles de asimilar por la empresa, pero además permite ahorrar grandes cantidades de dinero en formación de nuevos empleados, que ya vendrán a las entrevistas de selección con conocimientos de este software.
+
+**Startups**: las startups tecnológicas que se basan en rondas de financiación también tienen mucho que ganar del open-source, puesto que a corto plazo sus posibilidades de conseguir ingresos están muy correlacionadas por las expectativas que el mercado pone sobre ellas, y publicar software open-source de éxito es una manera de llamar la atención. Tanto es así que startups como [Hugging Face](https://huggingface.co/) han conseguido un tremendo éxito sin tener aún un modelo de negocio bien asentado.
+
+**Aficionados**: entendido como desarrolladores que dedican su tiempo y talento a proyectos open-source simplemente por gusto, formación, perfeccionamiento de sus habilidades, o por la convicción de que el software debería ser libre y beneficiar así a todos. Este último grupo, aunque pudieran parecer unos idealistas, son fundamentalmente la razón por la que el movimiento open-source se inició en primera instancia.
+
+Todos estos grupos de interés contribuyen a formar un ecosistema que desde el punto global es cambiante y desorganizado, pero que al mismo tiempo es muy funcional debido a una **dinámica brutalmente darwinista**: el software que no funciona bien no se usa y cae en el olvido, mientras que el software útil gana en usuarios, parte de los cuales se convertirán en desarrolladores que lo apoyarán para mejorarlo y hacer que así sea aún más utilizado. Como la gravedad y muchas otros fenómenos de la realidad, donde hay poco tiende a desaparecer, pero donde hay mucho tiende a generarse más.
+
+## Un mapa de las dinámicas del software
+
+![Dinámicas del desarrollo del software open-source y propietario](media/fig-02.png)
+
+En el diagrama de arriba presento una visión general de las dinámicas que existen tanto en el mundo del software open-source como del software propietario (con **copyright)**. Un factor clave es que no todo el software open-source es similar, y cabe diferenciar dos grandes grupos: el software open-source **permisivo**, y el software open-source con **copyleft**. Vamos a analizar en detalle cada uno de ellos.
+
+### Software con copyright (capitalismo)
+
+![](media/fig-03.webp)
+
+Aquí hay pocas sorpresas, ya que es el modelo más similar a otros servicios profesionales: una empresa contrata a un grupo de desarrolladores para crear un producto o servicio basado en software, y los usuarios de ese software pagan por su propiedad o uso. Esto es, estamos hablando de un **sistema capitalista**.
+
+Ciertamente el software es un activo un tanto especial, ya que una vez creado puede multiplicarse con coste virtualmente 0, y su distribución a través de canales digitales también es extraordinariamente barata; esto es a diferencia de otros bienes como los automóviles o las patatas.
+
+También debe tenerse en cuenta que en la época actual un software suele requerir de actualizaciones y correcciones durante todo su periodo de vida, incluso si el software en sí no sufre de errores. Esto supone unos costes de mantenimiento no tan diferentes a los que pueda tener un vehículo.
+
+### Software con copyleft (comunismo)
+
+![](media/fig-04.png){width="535px"}
+
+El **[copyleft](https://es.wikipedia.org/wiki/Copyleft)** nace como la versión inversa del copyright: los desarrolladores ejercen su derechos de autor para imponer una serie de restricciones legales sobre el software que crean, no para asegurarse una rentabilidad económica, sino para **garantizar que ese software es y siempre será de uso libre**. Este tipo de software, que yo jocosamente suelo denominar **software comunista**, tiene una serie de implicaciones muy severas respecto a su uso.
+
+Detrás del copyleft existe la visión filosófica de que **todo el software debería ser libre**. Este objetivo es encomiable, pero pongamos la siguiente situación:
+
+-   Yo dedico mi tiempo, talento y esfuerzo en desarrollar un software que publico como open-source, porque creo que puede ayudar a otras personas.
+-   Sin embargo, pasado un tiempo no puedo seguir dedicando esfuerzos a este proyecto, y dejo de mantenerlo y actualizarlo.
+-   Dado que el software es valioso pero poco usable por estar mal mantenido, otro desarrollador decide aprovechar la oportunidad y crear un producto comercial en base a este software. Este desarrollador se lucra con las ventas de ese producto, el cual eclipsa el software original, ya que no se ha mantenido actualizado.
+
+Como resultado, aunque el software original sigue siendo libre, este ha quedado obsoleto; mientras tanto el software comercial derivado de él está cubriendo la misma necesidad, pero los usuarios se ven obligados a pagar por ello. Como resultado, **los usuarios han perdido libertad**.
+
+La solución que propone el copyleft es que **toda obra derivada de un software copyleft también debe serlo**. Con esto se garantiza el derecho de los usuarios a seguir empleando el software de forma gratuita. Licencias de software como la GNU GPL o la Affero GPL sientan las bases legales de estas garantías.
+
+El movimiento copyleft fue iniciado por **[Richard Stallman](https://es.wikipedia.org/wiki/Richard_Stallman)**, al cual tuve la oportunidad de conocer en [una ponencia que impartió en la Universidad Autónoma de Madrid](https://vimeo.com/56630053) en el año 2012. Lo cierto es que el espectáculo fue un tanto esperpéntico: Stallman se presentó media hora tarde en su propia charla porque le trajeron en un carro tirado por una bicicleta, desde el que prodigaba las bondades del open-sorce con un megáfono. Cuando al fin llegó, al subirse al escenario lo primero que hizo fue quitarse los zapatos, rascarse el trasero, y una vez hecho esto ya se dirigió al público, sin disculparse por su retraso de ninguna manera.
+
+Dejando aparte estas excentricidades, Stallman impartió una charla íntegramente en español donde defendió el movimiento copyleft, y el software de valor que ha permitido generar, como **[GNU Linux](https://es.wikipedia.org/wiki/GNU/Linux)**. También incidió en su filosofía de que todo el software debería ser libre, y que nadie debería cobrar dinero a cambio de software.
+
+Recuerdo claramente que entre el público había dos hombres de traje con aspecto de consultores, los cuales preguntaron a Stallman qué forma de ganarse la vida proponía para los desarrolladores si todo el software fuera libre. A esto Stallman contestó que los desarrolladores podrían recibir dinero de empresas para mantener y mejorar ese software siempre y cuando se mantuviera la libertad en los nuevos desarrollos, lo cual fue una visión muy acertada de la realidad actual. Pero por tanto, la mayoría de desarrolladores actuales no tendrían ingresos de las actividades de desarrollo, por lo que “**tendrían que irse a trabajar a McDonalds u otro sitio**”. Ante esta respuesta los dos consultores se levantaron y se fueron. Probablemente no estaban dispuestos a perder su trabajo, lo cual es comprensible.
+
+Por cierto, al final de la charla Stallman vendía [ñus](https://es.wikipedia.org/wiki/Connochaetes) de peluche para financiar sus actividades, en referencia a la mascota de GNU.
+
+### Software permisivo (liberalismo)
+
+![](media/fig-05.webp)
+
+Aunque la filosofía del copyleft es la que permitió que el movimient open-source existiera, su propia restricción de que toda obra derivada sea también copyleft acaba limitando su uso. **Las empresas o particulares que intenten hacer negocio creando productos o soluciones software no pueden emplear software copyleft para ello**, dado que entonces tendrían que liberar también el software creado y perderían la ventaja competitiva que han ganado a través de su inversión en desarrollo.
+
+Es por ello que en los últimos años se han vuelto populares una serie de **licencias de software open-source permisivo** (MIT, Apache 2.0, BSD, …) que imponen restricciones mínimas a sus usuarios, las cuales suelen ser:
+
+-   **El software se entrega “tal cual está”**, sin garantías para el usuario. Esto es, el creador del software se exime de responsabilidades sobre el uso que le den los usuarios finales al mismo.
+-   Si se redistribuye este software, o partes sustanciales del mismo, debe ir **acompañado del texto de su licencia**. Esta restricción ayuda a mantener la característica libre del software.
+
+Estas restricciones son muy razonables, y permiten mucha libertad a los usuarios sin perjudicar al autor original por el uso que estos le den. La libertad de los usuarios es tal, ¡que incluso podrían vender copias de ese software! Precisamente lo que Stallman pretendía evitar con el copyleft. ¿Cómo puede entonces garantizarse que el software seguirá siendo de uso libre? ¿Quién va a apoyar esta clase de licenciamiento?
+
+Pues lo cierto es que a **día de hoy** **este tipo de licencias son las más utilizadas**, hasta el punto de que han desbancado a las licencias copyleft:
+
+![Uso de licencias copyleft y permisivas a lo largo de los años. Fuente: [Statista](https://www.statista.com/statistics/1245665/worldwide-permissive-copyleft-open-source-licenses/)](media/fig-06.png)
+
+En mi opinión, hay dos fenómenos que han producido este efecto. El primero es que, a diferencia de hace años, **el software open-source es más conocido que nunca**, y los equipos de desarrollo están acostumbrados a usarlo. Aunque las licencias permisivas permiten vender software open-source, sería muy raro que alguien lo comprara cuando es muy fácil encontrar su versión abierta gracias a comunidades como GitHub.
+
+El otro motivo es que **las licencias permisivas son las que potencian más el uso del software**, y enriquecen más a la comunidad. Si un desarrollador decide liberar su software en lugar de venderlo, lo habitual es que quiera obtener la máxima exposición por ello, o que lo use el número máximo de usuarios posibles. Dado que las licencias copyleft imposibilitan el uso comercial, la alternativa permisiva abarca un público más amplio y por tanto puede ser más atractiva.
+
+## Conclusión
+
+![](media/fig-07.webp)
+
+El propio camino recorrido en el artículo creo que lo deja claro, pero mi opinión es que en la época actual **las licencias permisivas son las más adecuadas para el software open-source**. Lo creo porque en el contexto actual son las que maximizan la libertad tanto de usuarios como de desarrolladores.
+
+Por supuesto, siempre habrá desarrolladores que no quieran que nadie se lucre de su trabajo, lo cual es legítimo, y para ello siguen existiendo las licencias copyleft. En lo personal, yo siempre he utilizado licencias permisivas para el software que he liberado. Como resultado, tengo la certeza de que una startup utilizó uno de mis paquetes software ([proxTV](https://github.com/albarji/proxTV)) para crear su prototipo de producto. Y también albergo la sospecha de que alguna otra empresa pueda haber utilizado otras de mis creaciones ([Mixture of Diffusers](https://github.com/albarji/mixture-of-diffusers)).
+
+¿Se están aprovechando estas empresas de mi trabajo? Se podría pensar que sí, pero… estas son las reglas del juego, que yo mismo he decidido aceptar. Mis objetivos al liberar esos paquetes de software eran tanto ganar notoriedad como que otra gente pudiera usarlos. Y creo que ambos objetivos se han cumplido: pude publicar varios artículos de investigación sobre el software desarrollado, lo que me ha ayudado en mi carrera investigadora, pero además mucha gente ha utilizado o creado obras derivadas de ese software, por lo que han podido sacar partido de mi trabajo. Por tanto, el hacer este software permisivo ha cumplido su función. Y para ganarme las habichuelas ya tengo mi trabajo normal.
+
+## Anexo: la piratería
+
+![](media/fig-08.webp)
+
+Al lector atento no se le habrá escapado que en el diagrama central de este artículo hay una flecha que conecta el software con copyright con el usuario, sin desembolso de dinero por parte del mismo: la **piratería**. Aunque este tema sería para tratarlo en profundidad en un artículo dedicado, creo que merce la pena mencionar algunos puntos clave.
+
+En la sociedad actual está muy normalizado que cualquiera pueda descargarse y disfrutar de un programa software, videojuego, película, libro… o cualquier producto digital sin pagar nada por ello. Pero eso, en esencia, no es sino una violación de los derechos del creador de ese software.
+
+Es evidente que no es lo mismo piratear un software que robar un artículo de un supermercado. El supermercado deberá comprar de nuevo la mercancía robada, lo que implica un coste, mientras que una copia ilegítima de software no comporta coste alguno. No obstante, sí supone un lucro cesante, dado que el pirata era alguien con interés en ese software, un potencial comprador, pero que una vez ejecutado el pirateo raramente decidirá más tarde pagar por lo adquirido.
+
+Pero más allá de cuestiones económicas, **el pirateo es un asalto a la libertad del autor**. Como creador uno puede decidir libremente si su obra va a poder compartirse de manera abierta, o si prefiere un lucro por ella debido al tiempo y esfuerzo que ha invertido. Si decide esto último, el acto de piratería quebranta esta decisión, anteponiendo la libertad del usuario a la del autor.
+
+En ocasiones se justifica el acto de piratería argumentando que el software proprietario quita libertad a los usuarios, que no siempre podrán permitirse pagar ese software para su disfrute, algo muy en la línea de la filosofía copyleft. Pero creo que esta forma de pensar ignora el otro lado de la ecuación, y es que el autor tiene la libertad de escoger si su obra será de uso abierto, y si se ignora esta decisión estamos anulando su libertad. Mientras que el acto voluntario de liberar un software open-source hace que todos ganen, la piratería no es un juego de suma cero, el usuario gana pero el creador pierde. Y en muchas ocasiones este último es el que más tiene que perder: su forma de ganarse la vida.
+
+[^1]
+
+[^1]: Imáges de apoyo creadas con el modelo [FLUX.1 Schnell](https://huggingface.co/spaces/black-forest-labs/FLUX.1-schnell)

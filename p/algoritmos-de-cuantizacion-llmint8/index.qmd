@@ -1,0 +1,223 @@
+---
+title: "Algoritmos de cuantización: LLM.int8()"
+subtitle: "Revisamos las técnicas más básicas de cuantización de redes neuronales artificiales, y cómo refinando las mismas llegamos al algoritmo LLM.int8()"
+author: Álvaro Barbero Jiménez
+date: 2024-12-08
+image: media/fig-01.webp
+toc: true
+toc-title: En este artículo
+lightbox: true
+---
+
+En un [artículo anterior](../el-formato-de-datos-bfloat16/index.qmd) ya vimos que los grandes modelos de lenguaje (LLMs) pueden llegar a requerir de miles de millones de parámetros. A día de hoy un LLM “pequeño” está en el orden de los quinientos millones (0.5B) a los 3 mil millones de parámetros (3B), pero los modelos de pesos abiertos más grandes pueden llegar hasta los cientos de millones, como es el caso de [Llama-3.1-405B](https://huggingface.co/meta-llama/Llama-3.1-405B). En ese artículo también hablábamos de cómo reducir la cantidad de memoria requerida para almacenar todos esos parámetros, sin perder por ello rendimiento de forma apreciable, mediante el uso de tipos de datos especiales como bfloat16. Pero… ¿es esto suficiente para modelos tan descomunales?
+
+Hagamos unos números. Un parámetro almacenado en formato bfloat16 requiere de 16 bits, o lo que es lo mismo, 2 bytes. Para un modelo como [Llama-3.1-8B](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct), de aproximadamente 8 mil millones de parámetros, esto implica emplear unos 2 · 8 · 10<sup>9 </sup>= 16 · 10<sup>9</sup> bytes = 16 GB de memoria. Mi ordenador personal tiene una tarjeta gráfica bastante estándar (RTX 3070) con 8GB de RAM, lo que significa que me resultaría imposible correr en ella este modelo. Siempre existe la alternativa de prescindir de la GPU y utilizar las CPUs, tirando entonces de la RAM del sistema (32 GB en mi caso), pero eso haría que los tiempos de inferencia se volvieran demasiado lentos.
+
+Por supuesto, existen GPUs especialmente diseñadas para tratar con modelos de redes neuronales de gran tamaño. Por ejemplo, la [serie A100](https://www.nvidia.com/es-es/data-center/a100/) incluye tarjetas de hasta 80GB, lo cual permitiría ejecutar un modelo de tamaño 8B sin problema alguno. Pero si somos ambiciosos y queremos dar el paso a un modelo de mayor tamaño, digamos [Llama-3.1-70B](https://huggingface.co/meta-llama/Llama-3.1-70B-Instruct), pronto veremos que nuestro gozo queda en un pozo, pues necesitaremos de 140 GB de RAM, un nivel de memoria que ninguna GPU actual logra alcanzar. Si contamos con recursos económicos significativos podríamos adquirir un [servidor DGX](https://www.nvidia.com/es-es/data-center/a100/), equipado con 8 GPUs de alta gama, alcanzando así una memoria total de 640 GB. Pero ni siquiera este bicharraco podría lidiar con la hermana mayor de la familia, [Llama-3.1-405B](https://huggingface.co/meta-llama/Llama-3.1-405B), que nos requeriría de 810 GB de RAM, y por tanto de soluciones en cluster especializadas.
+
+Además, estos tamaños dificultan también la transferencia y almacenamiento en disco, aunque estos casos se pueden salvar en parte utilizando algunos algoritmos de compresión. Por ejemplo, [PyTorch](https://pytorch.org/) hace uso de la librería [pickle](https://docs.python.org/3/library/pickle.html) para guardar sus modelos, la cual a su vez emplea algunas estrategias para almacenar datos binarios de manera compacta. Pero a la hora de cargar estos modelos en la memoria de una GPU para utilizarlos esto es una mala solución, ya que la sobrecarga computacional de descomprimir los datos cada vez que es necesario usar la red impactaría muy severamente en su velocidad.
+
+Es por ello que en los últimos años se han desarrollado una serie de **algoritmos de cuantización específicos para LLMs**, que permiten comprimir aún más la forma en la que representamos los parámetros de una red neuronal. En este artículo analizaremos los algoritmos de cuantización más básicos, y terminaremos con [LLM.int8()](https://arxiv.org/abs/2208.07339), un algoritmo especialmente inteligente para reducir el coste en memoria a la mitad, mitigando todo lo posible la pérdida en precisión de la red.
+
+## Cuantización básica: absmax
+
+![](media/fig-02.webp)
+
+Una forma sencilla de cuantizar números es convertirlos a un tipo de datos entero de tamaño reducido, por ejemplo de 8 bits. Por ejemplo, si partimos de un número en coma flotante en formato bfloat16 nos estaríamos ahorrando un 50% de la memoria. El problema es, ¿cómo convertimos un número flotante a entero? No podemos hacerlo a las bravas, ya que si nuestra red neuronal incluye parámetros con valores como 12625.35, no solo perderíamos los decimales (0.35), sino que además necesitaríamos de al menos 14 bits para representar la parte entera (12625), ya que este número en binario es 11000101010001. O sea, que nuestra ambición de usar pocos bits para representar el número se frustra en cuanto encontramos un número grande en nuestra red.
+
+Para solucionar esto, la **cuantización absmax** empieza realizando una transformación de los datos para que se encuentren en el rango del tipo de datos objetivo. Por ejemplo, si queremos pasar a un formato entero de 8 bits, sabemos que este formato admite como mucho 2<sup>8 </sup>= 256 valores. Como probablemente queramos representar números negativos, podemos optar por la representación de signo y magnitud, y los valores representables sería los enteros desde el -127 hasta el 127. Este es el rango al que queremos trasladar los valores originales.
+
+Para hacer esta traslación seguimos el siguiente proceso:
+
+-   Buscar en los datos originales cuál es el valor más grande en magnitud, ya sea este positivo o negativo. Llamemos a este valor C, o constante de cuantización.
+-   Dividiremos cada dato original por C, y lo multiplicaremos por el valor más grande en magnitud del rango objetivo. Si voy a utilizar 8 bits, este valor será 127.
+
+A modo de fórmula, la cuantización sería así:
+
+$$
+C = \max_i |X^{f16}_i|
+$$
+
+$$
+X^{i8}_i = \left\lfloor \frac{127 \cdot X^{f16}_i}{C} \right\rceil
+$$
+
+donde X son los datos a cuantizar, los superíndices fp16 e i8 indican el formato de datos, y los corchetes indican un redondeo al entero más cercano.
+
+La siguiente figura muestra un ejemplo de cuantización desde números en coma flotante a números int8. En este caso C=12.35, ya que es el valor más grande de los datos originales (sin considerar signo). Por tanto para pasar a números enteros tomamos cada valor original y lo dividimos entre 12.35, redondeando el valor resultante al entero más cercano.
+
+![](media/fig-03.png)
+
+Esta operación nos asegura que los datos resultantes siempre podrán representarse en el formato de datos objetivo, en este caso 8 bits. Y por otro lado, la operación de redondeo nos garantiza que los decimales se descartan y por tanto no tendremos que almacenarlos.
+
+### Descuantización
+
+![](media/fig-04.webp)
+
+También es importante considerar la operación contraria al cuantizado: la descuantización. Esta no solo es útil para recuperar los datos en su formato original, sino que además nos sirve para medir la calidad de nuestro algoritmo de cuantización, en el sentido de cuánto error se produce al cuantizar un dato y descuantizarlo después.
+
+En el caso de la cuantización absmax la descuantización es sencilla, ya que basta con invertir las operaciones realizadas: multiplicar por C y dividir por 127.
+
+$$
+X^{f16}_i = \frac{C \cdot X^{i8}_i}{127}
+$$
+
+Para medir el error de cuantización con los valores del dibujo anterior haríamos lo siguiente:
+
+-   Valores originales: \[-9.7 , -5.76, -2.34,  0.  ,  0.92,  3.82,  8.22, 12.35\]
+-   Valores cuantizados: \[-100,  -59,  -24,    0,    9,   39,   85,  127\]
+-   Valores descuantizados: \[-9.72, -5.74, -2.33,  0,  0.88, 3.79,  8.27, 12.35\]  (redondeados a 2 cifras decimales)
+-   Errores de cuantización: \[-0.02, 0.02, 0.01, 0, -0.04, -0.03, 0.05, 0\]
+
+En este caso la cuantización absmax tiene un error medio y desviación de -0.002 ± 0.02. Dada la dispersión de los valores originales, parece un error tolerable.
+
+### Problemas con los valores anómalos (outliers)
+
+![](media/fig-05.png)
+
+La cuantización absmax es muy efectiva cuando los datos a cuantizar están uniformemente distribuidos sobre la recta real, ya que al pasarlos a enteros también estarán distribuidos de manera uniforme y aprovecharán todo el rango de valores que puede representar el tipo entero. Sin embargo, al separarnos un poco de esta situación ideal el efecto de la cuantización puede ser desastroso. Veamos el siguiente ejemplo donde uno de los valores a cuantizar toma un valor extremo de -104.32, cuando el resto de valores están muy próximos al 0. Al ser este el valor más grande (en valor absoluto), será el que se tome como la constante de cuantización C, y esto provocará que al pasar a int8 el resto de valores queden todos asignados a -1 o +1, perdiendo así las ligeras pero importantes diferencias que existían entre ellos cuando eran floats.
+
+![](media/fig-06.png)
+
+Podemos medir el error de cuantización en este caso:
+
+-   Valores originales: \[-104.32, -1.12, -0.92, 0, 0.84, 1.23\]
+-   Valores cuantizados: \[-127,   -1,   -1,    0,    1,    1\]
+-   Valores descuantizados: \[-104.32,   -0.82,   -0.82,    0.  ,    0.82,    0.82\]  (redondeados a 2 cifras decimales)
+-   Errores de cuantización: \[ 0.  ,  0.3 ,  0.1 ,  0.  , -0.02, -0.41\]
+
+La distribución de errores en este caso es de -0.05 ± 0.21, un orden de magnitud más grande que el caso anterior, y debido a ello tenemos que valores diferentes en origen ahora se han convertido en el mismo número tras cuantizarlos y decuantizarlos.
+
+Es por ello que la distribución de los datos a cuantizar es relevante para elegir un método de cuantizado que evite estas pérdidas de información. Afortunadamente, cuando hablamos de LLMs se ha comprobado que [los parámetros de un modelo tienden a seguir una distribución normal](https://arxiv.org/abs/2305.14314) tras su entrenamiento, por lo que la cuantización absmax que hemos visto debería ser efectiva en este caso.
+
+## Cómputo eficiente en int8
+
+![](media/fig-07.webp)
+
+Una ventaja adicional que tiene expresar los parámetros de un LLM en formato int8 es que, además de ahorrar espacio en RAM, también podemos realizar los cálculos de la red de manera más eficiente. Para ello debemos explotar las capacidades de cálculo que nos ofrecen las GPUs: se da la afortunada situación de que las GPUs más recientes cuentan con la capacidad de realizar operaciones en formato int8 directamente en hardware, lo que hace que sean muy eficientes. Como puede verse en la siguiente tabla, las tarjetas más modernas pueden calcular el doble de operaciones por segundo al usar datos en formato int8.
+
+![Rendimiento en cálculo según tipo de datos en tarjetas GPU [A100](https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf) y [H100](https://resources.nvidia.com/en-us-tensor-core/nvidia-tensor-core-gpu-datasheet?ncid=no-ncid). 1TFLOPS =  10<sup>12 </sup> operaciones en formato coma flotante por segundo, 1TOPS = 10<sup>12 </sup> operaciones por segundo.](media/fig-08.png){width="574px"}
+
+Recuerdo que en 2012 asistí en Barcelona a un curso intensivo sobre desarrollo de kernels CUDA para GPUs. Uno de los profesores comentaba que desarrollar un nuevo algoritmo de multiplicación de matrices que mejorara los existentes era un esfuerzo tan grande que fácilmente merecería una tesis doctoral. No exageraba; a día de hoy utilizar estas capacidades de cálculo en int8 de las GPUs es poco menos que un arte: la librería estándar [cuBLAS](https://docs.nvidia.com/cuda/cublas/index.html?highlight=gemm#cublas-t-gemm) para álgebra en GPUs no incluye una versión de la multiplicación de matrices que acepte datos en int8.
+
+La vía para hacer uso de operaciones en este formato es entonces a través de una API alternativa, [cuBLASLt](https://docs.nvidia.com/cuda/cublas/index.html?utm_source=chatgpt.com#using-the-cublaslt-api), la cual está dedicada **exclusivamente** a poder implementar versiones personalizadas del algoritmo de multiplicación de matrices. Hoy en día la multiplicación de matrices es el cimiento fundamental del ~99% de aplicaciones de IA, y por ello hay una inversión tremenda tanto en técnicas de software como de hardware para optimizarlas.
+
+Por suerte en la comunidad open-source existen héroes sin capa, como los autores de [bitsandbytes](https://github.com/bitsandbytes-foundation/bitsandbytes), los cuales han usado cuBLASLt para implementar sus propias [funciones de multiplicaciones  de matrices en formato int8](https://github.com/bitsandbytes-foundation/bitsandbytes/blob/main/csrc/kernels.cu). Gracias a ellos podemos usar nuestro modelo cuantizado a int8 para operar contra datos en ese mismo formato, y todo ello desde la comodidad de python.
+
+![Flujo de librerías entre el desarrollador de IA y el uso eficiente de su GPU.](media/fig-09.png)
+
+Así que tenemos el pack completo: no solo contamos con un algoritmo de cuantización que es capaz de reducir significativamente el tamaño de un LLM, sino que además los cálculos con ese LLM prometen ser más eficientes. Todo bien. Excepto por que funciona mal.
+
+## Problemas de cuantización en LLMs grandes
+
+Desgraciadamente, las técnicas anteriores parecen no funcionar cuando trabajamos con LLMs de cierto tamaño:
+
+![Acierto medio de LLMs de la familia OPT al abordar varias tareas en modalidad zero-shot. Una cuantización estándar a 8 bits provoca un colapso del rendimiento en modelos de 6.7B parámetros o más grandes. [Dettmers et al](https://arxiv.org/abs/2208.07339).](media/fig-10.png)
+
+[Dettmers y compañía](https://arxiv.org/abs/2208.07339) tomaron LLMs de la [familia OPT](https://huggingface.co/collections/facebook/opt-66ed00e15599f02966818844) y midieron su rendimiento a la hora de resolver varios datasets en modalidad zero-shot (prompting sin ejemplos). Cuando se emplean las versiones sin cuantizar de estos modelos (16-bit baseline) el rendimiento mejora consistentemente a medida que aumenta el tamaño del LLM, un efecto ya bien conocido en el mundo de los LLMs. Pero si se emplea una cuantización a 8 bits como absmax, el rendimiento cae en picado en cuanto los modelos empiezan a tener cierto tamaño.
+
+¿Por qué se produce esta caída en rendimiento? Los autores comprobaron que a partir de los 6.7B parámetros todas las capas transformer del modelo generan variables ocultas (features) que contienen valores que son anómalos. Estos valores pueden tomar una magnitud hasta 20 veces mayor que el resto de features que fluyen por la red, aunque representan solo un 0.1% del total de valores. Además, las features concretas que representan valores anómalos son consistentes entre las diferentes capas transformer del LLM, lo que indica que no es un fenómeno aleatorio, sino una característica aprendida y relevante.
+
+![](media/fig-11.png)
+
+Más aún, los autores comprobaron que la emergencia de estas features con valores grandes no solo dependen del tamaño del modelo, sino también de sus capacidades en modelado del lenguaje: a medida que el LLM obtiene menor perplejidad (error) en la predicción del siguiente token del texto, el número y la magnitud de estas features anómalas aumenta.
+
+![Porcentaje de capas transformer y tokens en los que aparecen features con valores anómalos, en función del número de parámetros del modelo y de la perplejidad obtenida en inferencia sobre el [corpus C4](https://github.com/google-research/text-to-text-transfer-transformer#c4). [Dettmers et al](https://arxiv.org/abs/2208.07339).](media/fig-12.png)
+
+![Mediana de los valores anómalos que aparecen en las features internas de la red (figura izquierda) y número de features anómalas (figura derecha) a medida que se reduce la perplejidad en el corpus C4. [Dettmers et al](https://arxiv.org/pdf/2208.07339).](media/fig-13.png)
+
+Los autores también comprobaron que estas features con valores anómalos son críticas en el rendimiento de la red: haciendo el experimento de anular (poner a 0) estas features durante la inferencia comprobaron que la perplejidad de validación obtenida empeoraba entre un 600% y un 1000%. Como comparación, si se anulaban el mismo número de features pero escogidas aleatoriamente solo producía un empeoramiento de perplejidad del 0.1%. Se concluye por tanto que aunque estas features tengan valores estadísticamente anómalos, no son artefactos del proceso de entrenamiento, sino que son las responsables principales del buen funcionamiento de la red.
+
+### Las features anómalas rompen la cuantización de los LLMs
+
+![](media/fig-14.webp)
+
+Una duda razonable que cabría plantearse es: ¿por qué afecta la aparición de features anómalas durante la inferencia a la cuantización que se esté usando para los parámetros del modelo? En todo momento hemos hablado de que el objetivo de la cuantización es reducir el tamaño del LLM, y eso implica cambiar el tipo de dato de sus parámetros. Como ya hemos comentado, la cuantización absmax es efectiva en estas situaciones, por lo que en principio no estaríamos perdiendo una precisión significativa al cuantizar un LLM a enteros de 8 bits. Y nadie ha hablado de cuantizar los datos que fluyen por la red, por lo que no romperíamos las features emergentes tan importantes que hemos analizado. ¿Dónde está el problema?
+
+Pues bien, y aquí está la revelación crítica: **el problema surge en el cálculo de las operaciones de la red**. Ya hemos visto que es posible realizar operaciones en GPU muy eficientes en formato int8, pero el detalle clave que no hemos comentado es que en general las GPUs solo realizan operaciones entre objetos que compartan el mismo tipo de datos. O sea, que no podemos multiplicar las matrices de nuestro modelo cuantizado contra los datos que fluyen por la red si estos no están también cuantizados. Pero ya hemos aprendido que cuantizar esos datos destruye las features de valores anómalos, las cuales son fundamentales para el funcionamiento del modelo.
+
+Una posible solución sería descuantizar los parámetros de la red al vuelo, de la siguiente forma. Supongamos que tenemos nuestra matriz X<sup>fp16</sup> de features que llega a una capa de la red con matriz de parámetros W<sup>i8</sup>. Los pasos serían:
+
+-   Descuantizar W<sup>i8</sup>, esto es, deshacer la cuantización absmax con el proceso que vimos antes para obtener una representación en formato fp16 de los parámetros: W<sup>fp16</sup>.
+-   Hacer ahora la multiplicación en formato fp16: X<sup>fp16</sup> · W<sup>fp16</sup>.
+-   Descartar de la memoria la versión descuantizada de los parámetros de la capa (W<sup>fp16</sup>), para liberar espacio.
+
+Esta estrategia logra el objetivo de mantener un uso reducido de memoria, ya que los parámetros del modelo están siempre cuantizados, y solo se descuantiza temporalmente la capa necesaria en el momento en el que va a utilizarse. Pero también ralentiza la velocidad de la red neuronal, puesto que además de la operación de matrices que ya tendríamos en un modelo sin cuantizar, debemos también descuantizar cada capa del modelo cada vez que vayamos a utilizarla.
+
+Es aquí donde llega la estrategia ganadora: el algoritmo LLM.int8().
+
+## El algoritmo LLM.int8()
+
+![](media/fig-15.webp)
+
+La cuantización que propone el algoritmo LLM.int8() se basa en identificar los valores anómalos en las matrices de features de la red, y mantener estos valores sin alterar mientras que el resto se cuantizan a enteros de 8 bits. Para ello utiliza la siguiente descomposición de la operación de multiplicación de matrices. Denotando W una matriz de parámetros de la red neuronal y X una matriz de features que están pasando por la red, tenemos:
+
+![](media/fig-16.png)
+
+Esto es, podemos descomponer la multiplicación de matrices X·W en la suma de dos multiplicaciones de matrices, una incluyendo únicamente ciertas filas de W con sus correspondientes columnas de X, y la otra con todos los demás elementos. Podemos comprobar algebraicamente que esta descomposición es válida: por ejemplo el elemento con índices (1,1) de la matriz resultado puede escribirse como:
+
+$$
+\begin{align}
+(XW)_{11} &= X_{11} W_{11} + X_{12} W_{21} + X_{13} W_{31} + X_{14} W_{41} + X_{15} W_{15}  \\
+&= (X_{11} W_{11} + X_{13} W_{31} + X_{15} W_{15}) + (X_{12} W_{21} + X_{14} W_{41}) \\
+% &= (X_{a_{1:}} W_{a_{:1}} + X_{b_{1:}} W_{b_{:1}}) \\
+&= (X_a W_a + X_b W_b)_{11}
+\end{align}
+$$
+
+Aprovechando esta descomposición, el algoritmo LLM.int8() identifica qué columnas de X corresponden a features “estándar”, y las extrae en la matriz X<sub>a</sub>, mientras que las columnas correspondientes a features con valores anómalos se pasan a X<sub>b</sub>. En paralelo, las columnas correspondientes de W se distribuyen entre W<sub>a</sub> y W<sub>b</sub>. De esta forma, el algoritmo de multiplicación es el siguiente:
+
+![Esquema del algoritmo de cuantización LLM.int8(). [Dettmers et al](https://arxiv.org/abs/2208.07339).](media/fig-17.png)
+
+-   **Entradas**: matriz de features X<sup>fp16</sup> a multiplicar por una matriz de parámetros ya cuantizados (W<sup>i8</sup>).
+-   Identificación de las columnas de X<sup>fp16 </sup>que contienen features anómalas, que serán aquellas que contengan al menos un valor que supere cierto umbral (6.0). Se divide la matriz por columnas en X<sub>a</sub><sup>fp16</sup> (features normales) y X<sub>b</sub><sup>fp16</sup> (features anómalas). La matriz X<sub>a</sub><sup>fp16</sup> se cuantiza a int8, obteniendo X<sub>a</sub><sup>i8</sup>.
+-   División de la matriz W<sup>i8</sup> por filas según la división realizada en X<sup>fp16</sup>: W<sub>a</sub><sup>i8 </sup>(filas no anómalas) y W<sub>a</sub><sup>i8</sup> (filas anómalas).
+-   Multiplicación en int8 de las matrices no anómalas (X<sub>a</sub><sup>i8</sup> · W<sub>a</sub><sup>i8</sup>), y descuantización para obtener O<sub>a</sub><sup>fp16</sup>.
+-   Multiplicación en fp16 de las matrices anómalas (X<sub>b</sub><sup>fp6</sup> · W<sub>b</sub><sup>fp16</sup>) para obtener O<sub>b</sub><sup>fp16</sup>.
+-   **Salida**: suma de resultados para obtener la salida final: O<sup>fp16</sup> = O<sub>a</sub><sup>fp16</sup> + O<sub>b</sub><sup>fp16</sup>.
+
+Aunque el algoritmo pueda parecer complejo, resulta ser muy eficiente: el número de features anómalas suele menor que 7, por lo que la inmensa mayoría de los elementos se operan en int8. Aunque sigue siendo necesario realizar operaciones extra para cuantizar X<sub>a</sub><sup>fp16</sup> y para descuantizar X<sub>a</sub><sup>i8</sup> · W<sub>a</sub><sup>i8</sup>, se ha comprobado experimentalmente que para LLMs grandes la inferencia se puede realizar a una velocidad similar a la del modelo original.
+
+![Tokens por segundo generados en una red [BLOOM-176B](https://huggingface.co/bigscience/bloom) según número de GPUs utilizadas, tamaño de batch y formato de cálculo (bfloat16 o LLM.int8()). Se comprueba que LLM.int8() consigue generar tokens a una velocidad similar a la de la red original, pero usando muchas menos GPUs. [Dettmers et al](https://arxiv.org/abs/2208.07339).](media/fig-18.png){width="529px"}
+
+### Un truco más: cuantización por vectores (vector-wise)
+
+![](media/fig-19.webp)
+
+El algoritmo LLM.int8() incluye otro elemento adicional que resulta fundamental para reducir el error de cuantización: la cuantización por vectores. En lugar de aplicar la cuantización absmax de golpe a una matriz de datos entera, se realizan N cuantizaciones de esta clase, una por cada fila (o columna) de la matriz. De este modo, cada vector de la matriz tiene su propia constante de cuantización, consiguiendo así una mejor adaptación a los valores de ese vector.
+
+En el algoritmo LLM.int8() la cuantización por vectores se usa de la siguiente forma:
+
+-   La matriz de features X<sub>a</sub> no anómalas se cuantiza por filas, obteniendo así una constante de cuantización por cada fila. Se denomina C<sub>X</sub> al vector que contiene las constantes de cuantización de X<sub>a</sub>.
+-   La matriz de parámetros de la capa que corresponde a las features no anómalas (W<sub>a</sub>) se cuantiza por columnas, obteniendo así una constante de cuantización por cada columna. Se denomina C<sub>W</sub> al vector que contiene las constantes de cuantización de W<sub>a</sub>.
+
+La ventaja de aplicar la cuantización por vectores de esta forma es que se facilita la tarea de descuantizar tras la multiplicación de matrices, ya que puede realizarse como
+
+$$
+O_a^{fp16} = \frac{X_a^{i8} · W_a^{i8} · (C_x \otimes C_W)}{127 · 127}
+$$
+
+donde ⊗ denota el [producto externo](https://en.wikipedia.org/wiki/Outer_product) de dos vectores. Esto es así porque el elemento en la fila i columna j de la matriz resultado se habrá calculando haciendo uso de la fila i de X<sub>a</sub><sup>i8 </sup>(cuantizada con el elemento i de C<sub>X</sub>) y la columna j de W<sub>a</sub><sup>i8 </sup>(cuantizada con el elemento j de C<sub>W</sub>). Dado que el resultado combina dos cuantizaciones, es necesario invertir las dos, lo cual se hará operando por C<sub>Xi</sub> / 127 y C<sub>Wj</sub> / 127. Gráficamente podemos verlo de la siguiente manera:
+
+![](media/fig-20.png){width="728px"}
+
+## ¡Cuánta cuantización!
+
+![](media/fig-21.webp)
+
+He de admitir que este artículo ha resultado más largo de lo que esperaba. Pero también la profundidad del “mundo cuantizado” ha sido mucho más grande de la que preveía. Es muy reseñable que incluso una técnica aparentemente sencilla como la cuantización a int8 requiera de conocimientos profundos de computación numérica y programación en GPU para poder realizarse de forma efectiva. Que podamos utilizarla de forma sencilla empleando librerías como [bitsandbytes](https://huggingface.co/docs/bitsandbytes) no es casualidad, sino que habla mucho del esfuerzo y el talento de sus desarrolladores, por lo que no puedo sino extenderles un merecido aplauso desde aquí 👏
+
+También como cierre aprovecho para comentar que las investigaciones en métodos de cuantización han explotado en los últimos años, consiguiendo algoritmos cada vez más efectivos en comprimir aún más los LLMs con pérdidas mínimas de rendimiento. Ya tenemos métodos estándar para [cuantizar a int4](https://arxiv.org/abs/2305.14314), o que tienen en cuenta la [distribución de los textos para minimizar las pérdidas en la cuantización](https://arxiv.org/abs/2210.17323). Incluso han aparecido métodos para entrenar redes con [operaciones de “1 bit”](https://arxiv.org/abs/2310.11453) (valor + signo). Y también son reseñables las librerías [GGML](https://github.com/ggerganov/ggml) y [llama.cpp](https://github.com/ggerganov/llama.cpp), que implementan kernels CUDA muy optimizados para modelos cuantizados.
+
+La cuantización nos abre las puertas a poder usar LLMs en hardware cada vez más reducido, ampliando así su aplicabilidad. Es por tanto un campo al que estar atentos si queremos desplegar LLMs en el mundo real, ¡sin dejarnos un dineral por el camino!
+
+## Referencias
+
+-   [A Gentle Introduction to 8-bit Matrix Multiplication for transformers at scale using Hugging Face Transformers, Accelerate and bitsandbytes](https://huggingface.co/blog/hf-bitsandbytes-integration)
+
+-   [LLM.int8() and Emergent Features](https://timdettmers.com/2022/08/17/llm-int8-and-emergent-features/)
+-   [Introduction to Weight Quantization](https://towardsdatascience.com/introduction-to-weight-quantization-2494701b9c0c)
+-   [Multiplicación de matrices mixta LLM.int8() en bitsandbytes](https://github.com/bitsandbytes-foundation/bitsandbytes/blob/31eeb60f8b533910efb7b8aaa1c70f932a5ac344/bitsandbytes/autograd/_functions.py#L285)
+-   [Capa lineal de 8 bits en bitsandbytes](https://github.com/bitsandbytes-foundation/bitsandbytes/blob/31eeb60f8b533910efb7b8aaa1c70f932a5ac344/bitsandbytes/nn/modules.py#L853)
+
+Las ilustraciones de apoyo a este artículo se realizaron con el modelo [FLUX.1 Schnell](https://huggingface.co/spaces/black-forest-labs/FLUX.1-schnell).

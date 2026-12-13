@@ -1,0 +1,38 @@
+---
+title: "¿Qué es Investigando el Artilecto?"
+pagetitle: Acerca de
+---
+
+> Artilecto = Intelecto Artificial
+>
+> [Hugo de Garis](https://en.wikipedia.org/wiki/Hugo_de_Garis)
+
+**Investigando el Artilecto** es un blog donde escribo artículos sobre temas de inteligencia artificial, programación, y otras cosas que me interesan. En cierto modo son mis notas de investigación: me gusta entender en profundidad los temas que investigo y sobre los que leo, tanto para las clases y ponencias que imparto como por interés personal. Escribir sobre ello aquí me sirve para cristalizar estas excursiones de espeleología. Dumbledore tenía su pensadero, pero como yo no soy mago sino como mucho “matemágico”, me conformo con esto.
+
+Usando este formato asumo que soy un anti-influencer: el mundo evoluciona a contenidos cada vez más cortos y descontextualizados, en forma de vídeo, fugaces y fáciles de consumir. Yo aquí traigo ladrillos en forma de texto, densos y pesados. Pero señores, no lo olviden: es con ladrillos con lo que se construyen cosas sólidas y duraderas. Escribir uno solo de estos artículos me lleva muchas horas, pero creo que me aporta mucho más que pasar esa misma cantidad de tiempo en redes sociales. Y me alegrará saber si algún lector más que pase por aquí también recibe aunque sea un fragmento de ese aporte.
+
+Todos mis artículos son abiertos y gratuitos, bajo la licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+![](https://creativecommons.org/wp-content/themes/vocabulary-theme/vocabulary/svg/cc/license_badges/big/by_nc_sa.svg)
+
+
+## Sobre el autor
+
+::: {.perfil-autor}
+![](alvaro-barbero.png){fig-alt="Álvaro Barbero Jiménez" width="120"}
+
+::: {}
+**Álvaro Barbero Jiménez**
+
+Doctor en Informática. Profesor en cursos de máster. Friki. Trabajando y cacharreando en IA desde 2005.
+
+<nav class="redes-autor" aria-label="Perfiles del autor">
+  <a href="https://www.linkedin.com/in/%C3%A1lvaro-barbero-jim%C3%A9nez-6056005/" title="LinkedIn"><img src="icons/linkedin.svg" alt="LinkedIn"></a>
+  <a href="https://x.com/albarjip" title="X"><img src="icons/x.svg" alt="X"></a>
+  <a href="https://github.com/albarji/" title="GitHub"><img src="icons/github.svg" alt="GitHub"></a>
+  <a href="https://scholar.google.es/citations?user=kUcQkpMAAAAJ&amp;hl=es" title="Google Scholar"><img src="icons/googlescholar.svg" alt="Google Scholar"></a>
+  <a href="https://www.deviantart.com/albarji" title="DeviantArt"><img src="icons/deviantart.svg" alt="DeviantArt"></a>
+  <a href="https://www.codewars.com/users/albarji" title="Codewars"><img src="icons/codewars.svg" alt="Codewars"></a>
+</nav>
+:::
+:::

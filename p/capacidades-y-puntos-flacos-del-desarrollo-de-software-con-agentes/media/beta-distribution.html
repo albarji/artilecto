@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beta distribution</title>
+  <style>
+    :root {
+      color-scheme: light;
+      color: #172033;
+      background: #fff;
+      font: 16px/1.5 system-ui, sans-serif;
+      --muted: #546176;
+      --accent: #315bd6;
+      --rule: #e3e8f0;
+    }
+    body { margin: 0; }
+    main { max-width: 46rem; margin: auto; padding: 4px 20px; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.15; }
+    p { margin: 6px 0 0; color: var(--muted); }
+    #chart { display: block; width: 100%; height: clamp(245px, 47vw, 350px); margin: 22px 0; }
+    .grid { stroke: var(--rule); }
+    .axis { stroke: #8d99aa; }
+    .tick { fill: var(--muted); font-size: 12px; }
+    .axis-label { fill: currentColor; font-size: 13px; }
+    .fill { fill: var(--accent); opacity: 0.1; }
+    .curve { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 16px 28px;
+    }
+    .slider-label { display: flex; justify-content: space-between; gap: 8px; font-size: 0.9rem; }
+    output { font-variant-numeric: tabular-nums; }
+    input[type="range"] { display: block; width: 100%; height: 32px; margin: 2px 0 0; accent-color: var(--accent); }
+    footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 0.9rem; }
+    footer p { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg id="chart" role="img" aria-label="Probability density by kata completion rate"
+         aria-describedby="beta-label" aria-live="polite"></svg>
+
+    <div class="controls">
+      <div>
+        <div class="slider-label">
+          <label for="trials">Number of trials</label>
+          <output id="trial-count" for="trials" aria-live="off">0</output>
+        </div>
+        <input id="trials" type="range" min="0" max="100" value="0">
+      </div>
+      <div>
+        <div class="slider-label">
+          <label for="completions">Number of completions</label>
+          <output id="completion-count" for="completions" aria-live="off">0</output>
+        </div>
+        <input id="completions" type="range" min="0" max="0" value="0" disabled>
+      </div>
+    </div>
+
+    <footer>
+      <p>The uniform prior starts with equal density at every rate. Each completion adds 1 to α, and each incomplete trial adds 1 to β.</p>
+    </footer>
+  </main>
+
+  <script>
+    const trials = document.getElementById('trials');
+    const completions = document.getElementById('completions');
+    const trialCount = document.getElementById('trial-count');
+    const completionCount = document.getElementById('completion-count');
+    const chart = document.getElementById('chart');
+    const formatTick = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
+
+    function betaDensity(completed, incomplete) {
+      const total = completed + incomplete;
+      // For these integer parameters, 1 / B(α, β) = (T + 1) × binomial(T, C).
+      let logNormalizer = Math.log(total + 1);
+      for (let i = 1; i <= Math.min(completed, incomplete); i++) {
+        logNormalizer += Math.log((total - i + 1) / i);
+      }
+      return rate => Math.exp(logNormalizer
+        + (completed ? completed * Math.log(rate) : 0)
+        + (incomplete ? incomplete * Math.log1p(-rate) : 0));
+    }
+
+    function draw(density, peak, label) {
+      const width = chart.clientWidth;
+      const height = chart.clientHeight;
+      const left = 64;
+      const right = width - 18;
+      const top = 34;
+      const bottom = height - 52;
+      const targetStep = peak / 4;
+      const magnitude = 10 ** Math.floor(Math.log10(targetStep));
+      const step = [1, 2, 2.5, 5, 10].find(unit => unit * magnitude >= targetStep) * magnitude;
+      const tickCount = Math.ceil(peak / step + 0.1);
+      const x = rate => left + rate * (right - left);
+      const y = value => bottom - value / (tickCount * step) * (bottom - top);
+
+      let ticks = '';
+      for (let i = 0; i <= tickCount; i++) {
+        const row = y(i * step);
+        ticks += `<line class="grid" x1="${left}" x2="${right}" y1="${row}" y2="${row}"/>
+          <text class="tick" x="${left - 8}" y="${row}" text-anchor="end" dy=".35em">${formatTick.format(i * step)}</text>`;
+      }
+      for (let i = 0; i <= 4; i++) {
+        const column = x(i / 4);
+        ticks += `<line class="axis" x1="${column}" x2="${column}" y1="${bottom}" y2="${bottom + 4}"/>
+          <text class="tick" x="${column}" y="${bottom + 19}" text-anchor="middle">${i * 25}%</text>`;
+      }
+
+      const points = [];
+      for (let i = 0; i <= 512; i++) {
+        // Sample more densely near the endpoints, where an extreme posterior can peak.
+        const rate = (1 - Math.cos(Math.PI * i / 512)) / 2;
+        points.push(`${x(rate).toFixed(2)},${y(density(rate)).toFixed(2)}`);
+      }
+      const curve = `M${points.join(' L')}`;
+      chart.innerHTML = `${ticks}
+        <text id="beta-label" class="axis-label" x="${right}" y="16" text-anchor="end">${label}</text>
+        <path class="fill" d="${curve} L${right},${bottom} L${left},${bottom} Z"/>
+        <line class="axis" x1="${left}" x2="${right}" y1="${bottom}" y2="${bottom}"/>
+        <line class="axis" x1="${left}" x2="${left}" y1="${top}" y2="${bottom}"/>
+        <path class="curve" d="${curve}"/>
+        <text class="axis-label" x="${x(0.5)}" y="${height - 5}" text-anchor="middle">Kata completion rate</text>
+        <text class="axis-label" transform="translate(13 ${(top + bottom) / 2}) rotate(-90)"
+          text-anchor="middle">Probability density</text>`;
+    }
+
+    function update() {
+      const total = trials.valueAsNumber;
+      completions.max = trials.value;
+      completions.disabled = total === 0;
+      const completed = completions.valueAsNumber;
+      const incomplete = total - completed;
+      const alpha = 1 + completed;
+      const beta = 1 + incomplete;
+      trialCount.value = total;
+      completionCount.value = completed;
+      const density = betaDensity(completed, incomplete);
+      draw(density, density(total ? completed / total : 0.5), `Beta(α=${alpha}, β=${beta})`);
+    }
+
+    console.assert(betaDensity(0, 0)(0) === 1 && betaDensity(0, 0)(1) === 1
+      && Math.abs(betaDensity(1, 1)(0.5) - 1.5) < 1e-12, 'Beta density self-check failed');
+
+    trials.addEventListener('input', update);
+    completions.addEventListener('input', update);
+    new ResizeObserver(update).observe(chart);
+    const frame = window.frameElement;
+    if (frame?.id === 'demo-beta') {
+      const main = document.querySelector('main');
+      new ResizeObserver(() => {
+        frame.style.height = Math.ceil(main.getBoundingClientRect().height) + 'px';
+      }).observe(main);
+    }
+    update();
+  </script>
+</body>
+</html>

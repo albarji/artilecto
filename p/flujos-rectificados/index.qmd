@@ -1,0 +1,377 @@
+---
+title: "Flujos rectificados"
+subtitle: "Estudiamos en detalle una de las técnicas actuales para la generación de imágenes por IA"
+author: Álvaro Barbero Jiménez
+date: 2026-09-05
+image: media/portada.png
+toc: true
+toc-title: En este artículo
+lightbox: true
+---
+
+Aunque hoy la mayoría de los focos de la IA están centrados en los agentes, los MCP y el consumo desmesurado de tokens de los LLM subyacentes, otras ramas de la inteligencia artificial han seguido evolucionando con algo menos de alboroto pero tal vez mayor interés científico. Una de ellas es la generación de imágenes y vídeos, para la cual hemos presenciado los frutos de su evolución en aplicaciones como ChatGPT, Gemini o Seedance, y de las que podemos ver muestras a diario en redes sociales.
+
+![Algunos ejemplos de imágenes generadas mediante sistemas de IA, hechas por mí mismo a lo largo de los años.](media/fig-01.png){fig-alt="Ejemplos de imágenes generadas con IA"}
+
+Pero lo interesante es que mientras allá por 2022 los primeros generadores de imágenes de gran éxito se fundamentaban en los [procesos de difusión](../modelos-de-difusion/index.qmd), a día de hoy el panorama de técnicas de generación ha cambiado bastante, favoreciendo ahora estrategias más escalables. Es por ello que vamos a dedicar este artículo a hablar sobre una de las técnicas que más se están empleando en 2026: los **modelos de flujos**. Más concretamente, dentro de esta familia nos centraremos en las técnicas de **encaje de flujos (flow matching)** y **flujos rectificados (rectified flows)**.
+
+## Contexto: el espacio de las imágenes
+
+![](media/fig-02.png){fig-alt="El espacio de las imágenes"}
+
+Para entender en qué consisten los modelos de flujos, conviene primero conceptualizar el problema de la generación de datos de una forma que nos resulte intuitiva. Empecemos con la idea de generar imágenes, por ejemplo, imágenes de gatos. Para simplificar aún más el concepto, supongamos que todas las imágenes a generar son del mismo tamaño, 256x256 píxeles.
+
+![](media/fig-03.png){fig-alt="Imágenes de 256 por 256 píxeles"}
+
+Para los tiempos que corren esta resolución es pequeña, pero podemos realizar un cálculo similar al que [ya hicimos en un artículo anterior](../modelos-de-difusion/index.qmd#distribuciones-sobre-imagenes) y ver cuántas imágenes podrían crearse en este espacio.
+
+> Asumiendo un tamaño de 256x256 píxeles con una representación de colores de 1 byte (256 valores posibles por color) nos encontramos con que hay 256<sup>3·256·256 </sup>= 256<sup>196608 </sup>= 2<sup>1572864 </sup>configuraciones posibles de esos píxeles.
+
+En este espacio gigantesco las imágenes de gatos ocupan una porción minúscula, ya que en una imagen pueden representarse todo tipo de cosas: perros, caballos, dromedarios, ornitorrincos, mesas, yunques… o directamente nada que tenga sentido para nosotros como humanos. Por ejemplo, si escogemos aleatoriamente (de manera uniforme) cada uno de los valores en cada píxel, obtendremos imágenes como las siguientes:
+
+![](media/fig-04.png){fig-alt="Imágenes generadas con píxeles aleatorios"}
+
+Aunque estas imágenes aleatorias no sean interesantes, sí tienen un propiedad muy útil: son fáciles de generar. En cambio, generar nuevas imágenes de gatos en principio solo parece factible si fotografiamos un gato real, o si un artista con suficiente talento dibuja uno.
+
+Es en este momento cuando nos damos cuenta de que no todo el espacio de imágenes es igual. Hay regiones de este espacio en las que es trivial crear imágenes, como la región de las imágenes aleatorias, las imágenes que tienen todos los píxeles del mismo color, o que siguen un degradado dado por una expresión sencilla… y tal vez debido a esa facilidad de generación, la mayoría de imágenes en este espacio no son interesantes para nosotros. Nos encontramos por tanto ante el dilema de que las imágenes que nos interesan no sabemos cómo generarlas fácilmente, pero las imágenes que sí sabemos generar fácilmente no nos interesa mucho generarlas.
+
+![](media/fig-05.png){fig-alt="Regiones del espacio de imágenes"}
+
+Pero este dilema de facilidad VS interés no implica que no exista solución. El espacio de las imágenes es, efectivamente, un espacio, y eso significa que podemos **movernos** por él. Esto es, podemos partir de una imagen dada y, cambiando los valores de sus píxeles, convertirla en una nueva imagen que sea una modificación de la imagen original, y por tanto corresponda a otra posición en el espacio de las imágenes. Por ejemplo, podemos tomar algunas de las imágenes aleatorias fáciles de generar y añadir intensidad en los valores rojos de todos sus píxeles, desplazándonos así dentro del espacio de las imágenes hacia la región de las “imágenes rojas”.
+
+![](media/fig-06.png){fig-alt="Transporte hacia la región de imágenes rojas"}
+
+Aunque esto pudiera parecer no muy útil de cara a nuestro objetivo de crear imágenes de gatos, nos demuestra el hecho de que, efectivamente, podemos movernos por el espacio de las imágenes. Esta capacidad nos permite esbozar el siguiente plan:
+
+- Empezar creando imágenes que sean fáciles de generar.
+- Transportar esas imágenes a través del espacio de las imágenes, hasta llegar a la región de las “imágenes de gatos”.
+
+Esto es, no tratamos de crear directamente imágenes de gatos, sino que “entramos” en el espacio de las imágenes por un punto de fácil acceso, y luego trazamos una ruta para llegar hasta la “región gatuna”. Y para realizar ese transporte de una región a otra del espacio de las imágenes es para lo que vamos a construir un **flujo**.
+
+## Flujos
+
+![](media/fig-07.png){fig-alt="Flujos"}
+
+Podemos imaginar un [flujo](https://es.wikipedia.org/wiki/Flujo_(matem%C3%A1ticas)) como una corriente de agua que lleva elementos de un lado a otro del espacio. Formalmente, un flujo puede definirse usando un [campo vectorial](https://es.wikipedia.org/wiki/Campo_vectorial), que es una función que recibe la posición de un elemento en el espacio y nos indica la dirección en la que el flujo mueve ese elemento. Tal función se puede definir como una serie de [ecuaciones diferencial ordinarias](https://es.wikipedia.org/wiki/Ecuaci%C3%B3n_diferencial_ordinaria), como por ejemplo:
+
+$$
+\frac{\partial x}{\partial t} = -y, \quad  \frac{\partial y}{\partial t} = x
+$$
+
+O de forma equivalente en una notación alternativa:
+
+$$
+\dot x = -y, \quad \dot y = x
+$$
+
+Las ecuaciones diferenciales indican cómo el flujo mueve los elementos que están en él, en función de la posición de esos elementos (x, y) y del tiempo transcurrido (t). Se trata de ecuaciones diferenciales en lugar de ecuaciones “estándar” porque la ecuación no nos describe toda la trayectoria de un objeto cuando lo colocamos en una posición, sino únicamente cuál es la dirección que toma ese objeto en el momento de tiempo actual; esta trayectoria podrá cambiar en el instante siguiente si el flujo cambia también con la posición, como es el caso. En el ejemplo que hemos puesto, lo que nos indican es que el objeto atrapado en el flujo se moverá de la siguiente forma:
+
+- En el eje x (∂x/∂t) según una fuerza que depende del negativo de su posición en el eje y (-y).
+- En el eje y (∂y/∂t) según una fuerza que depende del valor de su posición en el eje x.
+
+Podemos visualizar el flujo tomando una rejilla de puntos y dibujando una flecha en cada uno de esos puntos que siga las ecuaciones que definen el flujo (-y, x):
+
+![](media/fig-08.png){fig-alt="Campo vectorial de rotación" width="510px"}
+
+De esta forma es fácil ver que en este caso el flujo toma una forma de torbellino, por lo que los elementos que se coloquen en él serán arrastrados en círculos en torno al origen de coordenadas (0, 0) siguiendo un sentido anti-horario. Si creamos una animación de elementos moviéndose por el flujo, podemos ver lo siguiente:
+
+<video controls loop playsinline preload="metadata" aria-label="Rotación de los puntos" src="media/video-01.mp4"></video>
+
+¿Cómo se consigue calcular este movimiento de los elementos por el espacio? Las ecuaciones que definen el flujo y nos indican hacia dónde fluyen los elementos varían en cada posición del espacio, por lo que al calcular los desplazamientos debemos ser cautos: aunque la ecuación nos diga que en la posición (1,1) la dirección del flujo es (-1, 1), no podemos saltar directamente a “posición + flujo” = (1, 1) + (-1, 1) = (0, 2), ya que entre medias de estos dos puntos el flujo también actúa y puede arrastrarnos a una posición diferente.
+
+![](media/fig-09.png){fig-alt="Trayectoria aproximada por pasos de Euler" width="510px"}
+
+Formalmente, lo que deberíamos hacer es ir integrando la ecuación diferencial, esto es, tomar saltos infinitesimales de tiempo ∂t, y aplicar las ecuaciones de flujo con pasos de ese tamaño ∂t. De esta forma iríamos teniendo en cuenta con precisión perfecta cómo el flujo va gobernando el movimiento. Pero dado que es inviable hacer un cálculo de esta clase en tiempo finito, una solución práctica es escoger un tamaño de paso pequeño, como t=1/100, y aplicar la ecuación del flujo repetidamente con esos pequeños pasos; algo muy similar a la actualización de parámetros en una red neuronal, donde escogemos una tasa de aprendizaje pequeña y seguimos el gradiente de la función de error en esa dirección. En el contexto de las ecuaciones diferenciales esta estrategia es conocida como el [método de Euler](https://es.wikipedia.org/wiki/M%C3%A9todo_de_Euler), y aunque existen métodos más avanzados como [Runge-Kutta](https://es.wikipedia.org/wiki/M%C3%A9todo_de_Runge-Kutta), Euler resulta adecuado si el tamaño de paso es suficientemente pequeño.
+
+Contamos entonces con una herramienta para definir cómo se van transportando elementos a lo largo del espacio. Volviendo a nuestro objetivo original de generar imágenes de gatos, el plan sería ser capaces de crear un flujo que transporte las imágenes fáciles de generar a la región de las imágenes de gatos.
+
+![](media/fig-10.png){fig-alt="Flujo hacia las imágenes de gatos"}
+
+Ya sabemos cómo hacer que los elementos se desplacen siguiendo el flujo (método de Euler), por lo que la pieza que nos queda es cómo crear las ecuaciones de flujo adecuadas. Pero esto no es trivial, porque aunque como humanos podemos identificar fácilmente si en una imagen hay un gato, no sabemos una forma de poner en ecuaciones cómo debe cambiarse una imagen para que se vuelva “más gato”. Es en este punto donde tendremos que recurrir a datos y técnicas de inteligencia artificial que exploten esos datos.
+
+## Encaje de flujos (Flow Matching)
+
+![](media/fig-11.png){fig-alt="Encaje de flujos"}
+
+El método de encaje de flujos o Flow Matching ([Lipman et al](https://arxiv.org/abs/2210.02747)) busca aprender las ecuaciones de flujo que necesitamos para transportar elementos de una distribución origen (p) a una distribución destino (q). Habitualmente seleccionaremos p como una distribución fácil de general, como suele ser el tomar los valores de los píxeles siguiendo una distribución gaussiana independiente para cada valor:
+
+$$
+p(x) = \mathcal{N} (x| 0, I)
+$$
+
+Y por su lado, q será la distribución de elementos que queremos generar, como el caso de las imágenes de gatos que venimos comentando. No sabemos nada sobre esta distribución de probabilidad, pero sí asumiremos que contamos con un conjunto de datos amplio con muestras de esa distribución (ej. un banco de fotos de gatos).
+
+Para ilustrar estos conceptos de forma más clara, vamos a empezar con una distribución destino sencilla. Podemos ver en la siguiente imagen la forma que tendría la distribución objetivo (en amarillo) y la distribución de origen (en azul), que no es más que una distribución normal centrada en cero.
+
+![](media/fig-12.png){fig-alt="Distribuciones de origen y destino" width="501px"}
+
+Es evidente a simple vista que estas dos distribuciones son diferentes. Dado que queremos hacer que una distribución se vaya pareciendo cada vez más a otra, ¿podemos cuantificar esta diferencia de alguna manera que nos permita ir midiendo si vamos consiguiendo nuestro objetivo? Efectivamente, podemos hacerlo, aunque para ello primero tenemos que introducir el concepto de los **emparejamientos** entre distribuciones.
+
+### Emparejamientos y planes de transporte
+
+Dadas dos distribuciones (origen y destino) con el mismo número de elementos, un **emparejamiento** γ se define como una asignación de cada elemento de origen a un elemento de destino. Por ejemplo, la siguiente figura muestra gráficamente un emparejamiento entre la distribución de puntos azules y la distribución de puntos amarillos. Como vemos, se reduce a definir parejas cruzadas entre los puntos de ambas distribuciones.
+
+![](media/fig-13.png){fig-alt="Parejas de puntos de dos distribuciones"}
+
+Un emparejamiento puede entenderse además como un **plan de transporte**: indica a qué elemento destino debe transportarse cada elemento de origen, y puede calcularse el **coste total del plan** sumando las **distancias** que debe recorrer cada elemento (para alguna función de distancia d, sea esta euclídea u otra de interés):
+
+![](media/fig-14.png){fig-alt="Distancias entre puntos emparejados"}
+
+Y como en cualquier situación donde aparece un coste, existirá alguna configuración donde ese coste sea mínimo, esto es, un **[plan de transporte óptimo](https://es.wikipedia.org/wiki/Problema_de_transporte)**. Decimos que un plan de transporte efectivamente es óptimo si de entre el conjunto Γ de todos los planes de transporte posibles, ese plan es el de coste mínimo. En nuestro caso de ejemplo y para una distancia euclídea es fácil ver que se obtendría del siguiente emparejamiento:
+
+![](media/fig-15.png){fig-alt="Emparejamiento de distancia mínima"}
+
+Los planes de transporte son un concepto muy relacionado con la construcción de flujos, dado que un flujo que siga un plan de transporte óptimo nos permitirá ser más eficaces en convertir muestras de una distribución en otra. Volveremos a esto más adelante, pero por el momento tenemos las herramientas necesarias para introducir la [distancia de Wasserstein](https://en.wikipedia.org/wiki/Wasserstein_metric), la cual nos permite medir cómo de diferentes son dos distribuciones:
+
+$$
+W_2 (p, q) = \inf_{\gamma \in \Gamma(p, q)} \left( \mathbb{E}_{(x, y) \sim \gamma} d(x, y)^2 \right)^{\frac{1}{2}}
+$$
+
+Aunque la fórmula parezca un galimatías, en realidad es sencilla si consideramos los conceptos anteriores: la distancia de Wasserstein entre dos distribuciones p y q es el coste del plan de transporte óptimo que lleva los puntos de p a los de q. O dicho de otra forma, medimos cómo de diferentes son dos distribuciones en función de cuánto nos cuesta transformar una en otra, siendo optimistas.
+
+La distancia de Wasserstein puede calcularse numéricamente resolviendo un problema de optimización lineal, que si bien llega a resultar bastante costoso para un gran número de puntos, en el caso de las distribuciones gaussiana y objetivo con las que empezábamos este apartado resulta factible, produciendo una distancia entre ambas distribuciones de 6.27.
+
+### Algoritmo de encaje de flujos
+
+Pues bien, el algoritmo de encaje de flujos trata de crear un flujo que transporte los elementos de la distribución origen a la destino, por lo que está íntimamente relacionado con la creación de planes de transporte. Su mayor atractivo radica en su simplicidad y escalabilidad. Para empezar, el algoritmo crea un emparejamiento mediante el muestreo aleatorio e independiente de elementos de p y q, como el que se muestra a continuación.
+
+![](media/fig-16.png){fig-alt="Emparejamiento independiente" width="499px"}
+
+Este emparejamiento distará mucho de ser un plan de transporte óptimo, pero es muy barato de calcular y será efectivo para nuestro propósito. Como podemos ver, algunas parejas hacen que se transporten elementos de la distribución original a la porción de la distribución objetivo que se encuentra arriba a la derecha, mientras que otros se transportan al grupo de abajo a la izquierda. Utilizaremos este emparejamiento para crear un flujo que se comporte siguiendo este plan de transporte.
+
+Aquí es donde entra en juego el componente de IA o aprendizaje automático de todo esto. Dado que necesitamos crear una función de flujo que dado cualquier punto del espacio x nos indique en qué dirección se mueve el flujo, pero teniendo en cuenta que tendremos un número de datos limitados para ello, el algoritmo de encaje de flujos propone entrenar una aproximación suave en forma de una red neuronal artificial v<sub>θ</sub>(x) que cumpla ese rol de función de flujo. La función de error a optimizar por esta red es la siguiente:
+
+$$
+\min_{\theta} \mathbb{E}_{(x_0,x_1) \in \gamma, t \in [0,1]} \left[ || (x_1 - x_0) - v_{\theta}(x_t)||^2 \right]
+$$
+
+donde x<sub>t</sub> = tx<sub>1</sub> + (1-t) x<sub>0</sub>. La interpretación es la siguiente: vamos tomando parejas (x<sub>0</sub>, x<sub>1</sub>) en el emparejamiento γ que hemos montado, y seleccionando un punto x<sub>t</sub> aleatorio en la línea que los une. Cuando consultemos a la red neuronal por el valor del flujo en ese punto, debería apuntarnos en la dirección que va de x<sub>0</sub> a x<sub>1</sub>: x<sub>1</sub> - x<sub>0</sub>. De esta forma, iremos ajustando los parámetros θ de la red, para que aprenda el flujo en base a estos emparejamientos.
+
+![](media/fig-17.png){fig-alt="Interpolación entre las muestras emparejadas" width="500px"}
+
+Para aprender este flujo podemos emplear, por ejemplo, una red neuronal sencilla de 3 capas ocultas con activaciones ReLU más una capa de salida con dos neuronas para devolver el vector predicho de flujo. El diagrama de la red sería el siguiente:
+
+![](media/fig-18.png){fig-alt="Arquitectura de la red que predice la velocidad" width="163px"}
+
+Tras realizar un entrenamiento de 200 épocas sobre el emparejamiento que hemos creado, nos encontramos con que este es el flujo que ha aprendido la red neuronal:
+
+![](media/fig-19.png){fig-alt="Campo vectorial aprendido" width="501px"}
+
+¡Y con esto ya tenemos todos los ingredientes! Podemos crear nuevas muestras de la distribución origen porque se trataba de una simple distribución normal, y luego podemos transportar esas muestras a través del flujo empleando un método de integración numérica como el de Euler, antes comentado. Si generamos 1000 muestras de la distribución de partida y ejecutamos el transporte por el flujo con 50 pasos de Euler, obtenemos los siguiente.
+
+<video controls loop playsinline preload="metadata" aria-label="Transporte con 50 pasos de Euler" src="media/video-02.mp4"></video>
+
+Da la impresión de que las trayectorias generadas se pasan un poco a la distribución objetivo. Pero podemos analizar esto más detalladamente en la siguiente gráfica:
+
+![](media/fig-20.png){fig-alt="Distancia de Wasserstein según el número de pasos" width="499px"}
+
+Efectivamente, aunque gran parte de las muestras generadas están en la región esperada, otras se pasan y algunas no llegan, formando una especie de reloj de arena. La distancia de Wasserstein entre la distribución objetivo y las muestras sintéticas que hemos generado es de 1.00, mucho menor que al distancia de la que partíamos antes de aplicar el flujo (6.27). Pero a pesar de esta mejora numérica, parece que aún nos queda trabajo por hacer para obtener buenos resultados.
+
+## Flujos rectificados (Rectified Flows)
+
+![](media/fig-21.png){fig-alt="Flujos rectificados"}
+
+Para mejorar el flujo que hemos calculado podemos aplicar una operación de “rectificación” siguiendo las ideas de [Lui et. al](https://arxiv.org/abs/2209.03003). Conceptualmente la idea es sencilla: aprender un nuevo flujo, pero en lugar de emplear los datos de la distribución objetivo, emplearemos las muestras sintéticas que hemos generado con el flujo anterior.
+
+A priori la idea debería sonarnos sospechosa. ¿Por qué utilizar como objetivos unos datos que hemos generado con un modelo de calidad mejorable, cuando contamos con datos originales de la distribución objetivo? En prácticamente todos los contextos del aprendizaje automático los datos reales son mejores que los datos sintéticos. Pero aquí hay un factor adicional a tener en cuenta: la **calidad de los emparejamientos**.
+
+En el primer paso del encaje de flujos creamos los emparejamientos de forma aleatoria e independiente, por lo que podía ocurrirnos perfectamente que un punto de la distribución origen estuviera conectado con un dato muy alejado en la distribución destino, resultando así en un plan de transporte poco eficiente. Esto afecta a la calidad de los flujos aprendidos, ya que en un mismo lugar del espacio habrá varias trayectorias cruzadas, y la red neuronal solo puede converger a la media de todas ellas. En cambio, las muestras sintéticas que hemos generado ahora se han obtenido a base de seguir el flujo aprendido, y si creamos los emparejamientos mediante parejas de puntos de la distribución original y sus correspondientes destinos finales en el flujo, obtendremos un plan de transporte más corto y directo. Podemos verificar esto visualizando los emparejamientos que se forman de esta manera.
+
+![](media/fig-22.png){fig-alt="Emparejamientos tras seguir el flujo aprendido"}
+
+Efectivamente, ahora no tenemos una maraña de parejas que se cruzan, como en el caso de los emparejamientos aleatorios. De hecho, [está demostrado](https://arxiv.org/abs/2209.03003) que este proceso de “rectificación” de los emparejamientos reduce (o al menos no empeora) el coste del plan de transporte (para cualquier función de distancia convexa). Y es por ello que aprender un flujo sobre esos emparejamientos debería producir trayectorias más rectas. Podemos probarlo entrenando una nueva red neuronal sobre estos emparejamientos rectificados, consiguiendo así el siguiente flujo:
+
+![](media/fig-23.png){fig-alt="Flujo aprendido tras la rectificación" width="502px"}
+
+Generando 1000 nuevas muestras de la distribución de partida y ejecutando el transporte por este nuevo flujo rectificado (de nuevo con 50 pasos de Euler) resulta claro que las trayectorias ahora son más rectas, y por tanto más eficientes.
+
+<video controls loop playsinline preload="metadata" aria-label="Transporte tras rectificar" src="media/video-03.mp4"></video>
+
+Si comparamos ahora los datos generados contra los de la distribución objetivo veremos que conseguimos una distancia de Wasserstein de 0.68, mejorando sobre el 1.00 que habíamos obtenido sin aplicar esta rectificación de flujo.
+
+![](media/fig-24.png){fig-alt="Error de transporte tras rectificar el flujo" width="500px"}
+
+Adicionalmente, el generar caminos más rectos tiene una implicación importante, ya que es posible realizar una integración de las ecuaciones de flujo menos rigurosa, por ejemplo con menos pasos de Euler, y aún así mantener una buena calidad en las muestras generadas. Y efectivamente, podemos comprobar que podemos reducir el número de pasos de Euler hasta casi 8 sin apenas empeorar la distancia de Wasserstein:
+
+![](media/fig-25.png){fig-alt="Comparación de la distancia de Wasserstein para distintos pasos"}
+
+De hecho, así quedarían las muestras generadas con solo 8 pasos del proceso rectificado:
+
+![](media/fig-26.png){fig-alt="Muestras con ocho pasos de Euler" width="501px"}
+
+En resumen, la rectificación de flujos no solo aporta más calidad a la generación de muestras sintéticas, sino que permite también acelerar la generación de las mismas. Esta técnica es la que ha permitido que los actuales modelos de IA Generativa de imágenes puedan crear imágenes en buena resolución y en poco tiempo.
+
+### Iterando rectificaciones
+
+En realidad el proceso de rectificación puede aplicarse varias veces, empleando las muestras generadas en la iteración anterior como distribución destino, logrando así flujos cada vez más “rectos”. Por ejemplo, la aplicación de 5 iteraciones del proceso sería:
+
+- Generar emparejamientos aleatorios
+- Entrenar red 1 con los emparejamientos aleatorios
+- Generar muestras con red 1
+- Entrenar red 2 con las muestras creadas por el flujo de la red 1
+- Generar muestras con red 2
+- …
+- Generar muestras con red 4
+- Entrenar red 5 con las muestras creadas por el flujo de la red 4
+
+Y como podemos comprobar en el siguiente vídeo, efectivamente las trayectorias inducidas por el flujo se han vuelto rectas casi perfectas.
+
+<video controls loop playsinline preload="metadata" aria-label="Rectificaciones sucesivas" src="media/video-04.mp4"></video>
+
+Sin embargo, el hecho de entrenar nuevas redes sobre muestras generadas sintéticamente, que a su vez fueron creadas por una red entrenada sobre muestras generadas sintéticamente, … eventualmente degenera en un flujo que produce datos muy alejados de la distribución destino real, por mucho que estén asociados a planes de transporte de menor coste. Una comparación de distribuciones nos demuestra que efectivamente se ha creado un sesgo visible en las muestras generadas.
+
+![](media/fig-27.png){fig-alt="Sesgo tras sucesivas rectificaciones" width="500px"}
+
+Algunos estudios ([Saptarshi et al](https://arxiv.org/abs/2410.14949v5)) han estudiado este efecto teóricamente (bajo ciertas asunciones de la distribución destino) y llegan a la conclusión de que 2 rectificaciones serían el punto óptimo.
+
+### Destilación de flujos
+
+Si queremos acelerar al máximo la generación de imágenes, podemos aplicar un proceso adicional de **destilación del flujo**. Este consiste en, una vez encontrado un emparejamiento adecuado a través de uno o varios pasos de rectificación, entrenar una nueva red neuronal que tome como entradas y salidas los datos de origen y destino de tal emparejamiento. Esto eso, creamos una red que aprenda directamente a dar el salto desde puntos de la distribución original a puntos de la distribución objetivo, sin ningún flujo de por medio. Esto es en realidad equivalente a la función de error que usamos para aprender el flujo, pero tomando siempre los puntos iniciales de los segmentos de los emparejamientos, esto es, t=0:
+
+$$
+\min_{\theta} \mathbb{E}_{(x_0,x_1) \in \gamma} \left[ || (x_1 - x_0) - v_{\theta}(x_0)||^2 \right]
+$$
+
+El óptimo de esta función de error es que para todo punto x<sub>0</sub> que sea el origen de un emparejamiento, la red prediga el vector de avance necesario para pasar al correspondiente destino del emparejamiento x<sub>1</sub>, esto es, (x<sub>1</sub> - x<sub>0</sub>). Este problema es difícilmente aprendible por la red cuando los emparejamientos se han generado de forma aleatoria, ya que puntos x<sub>0 </sub>cercanos pueden necesitar saltar a posiciones x<sub>1</sub> muy alejadas, y una red neuronal tiene un priori muy fuerte a generar funciones que cambien suavemente. En cambio, si se emplean emparejamientos generados por un flujo estos ya conformarán necesariamente una función suave, por lo que el entrenamiento de la red destilada será más sencillo.
+
+Una vez entrenada la red, generar un dato de la distribución destino no requiere tener que resolver una ecuación diferencial, ya que puede hacerse de directamente como:
+
+$$
+x_1 \sim x_0 + v_{\theta}(x_0)
+$$
+
+Retomando las diversos emparejamientos generados durante la iteración de rectificaciones del apartado anterior y usándolos para entrenar la red destilada, obtenemos una red que apenas requiere de 3 milisegundos para generar 1000 muestras (una vez que la red ya está cargada en memoria de GPU), y con una distancia de Wasserstein de 0.28, por lo que mantenemos una buena capacidad de generación. La siguiente gráfica muestra los datos generados por esta red destilada.
+
+![](media/fig-28.png){fig-alt="Muestras generadas por la red destilada" width="500px"}
+
+## Encaje de flujos guiado
+
+![](media/fig-29.png){fig-alt="Encaje de flujos guiado"}
+
+Hasta este punto hemos trabajado con una distribución de probabilidad para la que queríamos generar nuevas muestras. Esto ya de por sí es útil en muchos ámbitos, pero existen situaciones en las que la distribución de probabilidad objetivo está modulada por una serie de variables externas, en la forma P(x|y). Por ejemplo, podríamos considerar como distribución objetivo el conjunto de todas las imágenes de gatos y perros, donde “y” es una variable que puede tomar el valor “y=perro” o “y=gato”, y en función de eso se selecciona una parte concreta de este espacio de imágenes.
+
+![](media/fig-30.png){fig-alt="Selección de una región mediante una guía"}
+
+En esta situación podemos construir un **flujo condicional o guiado**. El objetivo sería que para cada punto del espacio existen dos posibles flujos, uno que actúa cuando “y=perro” y otro cuando “y=gato”. Para ello basta con informar a la red neuronal que implementa el flujo del valor de esta variable guía, y realizar un entrenamiento con ambos tipos de imágenes.
+
+![](media/fig-31.png){fig-alt="Entrenamiento con imágenes de dos clases"}
+
+Podemos ver este proceso paso a paso en un ejemplo más sencillo. Retomemos la distribución simple del caso incondicional, pero en esta ocasión con grupos separados para cada una de las dos clases:
+
+![](media/fig-32.png){fig-alt="Muestras de las dos clases" width="501px"}
+
+Aplicar encaje de flujos a este caso sigue un proceso similar al del caso incondicional: empezamos generando un emparejamiento independiente, aunque tomando nota también de la clase a la que pertenece cada pareja:
+
+![](media/fig-33.png){fig-alt="Emparejamientos con etiquetas de clase" width="500px"}
+
+La red neuronal que usaremos para aprender el flujo debe recibir ahora tanto la información del punto para el que estamos entrenando el flujo (x<sub>t</sub>), como la de la clase (y). La función de error toma por tanto la siguiente forma:
+
+$$
+\min_{\theta} \mathbb{E}_{(x_0,x_1,y) \in \gamma, t \in [0,1]} \left[ || (x_1 - x_0) - v_{\theta}(x_t, y)||^2 \right]
+$$
+
+De este modo, la red puede generar direcciones distintas de flujo para el mismo punto x<sub>t</sub> si este está orientado hacia una clase diferente “y”. El valor de la clase “y” puede introducirse como una simple feature extra de entrada a la red, o mejor aún, a través de una capa de [embedding](https://en.wikipedia.org/wiki/Embedding_(machine_learning)) que aprenda el vector que mejor representa esa clase. Además, podemos utilizar la misma red para generar un flujo incondicional si durante el entrenamiento “eliminamos” (drop-out) la información de la “y” aleatoriamente para algunos casos. Esta eliminación puede implementarse creando una clase extra ficticia que podemos interpretar como “clase desconocida”, de forma que la red aprenda un vector de embedding específico para ella.
+
+![](media/fig-34.png){fig-alt="Red con representación de la clase" width="257px"}
+
+Empleando esta red podemos visualizar los flujos entrenados, tanto el incondicional como los condicionados a cada una de las dos clases:
+
+![](media/fig-35.png){fig-alt="Flujos incondicional y condicionados" width="1200px"}
+
+El flujo condicionado a la clase 0 (amarilla) efectivamente transporta los puntos de la distribución original al cluster amarillo, mientras que el flujo condicionado a la clase 1 (verde) transporta los puntos al cluster verde. Por otra parte, el flujo incondicional distribuye los puntos entre ambas distribuciones objetivo.
+
+Podemos ver también ambos flujos condicionales en movimiento, aplicando uno de ellos a una porción de muestras de la distribución original, y el otro flujo a otra muestra de la misma distribución:
+
+<video controls loop playsinline preload="metadata" aria-label="Transporte condicionado por clase" src="media/video-05.mp4"></video>
+
+Las mismas técnicas de rectificación de flujos y de iteración de estas rectificaciones pueden aplicarse sobre flujos condicionados para mejorar su calidad. La única consideración a tener en cuenta es que debemos mantener la información de las clases durante todo el proceso:
+
+- Generar emparejamientos aleatorios, escogiendo también aleatoriamente la clase “y” para cada pareja.
+- Entrenar red 1  con los emparejamientos aleatorios.
+- Generar muestras con red 1, escogiendo aleatoriamente la clase para cada muestra de origen y pasando esta información al flujo.
+- Entrenar red 2 con las muestras creadas por el flujo de la red 1
+- …
+
+De esta manera podemos obtener un flujo más recto, mejorando así la eficiencia y calidad de las muestras generadas. La siguiente animación muestra este efecto:
+
+<video controls loop playsinline preload="metadata" aria-label="Efecto de la guía" src="media/video-06.mp4"></video>
+
+Y podemos también comparar las muestras generadas contra las esperadas:
+
+![](media/fig-36.png){fig-alt="Comparación de las muestras generadas y las esperadas"}
+
+## Flujos para imágenes
+
+![](media/fig-37.png){fig-alt="Flujos para imágenes"}
+
+Hasta ahora hemos ilustrado el procedimiento de generación de datos sintéticos mediante distribuciones sencillas bidimensionales, para lo cual probablemente no habría sido necesario el uso de técnicas de flujos. Pero lo interesante de estas técnicas es que resultan muy fácilmente extrapolables a otros tipos de datos más complejos, como es el caso de las imágenes con el que abríamos este artículo. Como comentábamos al inicio, una imagen no es más que un punto en un espacio de altas dimensiones, por lo que podemos aplicar igualmente la idea de aprender un flujo que transporte imágenes aleatorias hasta la zona del espacio donde existen las imágenes de interés. La única parte del plan a modificar es la red neuronal que necesitaremos para aprender ese flujo, ya que debe ser una red capaz de recibir una imagen e indicarnos cómo se ven afectados cada uno de sus píxeles para que sigan el flujo que nos interesa. Para ello podemos usar una arquitectura como la U-Net ([Ronneberger et al](https://arxiv.org/abs/1505.04597)):
+
+![](media/fig-38.png){fig-alt="Arquitectura U-Net"}
+
+Esta arquitectura de red se denomina así porque se forma mediante una secuencia de capas convolucionales que van reduciendo el tamaño de las imágenes, para luego contar con una secuencia de capas “espejo” formadas por convoluciones traspuestas que recuperan la imagen a su tamaño original. De esta forma, la U-Net genera en su salida tantos valores como píxeles (y canales de color) tuviera la imagen original. Aunque originalmente se diseñó para la segmentación de imágenes (clasificación a nivel de píxeles), se ha venido empleando también en los modelos de difusión y otras técnicas de generación de imágenes recientes. Además, la U-Net también puede adaptarse para trabajar con flujos condicionados, por ejemplo inyectando la información de la clase “y” mediante la suma de su embedding al punto central de la red. El diagrama concreto de la arquitectura de red que usaremos en este apartado puede consultarse en [este enlace](media/unet.png).
+
+Contando con una arquitectura de red adecuada y un conjunto de imágenes objetivo lo suficientemente amplio, podemos ejecutar los algoritmos que ya hemos visto para obtener un proceso que genere imágenes sintéticas de la distribución de interés. Por ejemplo, podemos hacer uso del clásico [dataset MNIST](https://en.wikipedia.org/wiki/MNIST_database), el cual contiene decenas de miles de imágenes de números manuscritos, y así obtener un flujo que nos permita generar imágenes sintéticas de dígitos manuscritos. Con aproximadamente 2 horas de cálculo en una RTX 3070 de portátil podemos entrenar la red y obtener muestras como las siguientes:
+
+<video controls loop playsinline preload="metadata" aria-label="Generación de dígitos" src="media/video-07.mp4"></video>
+
+Para mayor claridad podemos comparar muestras originales de MNIST contra las que hemos generado.
+
+![](media/fig-39.png){fig-alt="Dígitos originales de MNIST y generados"}
+
+Aunque los resultados no son perfectos, con unos recursos caseros hemos conseguido un generador de números sintéticos bastante decente.
+
+Algo más desafiante sería tratar de cumplir el primer objetivo que planteamos en este artículo: generar imágenes de gatos. Por fortuna los gatos son muy populares e internet, y en particular en Hugging Face contamos con un [dataset](https://huggingface.co/datasets/yashikota/cat-image-dataset) de unas 10.000 imágenes de estos animales. Así que podemos ponernos manos a la obra, dejar a nuestra GPU horneando durante unas cuantas horas, y contemplar los entrañables mininos artificiales que hemos creado.
+
+![](media/fig-40.png){fig-alt="Gatos generados por el modelo" width="728px"}
+
+Ciertamente, el resultado ha sido “cat-astrófico”. ¿Qué ha pasado? Probablemente 10.000 imágenes no son suficientes para aprender de manera sólida un flujo en un espacio de tan alta dimensión: incluso habiendo redimensionado estas imágenes a un tamaño de 64x64 píxeles, hemos estado trabajando en un espacio de 3x64x64 = 12288 dimensiones, más que imágenes de entrenamiento tenemos disponibles. Como referencia, el [dataset LAION](https://laion.ai/blog/laion-5b/), con el que se han entrenado algunos modelos open-source de generación como [Stable Diffusion](https://en.wikipedia.org/wiki/Stable_Diffusion), cuenta con 5 mil millones de imágenes. Todo indica entonces a que con un dataset de mayor tamaño, una red neuronal más grande, y muchas más GPU se podrían haber conseguido resultados mucho mejores.
+
+## Conclusiones
+
+![](media/fig-41.png){fig-alt="Conclusiones"}
+
+En este artículo hemos tratado de presentar de forma intuitiva los algoritmos de encaje de flujos, y aunque solo hemos podido realizar experimentos con datos de juguete, creo que han servido para demostrar su potencia. Escalar estas mismas técnicas conjuntos de datos masivos y de calidad, junto con mejoras en la propia arquitectura de la red neuronal, es lo que nos ha llevado a los generadores por IA de imágenes y vídeos con los que contamos a día de hoy, tanto comerciales como open-source. Pero también estas ideas pueden aplicarse a conjuntos de datos más pequeños y especializados, pudiendo así crear generadores personalizados, por ejemplo para bases de datos que por cuestiones de protección de datos o confidencialidad no pueden distribuirse, pero sí pueda hacerse con datos sintéticos que sigan su misma distribución.
+
+También en un plano más filosófico es interesante descubrir cómo la unión de campos aparentemente inconexos, como es las redes neuronales artificiales y la dinámica de fluidos, nos lleva a nuevas formas de creatividad. Es probable que en el futuro próximo veamos muchas más de estas colaboraciones interdisciplinares, descubiertas a través del conocimiento global almacenado en los LLM. Pero sobre esto, tal vez, hablaremos en un futuro artículo.
+
+***
+
+## Apéndices
+
+***
+
+### Implementación y herramientas
+
+Todo el código empleado para generar las visualizaciones de este artículo, así como para implementar los métodos de flujos, está disponible en [este repositorio](https://github.com/albarji/toy-flow-matching) bajo licencia permisiva MIT. Parte del código, especialmente el módulo de visualización, se ha realizado con la asistencia de GitHub Copilot, y otra parte menor con Codex y gpt-5.6-sol. En todo caso el código ha sido revisado manualmente.
+
+Las ilustraciones de acompañamiento a este artículo han sido generadas mediante ChatGPT.
+
+***
+
+### Agradecimientos
+
+Agradecimientos al [Instituto de Ingeniería del Conocimiento](https://www.iic.uam.es/), que proporcionó algunos recursos en forma de licencia de GitHub Copilot para realizar esta investigación, y me permitió presentar una versión preliminar de este artículo como un seminario interno.
+
+***
+
+## Extra: flujos invertidos
+
+![](media/fig-42.png){fig-alt="Flujos invertidos"}
+
+Como curiosidad adicional: los flujos aprendidos mediante las técnicas aquí expuestas son invertibles. Esto quiere decir que podemos correr el cálculo de las ecuaciones diferenciales a la inversa, partiendo de muestras de la distribución destino y generando así muestras de la distribución de origen. Para ello únicamente necesitamos ejecutar el proceso de Euler con las ecuaciones en negativo: dado que durante el entrenamiento la red neuronal aprendió a predecir la dirección (x<sub>1</sub> - x<sub>0</sub>), tomar esto en negativo nos da la dirección (x<sub>0</sub> - x<sub>1</sub>), esto es, precisamente la que nos lleva de la distribución de destino a la de origen.
+
+La pregunta que cabría plantearse es… ¿qué utilidad tiene esto? Hemos partido del supuesto de que las muestras de la distribución origen eran triviales de generar, así que es muy ineficiente tener que entrenar un modelo de flujos para hacer esto mismo. La respuesta es que cuando la distribución origen es bien conocida podemos calcular valores interesantes de ella, como su [función de densidad](https://en.wikipedia.org/wiki/Probability_density_function), y esa a su vez nos puede dar una indicación de lo improbable que sería que un dato se hubiera generado de esa distribución.
+
+Así pues, podemos tomar puntos en diferentes partes del espacio, invertir el flujo, y calcular la “probabilidad” (función de densidad) de que ese dato se hubiera generado por una gaussiana. Aquí podemos ver qué efecto tiene invertir el flujo sobre puntos espaciados de manera uniforme:
+
+<video controls loop playsinline preload="metadata" aria-label="Inversión del flujo desde una malla uniforme" src="media/video-08.mp4"></video>
+
+El flujo invertido tiene un efecto peculiar, tendiendo a agrupar todos los puntos entorno a la diagonal. Si en cambio repetimos el proceso pero solo con puntos de la distribución destino, podemos ver cómo las trayectorias convergen a la forma de la distribución original:
+
+<video controls loop playsinline preload="metadata" aria-label="Convergencia hacia la distribución original" src="media/video-09.mp4"></video>
+
+Si ahora tomamos cada posible punto de partida y le asignamos un valor de “normalidad” según la función de densidad de probabilidad de una gaussiana en el punto final su trayectoria a través del flujo invertido, obtendremos la siguiente gráfica:
+
+![](media/fig-43.png){fig-alt="Trayectorias del flujo invertido" width="501px"}
+
+En este caso la estimación de anormalidad es algo mediocre: aunque se identifican correctamente muchas regiones que no pertenecen a la distribución, la zona entre los dos clusters por donde se transportan los puntos se marca incorrectamente como “normal”. Esto es debido a que aquí hemos aplicado una estrategia bastante ingenua para hacer este cálculo de la anormalidad: un cálculo más preciso probablemente requeriría tener en cuenta no solo la distribución de probabilidad de la gaussiana en el punto final, sino también cómo el flujo va moldeando la probabilidad a lo largo del espacio. Pero dejaremos este tema para otra posible ocasión.

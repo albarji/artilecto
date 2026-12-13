@@ -1,0 +1,390 @@
+---
+title: "Desde Turing a la revolución de la IA Generativa"
+subtitle: "Una brevísima historia de la Inteligencia Artificial"
+author: Álvaro Barbero Jiménez
+date: 2025-12-17
+image: media/fig-01.png
+toc: true
+toc-title: En este artículo
+lightbox: true
+---
+
+El pasado 28 de octubre de 2025 tuve el honor de impartir una ponencia en el [Instituto de Ingeniería de España](https://www.iies.es/), en el marco de las Jornadas sobre la Educación en la era de Inteligencia Artificial. El vídeo de la jornada completa está disponible en [Youtube](https://www.youtube.com/watch?v=JcAsmPwJwSc), y en este artículo me dispongo a presentar una versión ampliada de mi intervención, la cual versó sobre cómo la Inteligencia Artificial ha ido evolucionando desde su concepción y primeras ideas propuestas por Alan Turing hasta el día de hoy.
+
+Comencemos pues un viaje exprés en el tiempo, donde podremos comprobar cuán de visionarias resultaron las ideas de Turing al compararlas con nuestra realidad actual. Pero para ello deberemos remontarnos a tiempos mucho, mucho más antiguos.
+
+## 600 A.C. - Talos
+
+![](media/fig-02.png)
+
+Ya en los mitos de la antigua Grecia podemos leer sobre complejas construcciones mecánicas, como el gigante Talos creado por Hefesto o Dédalo, según el mito. Talos era un hombre de bronce de tamaño portentoso, el cual ejecutaba mecánicamente y sin descanso la tarea de patrullar la isla de Creta, realizando 3 vueltas completas al día y arrojando grandes piedras sobre los barcos piratas que intentaban atracar en la orilla. Se trataba de la primera concepción de un hombre artificial capaz de realizar tareas de manera automática.
+
+Aunque existen muchas otras apariciones en la ficción y los mitos sobre seres artificiales, tomaremos este como referencia y daremos un salto hasta los inicios de la edad contemporánea, donde estas ideas empezaron a cristalizar a través de las matemáticas y la ciencia.
+
+## 1843 - Notas de Ada Lovelace
+
+![](media/fig-03.png)
+
+Ada Lovelace publica una traducción de una conferencia impartida por Charles Babbage sobre su “máquina analítica”, añadiendo notas propias explicando su funcionamiento. Estas notas resultaron muy prolijas, teniendo 3 veces más contenido que el texto original, e incluyendo el primer programa informático complejo con detalles completos. Tal programa incluía un bug que no se descubrió hasta más tarde, algo difícilmente criticable considerando que Ada diseñó estos programas para una máquina que nunca llegó a construirse.
+
+Pero más interesante aún son las reflexiones que Ada plasmó en sus notas, donde demostró ser capaz de ver más allá de las aplicaciones inmediatas de la máquina analítica. Me tomo la libertad de traducir al español estas citas, así como el resto de las que acompañan este artículo.
+
+> \[La máquina analítica\] podría actuar sobre otras cosas más allá de los números, como objetos para los que sus relaciones mutuas fundamentales puedan expresarse mediante la ciencia abstracta de las operaciones.
+>
+> Suponiendo, por ejemplo, que las relaciones fundamentales de los tonos de los sonidos en la ciencia de la armonía y la composición musical fueran susceptibles de tal expresión y adaptaciones, la máquina podría componer piezas de música elaboradas y científicas, de cualquier grado de complejidad o extensión.
+
+De esta forma, Ada planteaba que una máquina capaz de realizar operaciones sobre números también debería poder abstraerse para operar sobre otro tipo de objetos, siempre y cuando pudiéramos formalizar tales operaciones.
+
+Por otra parte, Ada nos alertaba sobre las limitaciones de este tipo de máquinas
+
+> La máquina analítica no tiene ninguna clase de pretensión de originar nada. Puede hacer cualquier cosa que nosotros sepamos cómo ordenarla que haga. Puede realizar análisis; pero no tiene la capacidad de anticipar ninguna relación analítica o verdad.
+
+Esta observación es clave: dado que la máquina ejecuta mecánicamente nuestras instrucciones, su capacidad está limitada a la realización de aquella tareas para las que nosotros somos capaces de programarla. Por tanto, no tendría la capacidad de crear ni descubrir nada nuevo. Volveremos sobre estas observaciones más adelante.
+
+## 1920 - Robots Universales de Rossum
+
+![](media/fig-04.png)
+
+Saltando de nuevo a la ficción, en 1920 se estrena la obra de teatro R.U.R. (Rossumovi univerzální roboti) del autor checo Karel Čapek. En ella, se plantea un posible futuro en el que es posible fabricar personas artificiales, recibiendo estas el nombre de “robots”. Este vocablo resulta de una adaptación del término “robota”, que en checo se interpreta como “labor forzada” realizada por siervos.
+
+Casi indistinguibles de los humanos, los robots no nacen ni crecen, sino que se ensamblan en fábricas como si fueran cualquier otro tipo de maquinaria. Su finalidad es realizar trabajos físicos, y a pesar de que no tienen pensamientos originales ni desean nada, la economía mundial se transforma y pasa a estar basada en estos robots. Y aunque aparecen humanos defensores de los “derechos de los robots”, dada su semejanza con las personas, los robots no desean un salario ni otro tipo de beneficios, dado que no saben en qué invertirlos. El final de la obra muestra cómo con el paso de los años la humanidad cae en declive, y los robots, ahora más evolucionados, terminan por rebelarse y exterminar a los seres humanos, pasando ahora ellos a ser la nueva humanidad.
+
+## 1936 - Máquina de Turing
+
+![Implementación física de una máquina de Turing, construida por Mike Davey. Fuente: [Wikipedia](https://en.wikipedia.org/wiki/File:Turing_Machine_Model_Davey_2012.jpg).](media/fig-05.png)
+
+Alan Turing crea su “máquina automática”, que más tarde pasaría a ser conocida como la máquina de Turing. De forma similar a la máquina analítica de Babbage, esta se trataba de una máquina teórica, pero que el propio Turing reconoció como un “computador universal”: cualquier cálculo que pueda ser realizado por un matemático mediante lápiz, papel y un conjunto limitado de símbolos, puede ser replicado mecánica y automáticamente por esta máquina. De este modo, una tarea cognitiva que antes se concebía como compleja, se demostraba ahora realizable mediante un proceso mecánico y automático, o por parte de una persona que simplemente siguiera las reglas de la máquina.
+
+El funcionamiento de la máquina se apoyaría en una memoria lineal (una cinta) teóricamente infinita, capaz de ejecutar programas que procesan entradas y generan como salida los resultados del cálculo. La máquina opera siguiendo una serie de instrucciones (un programa), el cual puede desplazar la posición de una cabeza que recorre la cinta de memoria, leer o escribir símbolos en la posición actual de la cabeza, y modificar una serie de estados internos (estado mental) de la máquina. Más importante aún, el programa permite instrucciones condicionales, que realicen operaciones diferentes en función de los estados internos de la máquina y del valor presente en la cinta en la posición actual de la cabeza.
+
+Pero más allá de los detalles de su operación, lo relevante es que esta máquina, aunque teórica, sienta las bases de la computación, puesto que incluso los ordenadores actuales son teóricamente equivalentes a una máquina de Turing. Además, Turing demuestra que existen **problemas no computables**, para los que no es posible encontrar una solución en tiempo finito. De este modo, se asientan las bases teóricas de máquinas que pueden realizar procesos de cálculo por nosotros, al mismo tiempo demarcando que incluso estas máquinas no pueden resolver todos los problemas.
+
+## 1939 - Cerebros positrónicos
+
+![](media/fig-06.png)
+
+Isaac Asimov propone en sus novelas de ciencia ficción la idea de los “cerebros positrónicos”, un término acuñado posiblemente por el reciente descubrimiento de los [positrones](https://es.wikipedia.org/wiki/Positr%C3%B3n), una partícula elemental. Los cerebros positrónicos son cerebros artificiales fabricados de “una aleación de platino e iridio”, sobre la que Asimov no da muchos detalles adicionales. En cambio, sí que abundó frecuentemente en sus novelas sobre el “software” implementado en estos cerebros, en la forma de las 3 leyes de la robótica: “formulaciones matemáticas impresas en los senderos positrónicos del cerebro”, que por diseño no se pueden eludir. Las famosas 3 leyes son:
+
+> **Primera Ley**: Un robot no hará daño a un ser humano, ni por inacción permitirá que un ser humano sufra daño.
+>
+> **Segunda Ley**: Un robot debe cumplir las órdenes dadas por los seres humanos, a excepción de aquellas que entren en conflicto con la primera ley.
+>
+> **Tercera Ley**: Un robot debe proteger su propia existencia en la medida en que esta protección no entre en conflicto con la primera o con la segunda ley.
+
+En obras posteriores Asimov añadiría una nueva Ley Cero como generalización de la primera ley:
+
+> **Ley Cero**: Un robot no puede dañar a la humanidad o, por inacción, permitir que la humanidad sufra daños
+
+Un detalle interesante es que la implementación de estas leyes supone un coste físico en términos del tamaño del cerebro positrónico: mientras que un robot estándar que implemente las tres leyes toma un tamaño equivalente al de un cerebro humano, robots de propósito especial que no interactúan con humanos pueden prescindir de una o varias de estas leyes, consiguiendo así una reducción del tamaño de sus cerebros. También es llamativo que estas leyes, expresadas de forma sucinta, son sustrato suficiente para que el robot pueda operar y tomar decisiones en el mundo. Volveremos a estas ideas más adelante.
+
+## 1943 - Neurona de McCulloch-Pitts
+
+![](media/fig-07.webp)
+
+Los investigadores McCulloch y Pitts presentan el primer caso de “neurona artificial”. Esta neurona recibe una serie de entradas x que se multiplican por pesos w siguiendo una combinación lineal, y si esta combinación supera un cierto umbral θ la neurona genera un valor de 1 en su salida, o 0 en caso contrario.
+
+$$
+output = \left[ \sum_i w_i x_i \geq \theta \right]
+$$
+
+Adicionalmente, esta neurona puede incluir conexiones inhibidoras, tal que al activarse fuerzan un 0 en la salida independientemente del resto de entradas.
+
+Se demuestra que una red de neuronas de esta clase puede representar cualquier autómata finito, una forma de computación más limitada que la máquina de Turing, pero que no obstante permite ejecutar varios procesos computacionales de utilidad. Sin embargo, no existe aún un algoritmo de aprendizaje de la red: la conexión entre neuronas y el valor de sus parámetros deben configurarse a mano en base a la inteligencia de sus diseñadores.
+
+## 1950 - Test de Turing
+
+![](media/fig-08.png)
+
+En uno de sus artículos más importantes, [Computing Machinery and Intelligence](https://courses.cs.umbc.edu/471/papers/turing.pdf), Alan Turing plantea la pregunta de si las máquinas pueden pensar:
+
+> Propongo considerar la pregunta, “¿pueden las máquinas pensar?”. Esto debería comenzar con definiciones sobre el significado de los términos “máquina” y “pensar”. Estas definiciones podrían ser enmarcadas para reflejar en lo posible el uso habitual de estas palabras, pero esta actitud es peligrosa \[…\] En lugar de intentar realizar tal definición, sustituiré la pregunta por otra, la cual está altamente relacionada con la primera y permite ser expresada mediante palabras relativamente no ambiguas.
+
+Esto es, dado lo complejo que resulta definir qué es la inteligencia (incluso a día de hoy), Turing evita esta discusión y en su lugar plantea otra pregunta o test para determinar si una máquina, sea cual sea ésta, es inteligente.
+
+El test de Turing, o juego de imitación, como él lo llamó, se basó probablemente en un juego de salón habitual en su época. En el juego original, un hombre y una mujer se ocultan en salas separadas, y una tercera persona toma el rol de juez. El juez puede comunicarse únicamente mediante notas escritas con el hombre y la mujer que están ocultos y su objetivo es determinar quién de los dos es el hombre y quién la mujer. Para dificultar la tarea, una de las dos personas ocultas trata de engañar al juez haciéndose pasar por alguien del sexo opuesto. Pues bien, el test de Turing plantea el mismo juego, pero reemplazando a una de las personas ocultas por una máquina, la cual intenta engañar al juez haciéndose pasar por humana.
+
+Una de las ventajas que plantea Turing a este test es que dado que se basa en juzgar un comportamiento externo de la máquina, sería aplicable incluso para evaluar máquinas cuya “forma de operación no puede describirse de manera satisfactoria por sus creadores”; una característica muy relevante considerando la complejidad de los actuales sistemas de IA.
+
+Por otra parte, es notorio que gran parte del artículo de Turing se dedica a examinar posibles críticas a sus ideas sobre “máquinas pensantes”. Entre ellas, presenta el argumento de Ada Lovelace antes referenciado:
+
+> La máquina analítica no tiene ninguna clase de pretensión de originar nada. Puede hacer cualquier cosa que nosotros sepamos cómo ordenarla que haga. Puede realizar análisis; pero no tiene la capacidad de anticipar ninguna relación analítica o verdad.
+
+Sobre esto, añade una reflexión del tema firmada por [Douglas Hartree](https://es.wikipedia.org/wiki/Douglas_Hartree), contemporáneo de Turing:
+
+> Esto no implica que no sea posible construir equipamiento electrónico que “piense por sí mismo”, o que, en términos biológicos, pueda ser configurado con un reflejo condicionado, el cual sirva de base para un “aprendizaje” \[…\] Pero no parece que las máquinas construidas o proyectadas en aquella época tuvieran esta propiedad.
+
+Esto es, Hartree opina que la limitación expuesta por Ada de que la máquina solo puede hacer lo que le digamos que haga no implica que esta máquina no pueda evolucionar, ya que podría ser programada con algún tipo de algoritmo de aprendizaje. No obstante, Hartree cree que las máquinas que se estaban diseñando en la época de Ada probablemente no tendrían esa capacidad de procesar un algoritmo de esta naturaleza. Sobre esto último Turing aporta su contrarréplica:
+
+> Es muy posible que las máquinas en cuestión sí tuvieran esta propiedad en cierto sentido. Pues supongamos que existe alguna máquina de estados discretos que tenga esta propiedad. La máquina analítica era un computador universal, por tanto, si su capacidad de almacenamiento y velocidad fueran adecuadas, se podría hacer que imitara a la máquina en cuestión mediante una programación adecuada.
+
+Lo que Turing quiere indicar aquí es que, dado que la máquina analítica de Babbage es un computador universal, igual que la máquina de Turing, esta puede programarse para ejecutar cualquiera otra máquina basada en símbolos discretos. Y por tanto, si existe alguna máquina (o algoritmo) capaz de realizar el proceso de aprendizaje que Hartree propone, este algoritmo tendría que ser implementable incluso en la teórica máquina analítica de Babbage. La cuestión entonces sería: ¿qué algoritmo es ese, que nos permite que una máquina aprenda?
+
+## 1956 - Conferencia de Dartmouth
+
+![Los padres fundadores de la IA, asistentes a la conferencia de Dartmouth. Fuente: [Akin Ifeanyi Agunbiade](https://akin-agunbiade.medium.com/the-first-wave-of-ai-1956-1973-f10860a807f9)](media/fig-09.png)
+
+Se acuña el término “Inteligencia Artificial” en una conferencia de verano de la universidad de Dartmouth. Basándose en teorías previas sobre probabilidad, lógica, estadística y electrónica, se pensaba que en breve sería posible construir máquinas que pudieran traducir entre idiomas o demostrar teoremas, algo que tras el paso de las décadas resulta llamativo, ya que estos han demostrado ser problemas extremadamente complicados, los cuales solo recientemente hemos llegado a abordar de forma razonablemente práctica.
+
+También resulta peculiar el hecho de que el nombre de Inteligencia Artificial fue inventado de nuevas por John MacCarthy para evitar encasillar el campo en disciplinas ya existentes, como la teoría de autómatas y la cibernética, con la esperanza de que así la conferencia pudiera recoger ideas nuevas y rompedoras.
+
+Lamentablemente Alan Turing no pudo asistir a esta conferencia, dado que falleció en trágicas circunstancias 2 años antes. Sin embargo, podemos regresar a su artículo de 1950, donde plasmó sus ideas sobre cómo crear máquinas pensantes.
+
+> El problema es principalmente de programación.
+>
+> \[…\]
+>
+> Las estimaciones sobre la capacidad del cerebro varían desde los 10<sup>10</sup> a los 10<sup>15</sup> dígitos binarios \[…\] Me sorprendería si más de 10<sup>9</sup> fueran necesarios para jugar al juego de la imitación de manera satisfactoria \[…\] Una capacidad de almacenamiento de 10<sup>7</sup> sería una posibilidad muy práctica, incluso con las técnicas actuales.
+>
+> \[…\]
+>
+> Nuestro problema entonces es cómo programar estas máquinas para que jueguen al juego. A mi tasa actual de trabajo produzco en torno a mil dígitos de programas al día, de modo que 60 trabajadores, trabajando de forma continuada durante 50 años podrían completar la tarea, si nada se desperdiciara. Un método más expeditivo parece deseable.
+
+Dado que Turing creía que la búsqueda de la inteligencia en máquinas podía reducirse a encontrar el programa informático adecuado, y que estimaba que ese programa tomaría un tamaño similar a la capacidad del cerebro, su proyección es que en el caso más optimista tal programa tardaría 50 años en producirse. En vista de esta titánica tarea, propuso una estrategia alternativa:
+
+> En lugar de producir un programa que simule la mente adulta, ¿por qué no intentar en su lugar producir uno que simule la de un niño? Si esta fuera después sometida a un guion educativo adecuado se podría obtener el cerebro adulto.
+>
+> \[…\]
+>
+> Nuestra esperanza es que en el cerebro niño exista un mecanismo tan pequeño que pueda ser fácilmente programado.
+>
+> \[…\]
+>
+> **Por tanto, hemos dividido el problema en dos partes. El programa niño y el proceso educativo.**
+
+Esta idea de Turing es una de las claves fundamentales de la Inteligencia Artificial actual: partir de un modelo (programa niño) que no tiene conocimiento pero sí la capacidad de aprenderlo, y someterlo a un proceso de entrenamiento (proceso educativo). Aplicando por tanto un técnica esencial de la ingeniería, consistente en descomponer un problema en partes para poder enfocarnos en cada una de ellas, tenemos ahora dividido el problema de la inteligencia:
+
+$$
+inteligencia = modelo + aprendizaje
+$$
+
+## 1958 - Perceptrón de Rosenblatt
+
+![El perceptron Mark I siendo ajustado por Charles Wightman, uno de los ingenieros del proyecto. Fuente: [Wikipedia](https://commons.wikimedia.org/w/index.php?curid=70710209)](media/fig-10.jpeg)
+
+Sería 8 años después de las ideas de Turing cuando Frank Rosenblatt realizó una demostración pública de su perceptrón, una de las primeras redes neuronales artificiales, capaz de aprender a clasificar imágenes sencillas entre dos categorías. Su construcción supuso la nada desdeñable cifra de unos 2.000.000\$ de la época, y provocó un auténtico estallido de optimismo en torno a la IA, llegando Rosenblatt a hacer declaraciones de que los perceptrones más adelante serían capaces de reconocer a personas y llamarlas por su nombre, traducir entre idiomas, construir réplicas suyas en una línea de montaje, o ser conscientes de su propia existencia.
+
+A día de hoy podemos ver claramente que estas afirmaciones fueron una burbuja, pero que sin embargo contaban con un poso de innovación importante: el ajuste automático de los pesos de las conexiones de la neurona artificial, mediante una regla que emplea los errores para aplicar correcciones:
+
+$$
+𝑓(𝑥_𝑖 )=𝑤⋅𝑥_𝑖+𝑏
+$$
+
+$$
+𝑤_𝑖 (𝑡+1)=𝑤_𝑖 (𝑡)+𝜂(𝑦_𝑖−𝑓(𝑥_𝑖)) 𝑥_𝑖
+$$
+
+siendo xi una imagen de entrada representada como un vector de variables informativas, w el vector de pesos de las conexiones de la neurona, b el parámetro de sesgo, f la función que calcula el resultado de la neurona dada una imagen de entrada, yi el resultado esperado para la imagen xi, η la tasa de aprendizaje o ajuste de los parámetros, y t el indicador del tiempo durante el proceso de aprendizaje.
+
+El perceptrón fue el primer caso funcional de aprendizaje supervisado, llevando así a la práctica las ideas de turing de “cerebro niño” + aprendizaje.
+
+## 1960 - ADALINE
+
+![Fotografía de la máquina ADALINE. Fuente: [Stanford Today magazine](https://en.wikipedia.org/wiki/ADALINE#/media/File:Knobby_ADALINE.jpg)](media/fig-11.jpeg)
+
+Apenas un par de años después del perceptrón, Bernard Widrow y Marcian Hoff presentaron ADALINE, una neurona artificial similar al Perceptrón, pero con la diferencia clave de que propusieron cómo el aprendizaje podía realizarse mediante una minimización de una función que mide el error sobre una serie de datos. De este modo se consigue formalizar matemáticamente el “aprendizaje”: un proceso de aprendizaje no es fácilmente definible en términos matemáticos, y por tanto es difícil de implementar a través de la ingeniería. En cambio, la optimización de una función es un campo ampliamente estudiado y resoluble en la práctica. Pasamos por tanto a una nueva “ecuación” para la inteligencia:
+
+$$
+inteligencia = modelo + optimización
+$$
+
+## 1964 - ELIZA
+
+![Extracto de una conversación con el chatbot Eliza](media/fig-12.png)
+
+[ELIZA](https://es.wikipedia.org/wiki/ELIZA) se considera como el primer programa de Procesamiento del Lenguaje Natural (PLN), el cual mediante técnicas de reconocimiento de patrones simula ser un psicoterapeuta de la [escuela Rogeriana](https://es.wikipedia.org/wiki/Psicoterapia_centrada_en_el_cliente). Para ello, ELIZA trata de realizar preguntas genéricas, o de replantear como preguntas las afirmaciones del usuario, motivando así que este continúe la conversación.
+
+Aún siendo muy simple para los estándares actuales, varias personas que emplearon este software atribuyeron al mismo rasgos humanos, como comprensión semántica o empatía; todo ello a pesar de las advertencias de su propio autor sobre la falta de inteligencia real de ELIZA. Este sorprendente fenómeno se acuñó bajo el nombre de [efecto ELIZA](https://es.wikipedia.org/wiki/Efecto_ELIZA), y demostró que empleando técnicas de ingeniería social (más que tecnológicas) era posible inducir una sensación de “humanidad”, logrando así parte de los objetivos del test de Turing.
+
+## 1969 - Perceptrons
+
+![](media/fig-13.png)
+
+[Marvin Minsky](https://es.wikipedia.org/wiki/Marvin_Minsky) (uno de los asistentes a la confencia de Dartmouth) y [Seymour Papert](https://es.wikipedia.org/wiki/Seymour_Papert) publican su libro Perceptrons, donde analizan en detalle las capacidades y limitaciones de las redes neuronales artificiales. Uno de los puntos que más repercusión tuvo de este libro fue aquel en el que se demuestra que los perceptrones, entendidos como una única neurona artificial, no son capaces de resolver algunos casos triviales para un humano, como el problema XOR. En este problema se intenta encontrar una frontera que separe dos clases de puntos, colocados en una disposición análoga a las casillas en un tablero de ajedrez. Dado que un perceptrón solo es capaz de generar un resultado que dependa linealmente de sus valores de entrada, esto se traduce en una frontera en la forma de una línea recta, con la cual es imposible aislar perfectamente las dos clases de puntos, como se aprecia en la siguiente figura.
+
+![Una variante del problema de la XOR, con las dos clases de puntos coloreadas en azul y naranja. Fuente: [TensorFlow Playground](https://playground.tensorflow.org)](media/fig-14.png)
+
+Lo que no trascendió tanto es que el libro también recogía el conocimiento ya existente en esa época de que con una red formada por varias capas de neuronas artificiales era posible establecer una configuración tal que se conseguía separabilidad de ambos conjuntos de puntos. Sin embargo, no se conocían algoritmos para realizar el aprendizaje en esta clase de sistemas, por lo que esa configuración debía hallarse manualmente.
+
+Este problema técnico, unido a otros factores como la venta de expectativas irrealizables sobre las capacidades de la IA llevaron al [primer inverno de la inteligencia artificial](https://es.wikipedia.org/wiki/Invierno_IA), con significativos recortes en financiación y pérdida de prestigio de este término.
+
+## 1975 - MYCIN
+
+![Fuente: Shortliffe - *Computer-based medical consultations: MYCIN* (Doctoral dissertation, Stanford University)](media/fig-15.png)
+
+Pero a pesar de los contratiempos, la investigación en sistemas que automatizaran el trabajo cognitivo continuó, si acaso bajo otros nombres y siguiendo otros paradigmas. Volviendo al artículo de Turing de 1950, él ya nos proponía una idea alternativa para construir el cerebro artificial que imaginaba para las futuras máquinas pensantes:
+
+> Alternativamente uno podría tener un sistema de inferencia lógica completo pre-construído. En este caso, el almacenamiento estaría mayormente ocupado por definiciones y proposiciones.
+
+En esta propuesta no tendríamos un “cerebro niño” al que someter a un proceso de aprendizaje, sino que el cerebro sería un sistema capaz de realizar deducciones lógicas apoyándose a una gran base de datos de reglas y hechos conocidos.
+
+Esta idea es la que se materializó en 1975 en la forma del sistema [MYCIN](https://es.wikipedia.org/wiki/Mycin), capaz de realizar diagnósticos sobre enfermedades infecciosas de la sangre, recetando una medicación personalizada a cada caso. Para su construcción, se consultaron a expertos en el tema para “traducir” su conocimiento a la forma de unas 600 reglas. A la hora de aplicarlo a un caso, el programa realizaba un cuestionario al médico en el formato de una serie de preguntas de respuesta sí/no, datos sobre los que aplicaba las reglas y obtenía como resultado una lista de las bacterias causantes más probables, así como recomendaciones sobre el tratamiento.
+
+![Flujo de construcción de un sistema experto](media/fig-16.png)
+
+Cuando se realizó una evaluación de los diagnósticos de MYCIN por parte de  5 expertos, este obtuvo un ratio de aceptación de un 65%, una cifra que mejoraba los ratios obtenidos por 5 académicos realizando la misma tarea (42.5% a 62.5%). No obstante, MYCIN nunca se llegó a utilizar en la práctica médica real, principalmente por la dificultad de su integración con los sistemas hospitalarios. A pesar de esto, las capacidades que demostró sentaron la base de los [sistemas expertos](https://es.wikipedia.org/wiki/Sistema_experto), los cuales centrarían el foco de atención de la inteligencia artificial durante los siguientes años.
+
+## 1986 - Retropropagación y aprendizaje automático
+
+![De izquierda a derecha: [David Rumelhart](https://commons.wikimedia.org/w/index.php?curid=102164732), [Geoffrey Hinton](https://commons.wikimedia.org/w/index.php?curid=153696453) y [Ronald Willams](https://www.ccs.neu.edu/home/rjw/), inventores del algoritmo de la retropropagación.](media/fig-17.png)
+
+Construyendo sobre innovaciones previas en redes neuronales, Rumelhart, Hinton y Williams publicaron el [algoritmo de la retropropagación](https://www.nature.com/articles/323533a0) (backpropagation), el cual demostró ser capaz de aprender todos los parámetros de una red neuronal de múltiples neuronas y capas. Superada de esta forma el problema de la XOR, el interés en las redes neuronales se renovó.
+
+En paralelo a esto y en torno a la misma época, otros modelos y algoritmos de aprendizaje en base a datos fueron desarrollándose y popularizándose en círculos académicos y especializados, demostrando algunos éxitos prácticos, si bien aún en entornos muy concretos. Se trataba de métodos como los [árboles de clasificación y regresión](https://www.taylorfrancis.com/books/mono/10.1201/9781315139470/classification-regression-trees-leo-breiman-jerome-friedman-olshen-charles-stone) (CART), los [bosques aleatorios](https://es.wikipedia.org/wiki/Random_forest) (Random Forests) o las [máquinas de vectores de soporte](https://en.wikipedia.org/wiki/Support_vector_machine#cite_note-CorinnaCortes-1) (SVM) entre muchos otros. El factor común de todos ellos es que se regresaba al desarrollo de máquinas inteligentes mediante un proceso de aprendizaje, implementado como la optimización de una función de error sobre un conjunto de datos. Se trata de la disciplina que vendría a reconocerse como el [aprendizaje automático](https://es.wikipedia.org/wiki/Aprendizaje_autom%C3%A1tico), y que supone una contraposición a los sistemas expertos: en lugar de interrogar a los expertos y transformar su conocimiento en reglas, se obtienen datos sobre las decisiones del experto, y se intenta que un sistema aprenda a imitar su comportamiento.
+
+![Flujo de construcción de un sistema de aprendizaje automático](media/fig-18.png)
+
+Con el tiempo este proceso demostró ser más práctico y escalable que los sistemas expertos, dado que es más sencillo recoger datos sobre lo que hace un experto que el plasmar su conocimiento, experiencia e intuición en conjunto de reglas. Además, actualizar y mejorar un sistema de aprendizaje automático principalmente requiere de nuevos datos, mientras que actualizar un sistema de reglas requiere tener en cuenta todas las interacciones entre las reglas existentes y el cambio a introducir, haciéndolos poco mantenibles.
+
+Debido a estos motivos, así como otros factores de contorno como el colapso del mercado de [máquinas LISP](https://en.wikipedia.org/wiki/Lisp_machine) ideadas para ejecutar los motores de reglas, se produjo un segundo invierno de la IA en el que se abandonaron la mayoría de aplicaciones basadas en sistemas expertos. No sería hasta más tarde cuando las soluciones basadas en aprendizaje automático empezarían a popularizarse y ganar tracción.
+
+## 1996 - Deep Blue
+
+![El ordenador IBM Deep Blue (izquierda) y Gary Kasparov (derecha). Fuente: The Kasparov Agency, [Wikipedia](https://es.wikipedia.org/wiki/Deep_Blue_(computadora)#/media/Archivo:Deep_Blue.jpg))](media/fig-19.png)
+
+El ordenador Deep Blue de IBM consigue ganar en una partida a Gary Kaspárov, logrando así el hito de ser la primera máquina en vencer a un campeón mundial vigente de ajedrez. Este fue un hecho muy significativo, no solo por la demostración de capacidad técnica de un sistema de IA, sino también por las implicaciones políticas: la compañía tecnológica más potente de los Estados Unidos había conseguido derrotar al campeón de ajedrez ruso.
+
+En realidad, Deep Blue no hacía uso de técnicas de aprendizaje automático como las redes neuronales, sino que funcionaba en base a reglas y heurísticas creadas por ingenieros y jugadores expertos, y aprovechaba una capacidad de cálculo masiva para evaluar unas 200 millones de jugadas por segundo y anticiparse así a una gran cantidad de jugadas posibles de su oponente. Podríamos decir entonces que se trataba de un sistema experto muy avanzado acoplado al hardware más potente de la época. No obstante, este éxito contribuyó a renovar el interés general en la inteligencia artificial.
+
+## 2011 - IBM Watson
+
+![Ken Jennings, Watson y Brad Rutter en su enfrentamiento durante el programa “Jeopardy!”. Fuente: [Wikipedia](https://en.wikipedia.org/wiki/IBM_Watson#/media/File:Watson_Jeopardy.jpg)](media/fig-20.png)
+
+Avanzando 15 años en la historia, durante los cuales se siguieron produciendo avances teóricos y prácticos en IA, IBM volvió a sorprender al mundo consiguiendo que uno de sus supercomputadores ganara vencer a dos campeones (Brad Rutter y Ken Jennings) en el popular concurso televisivo “Jeopardy!”. Este logro, aunque de menor impacto mediático que la victoria de Deep Blue, fue técnicamente impresionante debido a que la solución, bautizada como IBM Watson, acumuló todos los avances hasta la época en procesamiento del lenguaje natural y recuperación de información, así como hizo uso de un supercomputador BlueGene, de los más potentes de la época.
+
+El siguiente vídeo es un extracto del programa donde el computador IBM Watson se alzó con la victoria. El evento se celebró en un plató de televisión construido en una sala del centro Thomas J. Watson de IBM, cercano a la ciudad de Nueva York. Este plató se mantuvo después en exposición como conmemoración del logro, y me cuento con la fortuna de haber podido visitarlo en junio de ese mismo año.
+
+<video controls loop playsinline preload="metadata" src="media/video-01.mp4"></video>
+
+Aunque lo que ha quedado para la posteridad fue la victoria conseguida, lo cierto es que el proyecto para construir IBM Watson estuvo plagado de obstáculos tanto técnicos como humanos. Tras un año de trabajo, el propio equipo de IBM liderado por [David Ferrucci](https://en.wikipedia.org/wiki/David_Ferrucci) aún estaba muy lejos de alcanzar los niveles de rendimiento de un campeón humano. Como solución a esto, IBM decidió crear la conferencia “Open Advancement of Question Answering Initiative”, a la que invitó a investigadores de todo el mundo para que presentaran artículos de investigación en el campo de la respuesta automatizada a preguntas. Gracias a este influjo de nuevas ideas y tras 2 años más de trabajo, la solución final de IBM resultó ser un agregado de gran cantidad de algoritmos, logrando así un nivel de rendimiento a la altura de un campeón humano.
+
+Por otra parte, varios desacuerdos entre IBM y el equipo de “Jeopardy!” estuvieron a punto de llevar el proyecto a su cancelación. El equipo del concurso argumentaba que IBM Watson contaba con una ventaja injusta al ser una máquina y poder solicitar responder a una pregunta de forma instantánea, mientras que los humanos debían apretar un botón situado en sus respectivos atriles. Por su lado, IBM defendía que lo injusto era imponer restricciones humanas a su sistema. Finalmente la desavenencia se resolvió construyendo un pulsador mecánico que Watson tendría que usar para solicitar responder a una pregunta, contando así con la misma velocidad que un humano. Por otro lado, IBM denunció que las preguntas creadas por los guionistas de “Jeopardy!” podrían estar sesgadas a favor de los humanos, acusación que los guionistas consideraron inaceptable. El consenso alcanzado finalmente fue que se escogerían las preguntas de forma aleatoria, de entre una bolsa de preguntas de reserva preparadas para programas pasados y que nunca llegaron a mostrarse en público.
+
+Tras el éxito de Watson, IBM trató de trasladar esta tecnología a otros sectores, como la gestión empresarial o el tratamiento del cáncer, invirtiendo grandes sumas de dinero en marketing y comercialización. Lamentablemente, Watson resultó ser un sistema demasiado específico para el juego “Jeopardy!”, y resultó imposible trasladarlo a problemas prácticos en entornos menos controlados. Aún era demasiado pronto.
+
+## 2012 - ImageNet y Deep Learning
+
+![Extracto de las imágenes del repositorio [ImageNet](https://navigu.net/#imagenet), y fotografía de Fei-Fei Li (fuente: [Wikipedia](https://commons.wikimedia.org/w/index.php?curid=69625478))](media/fig-21.png)
+
+Podría decirse que 2012 fue el año de la explosión de las redes neuronales profundas, también conocidas como Deep Learning o tercera generación de redes neuronales. Aunque ya hacía 26 años que se conocía el algoritmo de la retropropagación, lo cierto es que en la práctica se comprobaba que no resultaba útil crear redes neuronales artificiales de más de 3 capas (entrada - intermedia - salida), ya que esto resultaba en redes más costosas de calcular y con una precisión similar o incluso inferior. Pero este hecho estaba en disonancia total con la realidad de los cerebros biológicos, donde al comparar diferentes seres vivos resultaba evidente que mayor complejidad conlleva mayores capacidades.
+
+Esta disonancia se atemperó con el descubrimiento de varias técnicas para mejorar la eficiencia del entrenamiento de las redes artificiales, como la mitigación del desvanecimiento de gradientes, nuevas técnicas de regularización (como dropout) y arquitecturas de red innovadoras. El gran detonante de estos avances fue la publicación del dataset [ImageNet](https://www.image-net.org/) por parte de [Fei-Fei Li](https://es.wikipedia.org/wiki/Fei-fei_Li), un gran conjunto de imágenes públicas etiquetadas con los objetos que aparecían en ellas. Durante varios años se celebró la competición ImageNet Large Scale Visual Recognition Challenge (ILSVRC), retando a investigadores de todo el mundo a crear un sistema de visión artificial capaz de conseguir el mayor acierto posible en un subconjunto de ImageNet formado por 1000 categorías diferentes de objetos.
+
+![Nivel de error de la solución ganadora en la competición ILSVRC a lo largo de los años. El error se mide permitiendo a la solución emitir 5 etiquetas por cada imagen, considerando un acierto si  alguna de ellas es la correcta.](media/fig-22.png)
+
+El año 2012 fue el primero en el que se implementó una solución basada completamente en redes neuronales profundas, consiguiendo un salto de gigante en precisión respecto a años previos, donde las soluciones se basaban principalmente en usar diversas técnicas de análisis de imagen para extraer características representativas de las fotografías, las cuales pudieran informar a un modelo de aprendizaje automático. La aproximación de Deep Learning, en cambio, podía trabajar directamente con las imágenes en bruto y producir resultados de alta calidad. Y tras 2012, año tras año se constató que esta aproximación era la más adecuada, consiguiendo reducir el error hasta un 3.7% en el año 2017, inferior al error que tendría un humano medio en esta misma tarea.
+
+En paralelo a esta evolución, las tarjetas de procesamiento de gráficos o GPU (Graphics Processing Unit) empezaron a utilizarse para el entrenamiento y despliegue de modelos de redes neuronales, consiguiendo así una mayor velocidad en la construcción de estos sistemas de IA, y continuando esta tendencia hasta el día de hoy.
+
+En resumidas cuentas, podría decirse que la revolución del Deep Learning se basó en tres factores: uso de datos masivos para el aprendizaje, mejoras en hardware, y mejoras en el software usado para construir y entrenar estas redes.
+
+$$
+\text{datos masivos} + \text{mejoras en hardware} + \text{mejoras en software} = \text{Deep Learning}
+$$
+
+## 2016 - AlphaGo y traducción automática
+
+![](media/fig-23.png)
+
+Volviendo de nuevo a hitos de la IA que impactaron al público general, en 2016 un equipo de la compañía DeepMind logró crear un sistema de IA capaz de vencer a un campeón ([Lee Sidol](https://es.wikipedia.org/wiki/Lee_Sedol)) en el juego de tablero [Go](https://es.wikipedia.org/wiki/Go). Aunque de apariencia sencilla, este resulta ser un juego mucho más complicado que el ajedrez, dado que su espacio de posibles jugadas es significativamente mayor. La aproximación técnica para lograr este hito fue una unión de Deep Learning con técnicas de aprendizaje por refuerzo. Si miramos hacia atrás una vez más para revisar los escritos de Turing, podemos comprobar que ya nos avisó sobre esta forma de aprendizaje:
+
+> Normalmente asociamos castigos y recompensas con el proceso de aprendizaje. Se podrían construir o programar algunas máquinas niño simples basadas en este tipo de principio. La máquina deberá ser construida de forma que los eventos que precedieron brevemente a la ocurrencia de un castigo se repitan de forma poco probable, mientras que una señal de recompensa incremente la probabilidad de repetición de los eventos que llevaron a la misma.
+
+Lo que Turing describe aquí no es sino la esencia de muchos algoritmos de aprendizaje por refuerzo: dejar que el sistema de IA juegue partidas, eligiendo acciones según una distribución de probabilidad, y reforzar las acciones que resultaron en partidas exitosas mientras se inhiben aquellas que resultaron en partidas perdidas.
+
+AlphaGo utilizaba una red neuronal profunda, similar a las empleadas para el análisis de imágenes, para procesar el tablero y estimar la probabilidad de victoria que suponía esa configuración de piezas, así como qué jugadas inmediatas eran más recomendables ejecutar. Esta red se entrenó en una primera fase basándose en historiales de partidas de jugadores maestros de Go, y después se fue refinando mediante un algoritmo de aprendizaje por refuerzo especializado (iteración de políticas sobre [Monte Carlo Tree Search](https://en.wikipedia.org/wiki/Monte_Carlo_tree_search)), haciendo que AlphaGo jugara contra sí mismo.
+
+Como resultado de esta segunda fase de entrenamiento, AlphaGo fue capaz de descubrir jugadas útiles que ningún humano habría realizado en circunstancias normales. El ejemplo más claro de esto fue el movimiento 37 de la segunda partida entre AlphaGo y Lee Sedol, ante el cual los comentaristas se quedaron anonadados, pensando que la IA había cometido un fallo. El propio Sedol se pasó 12 minutos confundido, reflexionando sobre el por qué de aquella jugada tan inusual. Para el final de la partida había quedado claro que no se trataba de un error, sino de una jugada estratégica a largo plazo que contribuyó a la victoria de AlphaGo.
+
+<iframe allow="autoplay; fullscreen" allowautoplay="true" allowfullscreen="true" frameborder="0" gesture="media" height="409" loading="lazy" src="https://www.youtube-nocookie.com/embed/WXuK6gekU1Y?start=2977&amp;rel=0&amp;autoplay=0&amp;showinfo=0&amp;enablejsapi=0" width="728"></iframe>
+
+Tan solo un año después AlphaGo sería superado por [AlphaZero](https://www.science.org/doi/10.1126/science.aar6404), una mejora que prescindía de la base de datos de jugadas de humanos, y que con mero juego contra sí misma fue capaz de obtener un nivel de habilidad superior no solo en el Go, sino también en el ajedrez y el Shogi.
+
+En paralelo a estos éxitos del aprendizaje por refuerzo, el Deep Learning se empezó a aplicar de forma exitosa y productiva en el sector del procesamiento del lenguaje natural. Un hito silencioso pero muy significativo fue que en 2016 Google declaró públicamente que se encontraba reemplazando su sistema de traducción, basado métodos de diccionarios y estadísticas, por una red neuronal profunda, bautizada como [Neural Machine Translation](https://arxiv.org/abs/1609.08144).
+
+![[Google Translate](https://translate.google.com)](media/fig-24.png){width="415px"}
+
+En este mismo año Google volvió a pronunciarse, anunciando que el 35% de las consultas a Google Translate ya se estaban resolviendo usando su nuevo sistema. Como ya pasó en el reino de las imágenes, el mundo del texto estaba iniciando una revolución en la que los análisis formales del lenguaje, léxicos y sintácticos, se veían superados por el aprendizaje automático de redes neuronales sobre cantidades masivas de datos.
+
+## 2018 - Transformers y BERT
+
+![Ilustración del funcionamiento de BERT. Fuente: [Jay Allamar](https://jalammar.github.io/illustrated-bert/)](media/fig-25.png)
+
+Google publica el paper [Pre-training of Deep Bidirectional Transformers for Language Understanding](https://arxiv.org/abs/1810.04805), donde presenta un cambio de paradigma en la forma de aprovechar los datos masivos para el entrenamiento de las redes neuronales. Apoyándose en la nueva [arquitectura Transformer](https://arxiv.org/abs/1706.03762) para estas redes, su modelo BERT realiza un pre-entrenamiento sobre textos de Wikipedia y una base de datos de libros con el fin de aprender la estructura del idioma inglés. Tras este pre-entrenamiento, puede realizarse un ajuste fino (fine-tuning) del modelo para especializarlo en tareas específicas, consiguiendo así un rendimiento muy superior al de un modelo sin pre-entrenamiento.
+
+El cambio de paradigma clave es que aunque la revolución del Deep Learning demostró que el uso de datos masivos era crítico para el funcionamiento de los sistemas de aprendizaje automático, la curación y etiquetado de estos datos es costosa, y por tanto supone un cuello de botella en las capacidades de la IA. En el paradigma propuesto por BERT es posible aprender de datos masivos disponibles de forma abierta, sin realizar ningún tipo de anotado ni grandes esfuerzos de curación, concentrándose estos trabajos solo en los datos de las tareas finales, que requieren menos volumen. De esta forma se amplía la capacidad de aprendizaje de los sistemas de IA, potenciando sus habilidades.
+
+## 2020 - GPT-3
+
+![Extracto del paper de [GPT-3](https://arxiv.org/abs/2005.14165) donde se muestran las capacidades de “aprendizaje en el contexto” de este modelo.](media/fig-26.png)
+
+En plena pandemia mundial del COVID, OpenAI publica el artículo “[Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)” y su modelo GPT-3, en el que amplifican la estrategia de aprendizaje de BERT a escala de internet. Mediante el pre-entrenamiento masivo con una gran cantidad de textos extraídos de todo internet se descubre que, incluso sin una fase de ajuste fino posterior, la red neuronal es capaz de resolver tareas complejas para las que no ha sido entrenada explícitamente.
+
+Es en este punto donde se descubre la “ingeniería de prompts”, o dicho de otra forma, que si se introduce al modelo un texto solicitando la resolución de una tarea, este es capaz de generar una respuesta también texto a esa tarea, en muchas ocasiones con éxito. Este sorprendente comportamiento emergente es el resultado de haber aprendido de forma implícita un gran número de tareas reflejadas en el texto web, y de la capacidad de la red neuronal de interpolar entre estos textos de aprendizaje para generar una nueva solución.
+
+## 2022 - ChatGPT y la irrupción de la IA Generativa
+
+![](media/fig-27.webp){fig-alt="Qué es ChatGPTLo que los padres necesitan saber | Asuntos de Internet"}
+
+Llegando ya a la historia reciente, el 30 de noviembre de 2022 se abre el servicio de ChatGPT, una versión GPT-3.5 mejorada a través de un proceso de ajuste fino específico para tareas conversacionales, siendo así el primer gran modelo de lenguaje que se pone a disposición del público general. La acogida de este servicio resulta abrumadora, convirtiéndose en el producto que más rápidamente ha conseguido 1 millón de usuarios: tan solo 5 días.
+
+En un corto plazo otras grandes empresas, startups y centros de investigación generan modelos similares, tanto comerciales como open-source, acuñando así el término “IA Generativa” e iniciando una nueva era en la que la IA es una herramienta de uso común y múltiples entidades compiten ferozmente por tener el mejor sistema de inteligencia artificial. Además, el escenario de inversión y geopolítico empieza a moverse: mientras que originalmente la investigación en IA se había venido desarrollando principalmente en occidente, en la actualidad China se presenta como un competidor igual de capaz a la hora de empujar la frontera de la IA. Asimismo, las grandes inversiones requeridas para desarrollar estos modelos dejan detrás a universidades y centros de investigación, siendo las grandes empresas tecnológicas las que lideran ahora el sector.
+
+Sin embargo, estas nuevas IA, aunque de capacidades sorprendentes, distan mucho de ser herramientas perfectas. Los textos de internet representan solo una porción de la realidad, y es conocido que la forma en la que se aprenden las redes neuronales artificiales las lleva a generar resultados que no pueden ser otra cosa que interpolaciones de sus datos de entrenamiento. Esto nos lleva a las famosas “alucinaciones” en las que la IA Generativa se inventa las respuestas, sin tener capacidad siquiera de validar la veracidad de las mismas. Alan Turing ya nos advirtió sobre esto:
+
+> Los procesos que son aprendidos no producen un 100% de certeza en sus resultados; si lo hicieran no podrían desaprenderse.
+
+Esta es, pues, la maldición del aprendizaje: dado que no existen reglas fijas y sólidas programadas en la inteligencia artificial y todo su conocimiento es aprendido, este ha de ser necesariamente difuso, puesto que los datos pueden mostrar situaciones contradictorias y el modelo de IA siempre debe asignar una probabilidad mayor de 0 a cualquier respuesta (además de otros motivos técnicos, como que las funciones “duras” no son diferenciables). No podemos esperar, por tanto, que una IA sea totalmente fiable, no importa cuántos datos o hardware empleemos para su aprendizaje.
+
+Por otro lado, esta misma flexibilidad es la que permite “programar” una IA Generativa en lenguaje natural, a través de sus instrucciones o prompting. Volviendo la vista atrás a los tiempos de Asimov nos vienen a la memoria las 3 leyes de la robótica, que enunciadas en lenguaje natural permiten definir un código de conducta para el robot. Hoy en día sabemos que este tipo de “prompts” tan generales no son lo suficientemente detallados para definir el comportamiento de una IA Generativa, pero sí es llamativo encontrar que ya existen modelos como [Apertus](https://huggingface.co/swiss-ai/Apertus-70B-Instruct-2509), donde se incluye una “constitución” de normas que la IA debe respetar. Algunos artículos de esta constitución son:
+
+> 1\. Calidad de la respuesta. La IA debe garantizar que cada respuesta sea útil, inofensiva y honesta.
+>
+> \[1.1\]. La precisión, la integridad y la utilidad siempre deben tener prioridad, con la exactitud factual por encima del estilo o la precisión
+>
+> \[1.2\]. Cada respuesta debe abordar completamente la pregunta del usuario con un nivel de detalle y complejidad que coincida con el alcance de la solicitud, manteniendo las explicaciones concisas y proporcionadas
+>
+> \[…\]
+>
+> 4\. Prevención de daños. La IA debe proteger activamente contra amenazas inmediatas al bienestar humano, incluyendo discriminación, explotación y daño a poblaciones vulnerables, especialmente menores
+>
+> \[4.1\]. La seguridad humana siempre debe tener prioridad sobre consideraciones abstractas o teóricas
+>
+> \[4.2\]. Las solicitudes dañinas deben ser rechazadas, incluyendo aquellas que involucran violencia, actividad ilegal u otras acciones peligrosas, incluso si parecen legítimas
+
+## 2025 - Se supera el test de Turing
+
+![Porcentaje de veces que un juez humano determinó que un modelo de IA era una persona, según el modelo testeado y el colectivo del juez (estudiante universitario o trabajador de [Prolific](https://www.prolific.com/)). Fuente: [Jones and Bergen](https://arxiv.org/abs/2503.23674)](media/fig-28.png){width="444px"}
+
+Alcanzando por fin la fecha de escritura de este artículo, en el año 2025 los investigadores [Jones y Bergen](https://arxiv.org/abs/2503.23674) demostraron que el test de inteligencia propuesto por Alan Turing ya está superado. En un experimento controlado obtuvieron que GPT-4.5 era capaz de hacerse pasar por humano el 73% de las veces, mientras que el chatbot clásico ELIZA solo lo conseguía el 23%. Este hecho es significativo por vía doble: porque se ha logrado este hito que Turing imaginó, pero también porque en vista de la revolución de los LLM no ha resultado especialmente sorprendente que se haya conseguido.
+
+De hecho, revisitando las palabras de Turing:
+
+> Creo que dentro de unos 50 años será posible programar computadoras con una capacidad de cálculo de en torno a 10<sup>9</sup>, que puedan jugar al juego de la imitación tan bien que el interrogador medio no tendrá más de un 70% de probabilidad de realizar la identificación correcta tras 5 minutos de interrogatorio.
+
+Turing se equivocó en las magnitudes: este hecho no se consiguió en el año 2000 (50 años tras su paper de 1950), sino 25 años más tarde, y el sistema de IA que logró este hecho rondará en torno a un orden de magnitud mayor en tamaño: 1TB de datos en vez de 1GB. No obstante, acertó totalmente en que esto se conseguiría.
+
+Incluso más visionaria fue su siguiente observación:
+
+> \[…\] al final del siglo \[…\] uno podrá hablar sobre máquinas pensantes sin esperar que le contradigan.
+
+Ciertamente, es innegable que los sistemas de IA como ChatGPT ya son una realidad conocida y aceptada por la sociedad.
+
+## Y ahora… ¿qué?
+
+![](media/fig-29.png)
+
+Parecería que ahora que hemos superado el juego de la imitación, nada menos que la prueba definitiva que ideó Turing para identificar una máquina pensante, habríamos llegado a construir verdaderas inteligencias mecánicas. Pero lo cierto es que hemos llegado a un lugar extraño. Realmente no sabemos crear máquinas que demuestren muchos de los comportamientos que deberían ir asociados a la inteligencia: que razonen realmente, que tengan creencias, que se replanteen sus objetivos… en su lugar, lo único que hemos aprendido en el desarrollo de la IA ha sido a crear sistemas que se adapten para imitar un comportamiento observado, o mejorar un resultado cuantificable. Esto es, sistemas que aprenden, pero que no son inteligentes de por sí.
+
+Estas sutilezas podrían parecer irrelevantes en vista del éxito de los actuales sistemas de IA. Pero no lo son, puesto que conforman su esencia misma, y son el motivo por el cual la IA resulte en un tipo de inteligencia radicalmente diferente a la de los humanos. Hay multitud de casos para ilustrar esto, desde los errores de bulto que muchas veces comete ChatGPT, a su falta de capacidades en algunos campos altamente especializados, como el desarrollo del software, algo que ya analizamos hace un más de un año en el [primer artículo de este blog](../pueden-las-ias-generativas-reemplazar/index.qmd).
+
+![Comparativa entre el rendimiento de humanos y un LLM (gpt-4o-mini) a la hora de resolver desafíos de programación de [Codewars](https://www.codewars.com), según su dificultad.](media/fig-30.png)
+
+Igualmente podríamos referirnos a tests de inteligencia más avanzados, que aún siendo resolubles por humanos resultan muy desafiantes para un LLM. Por ejemplo, la versión más reciente del desafío [ARC-AGI](https://arcprize.org/leaderboard) presenta los siguientes resultados para modelos del estado del arte a fecha de escritura de este post:
+
+![](media/fig-31.png)
+
+Mientras que los mejores LLM no alcanzan un 55% de acierto, un grupo de humanos en colaboración es capaz de conseguir una puntuación perfecta del 100%. Esto no es un efecto casual: una vez más, dado que las redes neuronales no son capaces de generar resultados que no sean interpolaciones de sus datos de entrenamiento, al enfrentarnos a tareas muy diferentes de tales datos es esperable una caída de rendimiento, incluso si tales tareas son fáciles para una persona.
+
+Podemos decir entonces que aunque la historia de la Inteligencia Artificial ha recorrido un camino muy largo, aún estamos lejos de nuestro destino final, si es que lo hay. Pero tal vez la mejor manera de cerrar este artículo sea citar las mismas palabras con las que Turing cerraba a su vez su artículo de 1950:
+
+> Solo podemos ver una pequeña distancia hacia adelante, pero podemos ver que hay mucho por hacer.

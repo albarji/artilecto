@@ -1,0 +1,32 @@
+project:
+  type: website
+  resources:
+    - "p/*/media/**"
+  render:
+    - index.qmd
+    - about/index.qmd
+    - "p/*/index.qmd"
+
+website:
+  draft-mode: visible
+  title: Investigando el Artilecto
+  navbar:
+    background: light
+    right:
+      - text: Inicio
+        href: index.qmd
+      - text: Acerca de
+        href: about/index.qmd
+    search: false
+  search: false
+
+lang: es
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    html-math-method: mathml
+    date-format: long
+    grid:
+      body-width: 760px
+      margin-width: 275px

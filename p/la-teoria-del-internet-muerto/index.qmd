@@ -1,0 +1,166 @@
+---
+title: "La teoría del internet muerto"
+subtitle: "¿Cómo ha cambiado internet desde sus inicios? ¿Cómo afrontaremos su eventual saturación de contenidos generados por IA?"
+author: Álvaro Barbero Jiménez
+date: 2025-08-14
+image: media/fig-01.png
+toc: true
+toc-title: En este artículo
+lightbox: true
+---
+
+Hace unos meses hablaba con un amigo en una cafetería, y me contó algo que ya había oído resonar en otras personas: cada vez es más difícil encontrar algo en internet. O mejor dicho, encontrar **algo** **de verdad** en internet.
+
+¿Qué quiere decir **algo** **de verdad**? Pues aplicarían dos acepciones de esta expresión
+
+-   Algo que sea cierto, conforme con la realidad.
+-   Algo que sea auténtico, y no una impostura.
+
+Vamos a hacer un viaje por cómo ha evolucionado internet en torno a ambas ideas. Pero antes de eso, empecemos por el inicio.
+
+## La primera era de internet: era de la creación
+
+![](media/fig-02.png)
+
+Yo no viví los inicios de internet. A España esta tecnología llegó con un poco de retraso, así que me perdí aquellos años del internet primigenio, donde las universidades publicaban sus [BBS](https://es.wikipedia.org/wiki/Bulletin_Board_System) y solo los iniciados en una suerte de conocimientos secretos podían acceder a este mundo oculto. Pero sí viví la época en la que empezaron a aparecer los módems para que los hogares pudieran acceder a la red a través de la conexión telefónica.
+
+Aquello era aún muy rudimentario: la conexión a internet ocupaba el mismo canal que la línea telefónica, por lo que bastaba descolgar un teléfono accidentalmente para empezar a escuchar extraños chirridos, y que la conexión se cayera. Tampoco era posible recibir llamadas: cualquiera que llamara mientras estuviéramos en internet recibía la señal de línea ocupada. Menos cuando llamaba mi abuela, que siempre conseguía tirar abajo la conexión y que su llamara entrara. Pero es que ya saben ustedes cómo son las abuelas.
+
+Aunque lo que más recuerdo es el sonido del modem conectándose a la red. Hoy día parece algo completamente marciano, pero así era entonces. El grupo OK Go le dedicó una canción y todo:
+
+<iframe allowfullscreen="true" frameborder="0" gesture="media" scrolling="no" src="https://w.soundcloud.com/player/?auto_play=false&amp;buying=false&amp;liking=false&amp;download=false&amp;sharing=false&amp;show_artwork=true&amp;show_comments=false&amp;show_playcount=false&amp;show_user=true&amp;hide_related=true&amp;visual=false&amp;start_track=0&amp;url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F177873512"></iframe>
+
+`“And though the world might forget, she's still living on telnet”`
+
+El caso es que aquel internet era pequeño, al menos en términos relativos comparados con el actual. Existía gente que publicaba sus páginas web sobre temas de lo más pintoresco, pero no eran tantos, y era difícil llegar a ellos. Mientras que hoy día es realmente extraño tener que pasar del décimo resultado de Google para encontrar lo que queremos, recuerdo perfectamente llegar hasta la décima página de resultados de [AltaVista](https://es.wikipedia.org/wiki/AltaVista), el buscador de la época, cuando los términos de búsqueda eran complejos o poco conocidos. Internet era un mundo nuevo, lleno de tesoros, pero que requerían tiempo y esfuerzo encontrar.
+
+Unos años más tarde llegaría el buscador de Google, y AltaVista acabaría desapareciendo: Google era mucho mejor, nos ofrecía resultados que encajaban mucho más con nuestras búsquedas y así hacía nuestras expediciones por internet más sencillas, y por tanto más fructíferas. Además, la proliferación de portales como [GeoCities](https://es.wikipedia.org/wiki/GeoCities) ayudó a que muchas personas crearan webs donde compartir sus intereses. Era un internet crudo, cutre y de muy dudoso gusto estético, como podéis ver en [esta reconstrucción que hizo xkcd](https://nullroute.lt/mirrors/xkcd-geocities/xkcd.com/) para conmemorar el cierre definitivo de GeoCities. O en la página de [Nathalie Lawhead](https://alienmelon.com/) (a.k.a. alienmelon), una artista / creadora de videojuegos que se ha afianzado en ese estilo. En mi adolescencia yo mismo participé en el incipiente ciberespacio, publicando una página en Geocities donde compartía los videojuegos amateur que creaba.
+
+Hoy ya nada de eso existe. Porque el (ciber)mundo cambió.
+
+![[ƎNA](https://x.com/blankpapper_/status/1924867903536693490) nos recuerda que Internet ya no es lo que fue.](media/fig-03.jpeg){width="396px"}
+
+## Segunda era de internet: era de la masificación
+
+![](media/fig-04.png)
+
+Aunque no soy un estudioso de la evolución de internet, como habitante del ciberespacio sí creo que hay dos elementos que cambiaron fundamentalmente las dinámicas del mundo virtual: la Web 2.0 y el SEO.
+
+La [Web 2.0](https://es.wikipedia.org/wiki/Web_2.0) fue un cambio del paradigma de internet. No es que los protocolos TCP/IP evolucionaran a una nueva versión, sino que paulatinamente fue variando cómo los navegantes podían interactuar con las páginas que visitaban. Originalmente había una distinción muy clara entre aquellos que creaban internet, y aquellos que eran meros visitantes. Al igual que un visitante a una biblioteca, los que por allí pasaban podían consultar los libros que quisieran, pero convertirse en autor de un texto nuevo no era sencillo: requería tiempo y conocimientos. Como mucho, los visitantes podían escribir algún comentario en una suerte de libro de visitas, pero no participaban de manera sustancial en los contenidos de la página.
+
+Esta situación fue cambiando paulatinamente. Aparecieron los foros, después las comunidades, los portales… y finalmente llegamos a las redes sociales y de contenidos. Facebook, Tuenti, Twitter, Youtube, Instagram, TikTok, … la diferencia fundamental de estas plataformas con lo que existía antes es que mientras originalmente había un rol de autor o autores a cargo de la redacción, ahora son los propios visitantes los que pueden dar un pequeño salto para aportar los contenidos de la plataforma. Y así hemos llegado a esos nuevos seres de internet conocidos como **creadores de contenido**, un nombre terrible que bien podría ser la profesión del que se dedica a meter el relleno en los colchones, o los cereales en cajas de cartón.
+
+A priori, esta Web 2.0 no tendría por qué ser mala. Facilitar a todo el mundo poder crear contenidos y participar en estas redes ha dado una oportunidad a muchos artistas, periodistas, y otros tantos que no habrían podido alcanzar notoriedad mediante los medios tradicionales. Pero el problema es que también ha abierto la puerta a que toda una generación haya saltado al ruedo de tratar de ser un influencer, ya sea imitando el contenido que esa semana esté de moda, o exponiendo su “vida personal” al gran público. Y escribo “vida personal” entre comillas porque aquí ya tocamos uno de los puntos a los que quería llegar: la autenticidad.
+
+### Instagramers y mazmorras
+
+![](media/fig-05.png)
+
+Escuchando en un podcast a [Pedro Herrero](https://x.com/aparachiqui) le oí dar la explicación más certera con la que me he encontrado sobre lo que pasa en las redes sociales. Básicamente, tener actividad en una red social no es muy distinto a jugar a un juego de rol. Para los no iniciados en la materia: se trata de crearte un personaje ficticio, que puede o no parecerse a ti, y que va a vivir todo tipo de aventuras fantásticas y heroicas. Es lo que a veces se conoce como una “fantasía de poder”: dado que en nuestra vida real estamos limitados a lo que podemos hacer, vamos a crear una proyección aumentada de nosotros mismos.
+
+Y así podemos ver que en las redes todo el mundo lleva una vida mucho más vibrante y bonita que la nuestra (Instagram), todos tienen un trabajo apasionante lleno de días retadores y exitosos (LinkedIn), todos son más guapos que nosotros (Tinder), y todos nuestros amigos tienen más amigos que nosotros ([aunque esto último sí que suele ser cierto](https://en.wikipedia.org/wiki/Friendship_paradox)). Lo mágico y trágico de todo esto es que, aunque todos jugamos al mismo juego y creo que todos somos conscientes de nuestro postureo individual, somos igualmente presa de los personajes que proyectan los demás. Y así sufrimos del [FOMO](https://es.wikipedia.org/wiki/S%C3%ADndrome_FOMO), de pensar que la vida está ahí fuera y nos la estamos perdiendo.
+
+Pero es que además las redes sociales son un campo de batalla encarnizado por el que parece ser el recurso más preciado de la era actual: la atención. Los likes son la medida de la valía de cada uno en el ciberespacio actual, y todo vale con tal de conseguir más: imitar los trends, fingir ser lo que uno no es, y hacer los sacrificios necesarios al **“algoritmo”**.
+
+### El SEO y la tiranía del “algoritmo”
+
+![](media/fig-06.png)
+
+Tengo la teoría de que, ante cualquier sistema de normas que se cree con una buena intención, eventualmente se descubren sus agujeros y puntos flacos, y estos se explotan de forma exhaustiva hasta convertir el sistema en disfuncional. Es algo inevitable, puesto que las normas se ponen para prevenir que cada uno haga lo que mejor le convenga exclusivamente a él, y que así sea posible una convivencia. Pero como es obvio, cada cual quiere seguir haciendo lo que le conviene más, por lo que buscará la forma de seguir haciéndolo dentro de las normas del sistema.
+
+Y en el mundo de la web, los algoritmos de búsqueda o de posicionamiento en redes sociales son un claro ejemplo de todo esto: al mismo tiempo que existen estos sistemas para dar contenido de valor al usuario (para alguna definición de valor), también existe el [SEO](https://es.wikipedia.org/wiki/Posicionamiento_en_buscadores) y toda una sarta de estratagemas para que nuestra web aparezca más alto en Google o nuestros vídeos sean más recomendados o más monetizables. Y aunque el objetivo final debería ser que así nos forzasen a crear contenido de mayor calidad, lo cierto es que no es del todo así, y de este modo a día de hoy nos encontramos la web llena de contenidos innecesariamente inflados para conseguir SEO o más interacciones, o títulos clickbait que no reflejan el contenido del vídeo o que directamente buscan engancharnos a través de las emociones más básicas, y frecuentemente negativas:
+
+-   “NUNCA hagas esto si vas a Japón 💥💀”  (miedo)
+-   “Mi PROBLEMA con Elon Musk 😡” (ira)
+-   “ChatGPT es solo la punta del iceberg. Solo esta semana han aparecido 7 nuevas IAs que lo cambian TODO. Hilo para no quedarte atrás 🧵” (FOMO)
+
+Este efecto nocivo del SEO se ha estudiado científicamente en algunos trabajos:
+
+-   Las páginas con información de más calidad sobre cuestiones médicas aparecen relegada en los buscadores web, por detrás de páginas más comerciales que han realizado una optimización de su SEO ([Schultheiß et al](https://dl.acm.org/doi/10.1145/3498366.3505811)).
+-   Buscadores como Google, Bing y DuckDuckGo tienen problemas para asignar un ranking correcto a webs con SEO altamente optimizado cuando se realizan búsquedas de productos ([Bevendorff et al](https://downloads.webis.de/publications/papers/bevendorff_2024a.pdf)).
+-   Las publicaciones en Instagram que elicitan emociones negativas reciben entre un 52.6% y un 70.7% mayor número de likes que aquellas que elicitan emociones positivas ([Abbas et al](https://www.sciencedirect.com/science/article/pii/S2666061X21000924)).
+-   Los artículos periodísticos que se anuncian en redes sociales con titulares que apelen a la ira (“rage bait”) consiguen mayores interacciones de los usuarios ([Shin y DeFelice](https://www.researchgate.net/publication/392038337_Emotion_Sells_Rage_Bait_vs_Information_Bait_in_Clickbait_News_Headlines_on_Social_Media)).
+
+A todo esto hay que sumar las legiones de bots que se mueven por la red, ya sea creando publicaciones, comentarios o reseñas para aumentar o desinflar determinados contenidos, o directamente creando esos contenidos de forma automatizada. Se estima que a día de hoy un 20% de la conversación en redes sociales está creada por bots, y no por humanos ([Ng y Carley](https://www.nature.com/articles/s41598-025-96372-1?utm_source=chatgpt.com)). Por otro lado,  se calcula que entre el 42% ([Akamai](https://www.akamai.com/newsroom/press-release/bots-compose-42-percent-of-web-traffic-nearly-two-thirds-are-malicious?utm_source=chatgpt.com)) y el 51% ([Imperva](https://www.imperva.com/resources/resource-library/reports/2025-bad-bot-report/?utm_source=chatgpt.com)) del tráfico de internet son bots, siendo aproximadamente 2/3 de este tráfico generado por bots malintencionados.
+
+Esto es, el SEO parece que ha hecho la vida más difícil a los buscadores web y a nosotros, pero además a día de hoy casi podemos afirmar que ya hay más bots que humanos navegando por la red, gran parte de ellos con malas intenciones.
+
+### ¿Una coctelera caótica y nociva?
+
+![](media/fig-07.png)
+
+El cóctel resultante de todo esto es un pandemonio. Las redes sociales han atrapado a la una gran parte de la población, donde la mayoría publican “contenidos” sin apenas contenido real, y la dinámica de estas redes nos lleva a seguir esforzándonos por llamar la atención y por seguir inflando la burbuja. Las generaciones más jóvenes están especialmente metidas en esta dinámica, ya que su círculo social parece desarrollarse principalmente en estas redes, y [se estima](https://www.soledades.es/sites/default/files/contenidos/Estudio%20soledad%20juvenil_V12_accesible.pdf) que un tercio de ellos usan redes sociales durante más de 3 horas al día.
+
+En un estudio realizado en 2023 sobre encuestas aplicadas a un grupo de 1.800 jóvenes de entre 16 y 29 años se indica que el 25,5% dicen sufrir soledad no deseada, aunque la intensidad y frecuencia de uso de las redes sociales no parece tener impacto en este problema ([Observatorio Estatal de la Soledad no Deseada](https://www.soledades.es/estudios/estudio-sobre-juventud-y-soledad-no-deseada-en-espana)). Sin embargo, sí que aparece como muy significativo el impacto de las relaciones sociales presenciales. Reforzando esto, en otro estudio realizado por [Hunt et al](https://www.researchgate.net/publication/328838624_No_More_FOMO_Limiting_Social_Media_Decreases_Loneliness_and_Depression) se toman dos grupos de estudiantes de la universidad de Pensilvania, limitando en un grupo el uso de redes sociales a 10 minutos por plataforma y día, y otro grupo de control manteniendo su uso habitual de las redes. Tras 3 semanas se observó que el grupo de uso limitado mostraba una reducción significativa en soledad y depresión comparado con el grupo de control.
+
+¿No parece entonces que toda esta falsa socialización, FOMO y clickbait exaltado nos está haciendo mucho daño? ¿Dónde quedó aquel internet original donde lo que primaba era la información y no esta delirante socialización?
+
+Pero esperen, que aún hay más. Porque ya llegó la nueva era.
+
+## Tercera era: la densificación de contenidos por IA
+
+![](media/fig-08.png)
+
+Si algo se le da excepcionalmente bien a los actuales sistemas de inteligencia artificial, implementados mayormente mediante técnicas de aprendizaje automático, es la industrialización de la repetición. Como suelo argumentar habitualmente, estos sistemas no razonan ni son propiamente inteligentes, pero sí que aprenden a imitar tareas que pueden ser cognitivamente complejas, y esta imitación se hace en base a interpolaciones (no lineales) de sus datos de entrenamiento.
+
+Con la introducción al público general de los grandes modelos de lenguaje (ChatGPT, Gemini, Grok, Claude) y los modelos de difusión para imágenes y vídeo (Sora, Veo, Flux) ahora todos esos participantes en redes pueden aumentar la velocidad a la que generan contenidos. Yo mismo hago uso frecuente de modelos de generación de imágenes en estos artículos y en mis presentaciones.
+
+La derivada interesante de todo esto es que si ya teníamos legiones de personas llenando internet de contenidos mayormente “copiados” o fuertemente inspirados en las tendencias o éxitos de otros, la disponibilidad generalizada de estas herramientas de IA no está haciendo sino acrecentar esto. Por poner un ejemplo, creo que a poca gente se le ha escapado el estallido de autorretratos e imágenes “estilo Ghibli” que recientemente ha llenado las redes en cuanto ChatGPT ha permitido generar imágenes con un aspecto comic muy similar. Si a esto le sumamos que las hordas de bots ahora pueden escribir comentarios o crear contenidos mucho más convincentes gracias a los LLMs, o actuar como **agentes** para realizar secuencias complejas de acciones en nuestro nombre, tenemos estimaciones como que actualmente el 30% del texto en páginas web activas podría estar generado por IA ([Spennemann](https://arxiv.org/abs/2504.08755)).
+
+El resultado de todo esto es que nos encontramos con una **densificación** de la información de la red: muchos contenidos nuevos, pero la inmensa mayoría una remezcla de lo que ya existía. Gráficamente podríamos representar este efecto así:
+
+![](media/fig-09.png)
+
+Mientras que podríamos decir que en los inicios de internet la mayoría de los contenidos eran nuevos, durante su masificación hemos experimentado mayor número de contenidos similares. En esta actual era de la densificación el uso de sistemas de IA, manejados por humanos o por bots puede llevar esto al extremo, “rellenando” así todo el espacio de posibles contenidos a través de la interpolación de contenidos existentes. Y aunque este proceso sigue generando contenido que antes no existía, es relevante el hecho de que el uso de estas herramientas no pueden extrapolar para generar contenido fuera de la región de los contenidos actuales, limitando así este tipo de creatividad.
+
+Además, un elemento clave del fenómeno de densificación es que es iterativo: los contenidos generados de esta forma se reutilizan a su vez para generar nuevos contenidos, los cuales se reutilizarán para producir la siguiente generación, … se trata entonces de un proceso casi autorregresivo, ya que cada nueva ola de contenido se basa en la anterior. En el campo de las IAs este fenóneno ha sido estudiado, comprobando que un LLM que se entrena con generaciones de LLMs previos produce contenido de menor calidad y menos diverso ([Shumailov et al](https://www.nature.com/articles/s41586-024-07566-y)), o que los artefactos de generación aumentan en los modelos de generación de imágenes ([Alemohammad et al](https://openreview.net/pdf?id=ShjMHfmPs0)).
+
+![Las imágenes generadas por modelos que han sido entrenados con imágenes generadas a su vez por otros modelos muestran peor calidad, con mayor notoriedad si este proceso se ha realizado varias veces. Fuente: [Alemohammad et al](https://openreview.net/pdf?id=ShjMHfmPs0)](media/fig-10.png)
+
+Nos encontramos por tanto que el uso masivo de la IA puede abocar a un internet con gran cantidad de contenidos, pero con poca originalidad y menos calidad y diversidad. Mientras escribía este artículo dí por casualidad con un [tweet de François Chollet con una opinión similar.](https://x.com/fchollet/status/1955603320212684834) Y cuando llegue este terrible momento, de saturación de contenidos interpolados, ¿qué pasará entonces?
+
+## ¿La cuarta era?
+
+![](media/fig-11.png)
+
+Aquí ya pasamos al terreno de la elucubración y la ciencia ficción, puesto que predecir el futuro en tecnología ha demostrado ser extremadamente difícil. Teniendo en cuenta estas precauciones, paso a proponer dos posibles desarrollos que podrían o no podrían darse en el futuro próximo.
+
+### IV-α: era de la desvirtualización
+
+![](media/fig-12.png)
+
+Si la densificación de la web y el desarrollo de la IA avanzan sin parar, podríamos llegar a la versión más conspiranoica de las teorías del internet muerto: casi todo el contenido de internet será creado por bots, pero además resultará muy difícil diferenciar los contenidos generados por IA de aquellos reales. ¿Este influencer es una persona real o está generado por IA? ¿Realmente este ministro ha hecho estas declaraciones? ¿Estas fotografías demuestran un delito o son falsas?
+
+Durante los aislamientos que sufrimos en 2020 en la pandemia del COVID muchos artículos de opinión y políticos nos hablaron sobre una “nueva normalidad” a la que tendríamos que acostumbrarnos, donde aparte de ir siempre vacunados y con mascarilla también deberíamos controlar nuestras relaciones sociales, nuestros encuentros cara a cara, nuestros viajes… algo que me recordaba a una de las frases que más me llamó la atención de la novela/anime [Subete ga F ni naru](https://en.wikipedia.org/wiki/Subete_ga_F_ni_Naru), de Hiroshi Mori:
+
+> Desde un punto de vista energético, lo más eficiente es limitar el acceso físico en la mayor medida de lo posible. En el futuro, reunirte con alguien en persona será prácticamente un lujo, como las joyas. Incluso estrechar la mano de alguien será una ocasión especial.
+
+Por suerte los humanos valoran más su vida social y su salud mental, y esta nueva normalidad no caló: en cuanto se eliminaron restricciones la gente volvió a su vida pre-COVID. Exceptuando casos patológicos, las llamadas por Zoom, Netflix, los videojuegos o la realidad virtual no reemplazaron al contacto humano real.
+
+¿Qué ocurrirá entonces si llegamos a un mundo donde todo lo publicado en la web es por defecto sospechoso de falso? Mi teoría aquí es que todo aquello que esté fuera de la red tendrá más valor de base. Tras la pandemia acuñamos la expresión “desvirtualizar” para cuando al fin nos encontrábamos en persona con alguien que solo habíamos conocido por teleconferencia. Y aunque en el mundo empresarial y de la formación la modalidad online se ha mantenido fuerte, para aquellos asuntos importantes o personales seguimos prefiriendo el contacto directo.
+
+Tendríamos entonces que esta nueva era de internet estaría marcada por una desvirtualización masiva. Un futuro aciago para el mundo digital, pero no sin contrapartidas positivas.
+
+### IV-β: era del karma
+
+![](media/fig-13.png)
+
+Existe una alternativa a la muerte de internet, la cual podría ser o bien un futuro alternativo de forma que nunca llegue a “morir”, o bien una fase posterior al colapso. Se trataría de una era en la que la curación de contenidos se vuelva fundamental, y dispongamos de herramientas para distinguir cuáles de estos contenidos son “originales” y cuales creados por IA. De esta forma podríamos salvaguardar los contenidos de mayor valor, asegurando así que futuras IAs se entrenen principalmente con estos datos, y no con una cantidad masiva de datos regurgitados por otras IA previas.
+
+Sin embargo, construir estas herramientas de detección no es sencillo, porque sería embarcarse en una carrera de armas: a medida que avanzan los modelos de IA, cada vez se requerirá de detectores más complejos. También existe la posibilidad de que todo el contenido por IA se genere con algún tipo de marca de agua que marque su procedencia, pero dada la naturaleza open-source de muchas de estas tecnologías sería sencillo alterar el código fuente para desactivar este marcado.
+
+Una aproximación que creo que sería más práctica sería emplear un sistema de karma: que los propios navegantes de la web puedan votar si un contenido les parece de calidad, y que los contenidos de mayor karma sean objeto de esta preservación. [Reddit](https://www.reddit.com) funciona así, como una especie de foro con contenidos y comentarios ordenados por votos de los usuarios. Y lo cierto es que cada vez hay más contenidos de Reddit indexados por buscadores: desde noviembre de 2023 Reddit es el segundo dominio con más visibilidad en Google Search ([Sistrix](https://www.sistrix.com/blog/reddit-domain-analysis/)). Yéndonos al lado de los LLMs, los propios [GPT-2](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) y [GPT-3](https://arxiv.org/abs/2005.14165) ya emplearon el sistema de karma de Reddit para seleccionar contenidos web de alta calidad, y el año pasado [OpenAI firmó un acuerdo](https://openai.com/index/openai-and-reddit-partnership/) con Reddit para utilizar su Data API, lo que lleva a pensar que siguen sacando partido a estos datos.
+
+Ante esto cabría preguntarse: ¿es que acaso otras redes sociales no implementan también un sistema de votación basado en likes? Sí, pero creo que la diferencia clave es que Reddit centra su sistema de votación en contenidos y comentarios, y no tanto en personas/influencers, evitando así los problemas mencionados más arriba.
+
+De nuevo, todo esto son meras hipótesis. Pero sí parece razonable suponer que ante la capacidad de generar una cantidad ilimitada de contenido (interpolado), lo que empiece a valorarse sea la calidad y la innovación. Los buscadores web están ahora en competición directa con IAs como ChatGPT, por lo que las tecnológicas detrás de ellos probablemente estén interesadas en mejorar en este sentido para no perder su nicho de mercado. Existes por tanto fuertes incentivos para combatir el caos que se avecina, lo que arroja optimismo sobre esta posible rama del futuro.
+
+## Conclusiones
+
+![](media/fig-14.png)
+
+Este artículo ha pretendido ser una reflexión sobre la situación actual de internet, entendiendo de dónde venimos, y hacia dónde parece que nos encaminamos con las IAs generativas. El mundo virtual, aunque lo llamemos así, no deja de ser parte del mundo real, y en su evolución influyen los intereses y actos de todos los que participamos en él, cada uno con mayor o menor empuje. Creo que hay demasiados intereses en juego, tanto de usuarios como de grandes compañías, como para dejar que internet “muera” por falta de contenidos reales. Así que me inclino por un futuro en el que aunque haya una cantidad desbordante de contenidos generados por IA, también dispongamos de herramientas y los incentivos necesarios para destacar y preservar los contenidos de mayor valor.
+
+Por tanto, usemos la IA Generativa con cabeza, dejemos claro siempre qué contenidos han sido generados con esta tecnología, y demos valor a los contenidos originales, porque lo tienen mucho más de lo que podríamos pensar.
+
+\* Imágenes de apoyo creadas con [Sora](https://openai.com/sora/).

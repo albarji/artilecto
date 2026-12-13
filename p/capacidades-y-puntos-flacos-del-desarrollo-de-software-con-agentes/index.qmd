@@ -1,0 +1,188 @@
+---
+title: "Capacidades y puntos flacos del desarrollo de software con agentes"
+subtitle: Borrador
+author: Álvaro Barbero Jiménez
+draft: true
+order: 1
+image: media/fig-01.png
+toc: true
+toc-title: En este artículo
+lightbox: true
+---
+
+Cuando arranqué este blog allá por el verano de 2024 empecé con un [análisis bastante crítico del uso de LLM para el desarrollo de software](../pueden-las-ias-generativas-reemplazar/index.qmd). Frente al hype generalizado de la época en redes sociales acerca del tema, las conclusiones eran claras: los LLM no eran capaces de resolver problemas de programación complejos.
+
+![Porcentaje promedio de usuarios que consiguen completar una kata, y porcentaje de katas completadas con éxito por el LLM, divididas según rango de dificultad, independientemente del lenguaje de programación utilizado. [Álvaro Barbero - An evaluation of LLM code generation capabilities through graded exercises](https://arxiv.org/abs/2410.16292)](media/fig-01.png)
+
+No obstante, tal análisis y sus conclusiones han quedado totalmente obsoletos en poco más de 2 años, como veremos en este artículo. Donde antes eran unos pocos los que anunciaban que el escribir código era una profesión muerta, hoy el uso de agentes programación como Claude Code o Codex está totalmente normalizado en las empresas de desarrollo de software. Y esto no se ha debido simplemente a una mayor aceptación de esta tecnología; más bien es que la tecnología subyacente ha cambiado radicalmente.
+
+Por ello, en este artículo vamos a actualizar ese análisis a las tecnologías actuales, y a entender en qué posición nos quedamos con todo esto aquellos que nos dedicamos al desarrollo de software.
+
+## Empezamos fuerte
+
+Vamos a empezar por un resultado llamativo, y después desgranaremos la metodología para llegar al mismo, y qué otros resultados de relevancia se han encontrado. El estudio comenzó en verano de 2026, y durante 5 meses se centró en analizar la versión de GPT más recientes en aquel momento, gpt-5.6, en su variantes luna, terra y sol. También recuperamos los resultados del estudio anterior, realizado con gpt-4-mini. Generando una gráfica similar a la anterior, incluyendo ahora los nuevos modelos,  nos encontramos con el siguiente panorama:
+
+![](media/fig-02.png)
+
+En 2 años de tiempo el avance en capacidades de programación ha sido descomunal. Donde gpt-4-mini solo superaba a la media de programadores en los ejercicios más sencillos (kyu 8-6) y fallaba completamente en los más complejos (kyu 2-1), hoy los modelos gpt-5.6 demuestran una capacidad altísima en la mayoría de las tareas, y su categoría más alta (sol) es capaz de resolver el 95% de los desafíos de complejidad máxima.
+
+Estos resultados cambian radicalmente la conclusión principal del [estudio anterior](../pueden-las-ias-generativas-reemplazar/index.qmd), donde sentenciaba que los LLM no eran capaces de proporcionar soluciones válidas para problemas complejos. No obstante, en ese estudio también se afirmaba que la probabilidad de éxito del LLM estaba muy influenciada por la popularidad del lenguaje de programación empleado, así como por la antigüedad del desafío (y su probable filtración de la solución a internet). Viendo la abrumadora tasa de éxito de gpt-5.6-sol cabría pensar que no. Pero es necesario entrar en detalles sobre la metodología empleada en este nuevo estudio para entender las implicaciones de estos resultados, y sobre todo, dónde se encuentran ahora los modos de fallo de los modelos actuales.
+
+Este será un viaje largo y en algunos puntos retorcido, pero prometo que merecerá la pena. Vamos allá.
+
+## ¿Cómo de difícil es un desafío de programación?
+
+Mi principal motivación de usar Codewars para este estudio, aparte de la familiaridad que tengo con esta web, es que sus desafíos de programación (o katas) han sido curados por la comunidad, asignando a cada uno de ellos un nivel de dificultad o “kyu”, que oscila desde el nivel 8 (el más sencillo) hasta el nivel 1 (el más complejo). Esto nos permitió concluir en el estudio anterior que la dificultad impactaba significativamente en la probabilidad de éxito del LLM. Sin embargo, bajo esta dificultad confluían otros factores relacionados y no tan visibles, como pudiera ser el lenguaje de programación: no es lo mismo resolver un ejercicio kyu 1 en python que hacerlo en C. Debido a esto, en este nuevo estudio se empleó una medida más detallada de la dificultad de un ejercicio.
+
+Codewars publica estadísticas de cuántos programadores han intentado resolver una kata, y cuántos de esos usuarios han logrado una solución exitosa. Por ejemplo, el ejercicio con más porcentaje de éxito (97.2%) es [Multiply](https://www.codewars.com/kata/50654ddff44f800200000004), que viene a ser el tutorial de uso de Codewars. En el otro extremo nos encontramos [To BrainFuck Transpiler](https://www.codewars.com/kata/59f9cad032b8b91e12000035), con un porcentaje de éxito de solo el 1.6%.
+
+De esta forma, dentro de cada kyu es posible obtener un nivel mayor de granularidad sobre la dificultad de cada ejercicio, y además se hace notorio un solape importante entre los ejercicios de cada kyu:
+
+![Distribuciones empíricas de los porcentajes de éxito de katas en diferentes kyu, suavizadas mediante una [KDE](https://en.wikipedia.org/wiki/Kernel_density_estimation).](media/fig-03.jpg)
+
+Es especialmente notorio que entre kyu 2 y kyu 3 apenas hay diferencias, resultando casi más difíciles los ejercicios de kyu 3. Pero hay que recordar que esta métrica de “porcentaje de éxito” está sesgada por lo que los programadores de CodeWars deciden intentar, por lo que no es descartable que las kyu 2 sean realmente más difíciles que las kyu 3, pero solo los programadores más experimentados decidan intentarlas, aumentando así la fracción de éxitos observados.
+
+### Modelando la incertidumbre en la dificultad de un ejercicio
+
+Siguiendo esta línea de pensamiento, también es relevante destacar que la fiabilidad que tenemos acerca de la dificultad de un ejercicio está condicionada por el número de programadores que lo han intentado. Por ejemplo, pongamos los dos siguientes casos:
+
+- Un ejercicio ha sido intentado por 1000 programadores, de los cuales 500 han conseguido completarlo.
+- Otro ejercicio solo ha sido intentado por 2 programadores, y de ellos solo 1 lo ha completado.
+
+En ambos ejercicios el porcentaje de éxito es del 50%, pero la fiabilidad de esta medida no es idéntica: en el primer caso estamos mucho más seguros de que el ejercicio efectivamente tiene una “dificultad real” del 50%. Esta diferencia es importante y debemos tenerla en cuenta en el análisis: nos da más información sobre la competencia de alguien cuando ese alguien ha completado un ejercicio en el que un gran número de personas han fracasado.
+
+Una forma estándar de modelar la incertidumbre en una cantidad que puede tomar valores entre 0 y 1 (como la probabilidad de éxito) es usar la [distribución Beta](https://es.wikipedia.org/wiki/Distribuci%C3%B3n_beta). La fórmula que expresa la densidad de probabilidad de la beta en un punto x dado es la siguiente:
+
+$$
+f(x) = \frac{x^{\alpha-1}(1-x)^{\beta-1}}{B(\alpha, \beta)}, \quad B(\alpha, \beta) = \int_0^1 x^{\alpha-1}(1-x)^{\beta-1} dx
+$$
+
+donde B es la [función beta](https://es.wikipedia.org/wiki/Funci%C3%B3n_beta), que aquí actúa como un normalizador, garantizando que la suma (integral) de f a lo largo de todos los posibles valores de x es exactamente 1, condición necesaria para una distribución de probabilidad.
+
+De un primer vistazo puede que la ecuación de la distribución beta nos resulte algo marciana, pero de forma intuitiva se comporta de la siguiente manera:
+
+- Con α=1 y β=1 el numerador se vuelve 1 para todo x. Por tanto la densidad de la distribución es constante.
+- Cuando se aumenta α la masa de la distribución se desplaza hacia la derecha, porque damos más peso al término x.
+- Cuando se aumenta β la masa de la distribución se desplaza hacia la izquierda, porque damos más peso al término (1-x).
+- Si tanto α como β aumentan la distribución se concentra.
+
+![](media/fig-04.jpg){fig-alt="Beta distribution comparison with labels next to each curve and decimal x-axis ticks"}
+
+Entendida ahora la forma de esta distribución, veamos de qué nos sirve en nuestro problema de cuantificar la incertidumbre en los datos. Podemos adoptar una [estrategia bayesiana](https://es.wikipedia.org/wiki/Probabilidad_bayesiana): suponer un priori de incertidumbre sobre la probabilidad de éxito sobre un ejercicio, y actualizarlo en base a los datos recogidos.
+
+![](media/fig-05.png)
+
+Definamos T como el número de personas que han intentado un ejercicio (trials), C como el número de personas que lo han completado (C≤T), y h como la probabilidad (desconocida) de que un programador medio complete el ejercicio. Con estas cantidades, el proceso que genera los datos observados sigue una [distribución binomial](https://es.wikipedia.org/wiki/Distribuci%C3%B3n_binomial): para T intentos con una probabilidad de éxito h tenemos que el número de éxitos C sigue la expresión.
+
+$$
+P(C|h,T) = \binom{T}{C} h^C (1-h)^{n-C}
+$$
+
+Por otra parte, como priori podemos usar uno que asigne la misma credibilidad a cualquier valor posible de h: la distribución beta con α=1 y β=1 que acabemos de ver. Formalmente, diríamos que P(h) ~ Beta(α=1, β=1).
+
+Combinar un priori Beta con un proceso de generación binomial es un caso agraciado, puesto que la distribución beta resulta ser la [priori conjugada](https://es.wikipedia.org/wiki/Prior_conjugada) de la distribución binomial, lo que significa que al operarse ambas distribuciones el resultado sigue siendo una beta, y por tanto la expresión del posteriori es muy sencilla de calcular:
+
+$$
+P(h|C, T) = Beta(C+1, T-C+1)
+$$
+
+::: {.callout-tip collapse="true"}
+### Detalles de la derivación
+
+Empleamos la regla de la [probabilidad condicionada](https://es.wikipedia.org/wiki/Probabilidad_condicionada)
+
+$$
+P(h|C,T) = \frac{P(h, C, T)}{P(C, T)}
+$$
+
+Usamos esta misma regla para descomponer numerador y denominador
+
+$$
+\frac{P(h, C, T)}{P(C, T)} = \frac{P(C|h,T) P(h|T) P(T)}{P(C| T)P(T)}
+$$
+
+Eliminamos el término común P(T)
+
+$$
+\frac{P(C|h,T) P(h|T) P(T)}{P(C| T)P(T)} = \frac{P(C|h,T) P(h|T)}{P(C| T)}
+$$
+
+Suponemos que h y T son independientes, esto es, que la dificultad de un ejercicio no tiene influencia en el número de personas que intentan resolverlo. Esto probablemente no es cierto en la práctica, pero vamos a hacer tal aproximación. Con esta suposición, P(h|T) = P(h), porque saber el número de intentos no impacta en la dificultad del ejercicio.
+
+$$
+\frac{P(C|h,T) P(h|T)}{P(C| T)} = \frac{P(C|h,T) P(h)}{P(C| T)}
+$$
+
+Resumiendo los pasos realizados, hemos obtenido una especie de [regla de Bayes](https://es.wikipedia.org/wiki/Teorema_de_Bayes) para nuestro caso particular:
+
+$$
+P(h|C, T) = \frac{P(C|h,T) P(h)}{P(C| T)}
+$$
+
+Esta regla nos permite, partiendo del priori P(h), obtener una distribución actualizada en base los datos sobre h: el posteriori P(h|C,T). Nos faltaría saber cómo calcular P(C|h,T) y el denominador P(C|T).
+
+Primero podemos observar que P(C|T) no depende de h, por lo que es una cantidad constante que se divide por igual sea cual sea el valor de h. Esto es, se comporta como una constante que normaliza el numerador para que la suma (integral) de P(h|C,T) para todos los valores de h sea igual a 1. Podemos entonces olvidarnos de esta constante por el momento, y trabajar con el hecho de que el numerador de la expresión es proporcional (igual salvo división por constante) a la expresión que buscamos:
+
+$$
+P(h|C, T) \propto P(C|h,T) P(h)
+$$
+
+Solo nos queda por ver qué hacer con P(C|h,T). Esta no es sino la probabilidad de observar un determinado número de casos completados para un ejercicio con probabilidad de éxito h y T intentos. Esto es la definición de libro de la [distribución binomial](https://es.wikipedia.org/wiki/Distribuci%C3%B3n_binomial), cuya expresión es ampliamente conocida:
+
+$$
+P(C|h,T) = \binom{T}{C} h^C (1-h)^{n-C}
+$$
+
+Usando esto y la definición de la distribución beta tenemos que:
+
+$$
+P(h|C, T) \propto \left(\binom{T}{C} h^C (1-h)^{n-C}\right) \left( h^{\alpha-1}(1-h)^{\beta-1} \right) = \binom{T}{C} h^{C+\alpha-1} (1-h)^{n-C+\beta-1}
+$$
+
+Y de nuevo podemos observar que el coeficiente binomial que aparece al inicio es una constante que no depende de h, por lo que simplificamos aún más mediante proporcionalidad:
+
+$$
+P(h|C, T) \propto h^{C+\alpha-1} (1-h)^{n-C+\beta-1} \propto Beta(C+\alpha, n-C+\beta)
+$$
+
+¡Sorpresa! P(h|C,T) resulta ser idéntico al numerador que aparecía en la expresión de la distribución beta, para unos parámetros actualizados de α y β. De hecho, la distribución de P(h,C,T) resulta ser también una distribución beta, ya que lo que hemos ido apartando en el análisis han sido constantes de normalización, que es exactamente el rol que cumple el denominador de la expresión de la distribución beta. Así que es correcto decir que nuestro posteriori sobre la probabilidad de completar un ejercicio es una distribución beta. Más aún, dado que en nuestro priori tomamos α=1 y β=1, el posteriori es exactamente
+
+$$
+P(h|C, T) = Beta(C+1, T-C+1) \quad \blacksquare
+$$
+
+:::
+
+En la siguiente figura podemos ver algunos ejemplos de cómo se comporta el posteriori de la probabilidad de completar un ejercicio en función del número de intentos y compleciones registrados.
+
+![](media/fig-07.jpg){fig-alt="Beta posterior plot with h on the x-axis and P(h|C,T) on the y-axis"}
+
+Y en esta gráfica interactiva podemos juguetear variando el número de intentos y de ejercicios completados para ver cómo cambia la distribución.
+
+<iframe id="demo-beta" src="media/beta-distribution.html" title="Distribución beta según el número de intentos y ejercicios completados" height="720" loading="lazy"></iframe>
+
+Ilustrando los resultados de esto, aquí podemos ver las distribuciones a posteriori de h para 5 ejercicios representativos, y cómo en función de la cantidad de datos disponibles tenemos más o menos incertidumbre.
+
+![](media/fig-06.jpg){fig-alt="Human completion-rate posteriors for five Codewars katas, labeled with each kata’s trial count, completion count, and Beta parameters"}
+
+Ahora tenemos una estimaciones más precisas sobre la probabilidad de que un usuario medio complete un ejercicio. Es un buen punto de partida, pero necesitamos dar ahora el salto a medir cómo de **competente** es un programador en base a qué ejercicios ha logrado completar. Para ello necesitamos seguir trabajando.
+
+## El modelo de Ratsch
+
+Nuestro objetivo es poder medir un valor oculto θ que indique la **competencia en programación** de un determinado agente. Intuitivamente, un agente tendrá mayor θ si demuestra que puede resolver ejercicios de mayor dificultad. Pero, ¿cómo podemos cuantificar esto exactamente?
+
+TODO: explicar modelo de Ratsch en IRT, cálculo de b, ejemplos con varias katas reales
+
+## Apéndices
+
+### Cálculo del posterior de la probabilidad de completar un ejercicio
+
+
+
+TODO OTHER STUFF
+
+Midiendo la competencia (θ) de estos 4 sistemas en tareas de programación, tendríamos el siguiente resultado:
+
+TODO: esta gráfica contarla más adelante, una vez se ha presentado la metodología.
+
+![](media/fig-08.jpg)

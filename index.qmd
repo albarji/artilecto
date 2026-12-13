@@ -1,0 +1,15 @@
+---
+title: Artículos
+page-layout: full
+body-classes: home
+listing:
+  contents: "p/*/index.qmd"
+  page-size: 20
+  type: grid
+  grid-columns: 3
+  grid-item-border: false
+  fields: [image, title, subtitle, date]
+  sort: [order asc, date desc]
+  sort-ui: false
+  filter-ui: false
+---
