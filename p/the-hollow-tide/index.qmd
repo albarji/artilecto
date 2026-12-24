@@ -1,6 +1,6 @@
 ---
 title: "The Hollow Tide"
-subtitle: "O sobre la creación de videojuegos con vide coding"
+subtitle: "O sobre la creación de videojuegos con vibe coding"
 author: Álvaro Barbero Jiménez
 categories: [Videojuegos, Desarrollo de software, Agentes]
 date: 2026-12-24
