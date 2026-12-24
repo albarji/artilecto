@@ -3,11 +3,12 @@ title: "¿Pueden las IAs Generativas reemplazar a los programadores?"
 subtitle: "TL;DR: solo en tareas muy básicas, pero pueden ser un apoyo de gran utilidad"
 author: Álvaro Barbero Jiménez
 date: 2024-08-23
-image: media/fig-01.png
 toc: true
 toc-title: En este artículo
 lightbox: true
 ---
+
+![](media/fig-01.png)
 
 Desde la aparición de varias Inteligencias Artificiales Generativas como ChatGPT o Midjourney no hemos parado de sufrir un bombardeo continuo de noticias con titulares de esta guisa:
 

@@ -3,11 +3,12 @@ title: "¡Que ha llegado la AGI! (spoiler: no)"
 subtitle: "Una revisión histórica"
 author: Álvaro Barbero Jiménez
 date: 2024-12-27
-image: media/fig-01.webp
 toc: true
 toc-title: En este artículo
 lightbox: true
 ---
+
+![](media/fig-01.webp)
 
 El pasado 20 de diciembre OpenAI [presentó](https://www.youtube.com/watch?v=SKBG1sqdyIU) los resultados de su último modelo de lenguaje, o3, y la reacción en redes sociales ha sido tremenda, con comentarios hablando la llegada de la [AGI](https://es.wikipedia.org/wiki/Inteligencia_artificial_general) (Artificial General Intelligence) como los siguientes:
 

@@ -3,11 +3,12 @@ title: "El sabio-ignorante"
 subtitle: "¿El hombre que sabía demasiado? ¿O demasiado poco?"
 author: Álvaro Barbero Jiménez
 date: 2024-10-18
-image: media/fig-01.webp
 toc: true
 toc-title: En este artículo
 lightbox: true
 ---
+
+![](media/fig-01.webp)
 
 **Empecemos con una historia**. En concreto, una tragicomedia.
 

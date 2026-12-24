@@ -3,11 +3,12 @@ title: "La engañosa aceleración exponencial de la IA"
 subtitle: "Sobre cómo una aparente aceleración exponencial se basa en sucesivas mejoras sigmoidales y una mayor inversión"
 author: Álvaro Barbero Jiménez
 date: 2024-12-27
-image: media/fig-01.webp
 toc: true
 toc-title: En este artículo
 lightbox: true
 ---
+
+![](media/fig-01.webp)
 
 En el [artículo anterior](../que-ha-llegado-la-agi-spoiler-no/index.qmd) comentábamos sobre la historia de la IA, los excesos de expectativas y las consecuentes decepciones. Hoy vamos a analizar la supuesta evolución exponencial en capacidades de la IA.
 

@@ -3,7 +3,6 @@ title: "El lobo vegetariano, la cabra demoníaca y la planta carnívora"
 subtitle: "Un caso sencillo demostrando la incapacidad de razonamiento de los LLMs"
 author: Álvaro Barbero Jiménez
 date: 2024-08-25
-image: media/fig-01.jpeg
 toc: true
 toc-title: En este artículo
 lightbox: true

@@ -3,11 +3,12 @@ title: "Algoritmos de cuantización: LLM.int8()"
 subtitle: "Revisamos las técnicas más básicas de cuantización de redes neuronales artificiales, y cómo refinando las mismas llegamos al algoritmo LLM.int8()"
 author: Álvaro Barbero Jiménez
 date: 2024-12-08
-image: media/fig-01.webp
 toc: true
 toc-title: En este artículo
 lightbox: true
 ---
+
+![](media/fig-01.webp)
 
 En un [artículo anterior](../el-formato-de-datos-bfloat16/index.qmd) ya vimos que los grandes modelos de lenguaje (LLMs) pueden llegar a requerir de miles de millones de parámetros. A día de hoy un LLM “pequeño” está en el orden de los quinientos millones (0.5B) a los 3 mil millones de parámetros (3B), pero los modelos de pesos abiertos más grandes pueden llegar hasta los cientos de millones, como es el caso de [Llama-3.1-405B](https://huggingface.co/meta-llama/Llama-3.1-405B). En ese artículo también hablábamos de cómo reducir la cantidad de memoria requerida para almacenar todos esos parámetros, sin perder por ello rendimiento de forma apreciable, mediante el uso de tipos de datos especiales como bfloat16. Pero… ¿es esto suficiente para modelos tan descomunales?
 

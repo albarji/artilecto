@@ -3,11 +3,12 @@ title: "Comparando modelos de difusión en 2025"
 subtitle: "3 años después de la irrupción de los grandes modelos de generación de imágenes, repasamos sus capacidades actuales"
 author: Álvaro Barbero Jiménez
 date: 2025-09-07
-image: media/fig-01.png
 toc: true
 toc-title: En este artículo
 lightbox: true
 ---
+
+![](media/fig-01.png)
 
 Hace 3 años [DALL·E 2](https://openai.com/es-ES/index/dall-e-2/) nos sorprendió a todos por su capacidad de generar todo tipo de imágenes únicamente en base a una descripción en texto. Y desde entonces no hemos parado de asombrarnos por las capacidades cada vez más impresionantes que han demostrado las IAs de generación de imágenes. Desde falsas escenas de Donald Trump huyendo de la policía, pasando por “fotografías” del Papa Francisco a la última moda, hasta el día de hoy, donde ya es raro el noticiario en el que no vemos alguna imagen o vídeo generado por IA. Estos sistemas han mejorado tanto que aquellas primeras generaciones de DALL·E hoy nos parecen una chapuza en comparación con lo que podemos hacer ahora.
 

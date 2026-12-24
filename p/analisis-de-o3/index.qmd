@@ -3,11 +3,12 @@ title: "Análisis de o3"
 subtitle: "Revisamos los resultados publicados para el modelo o3, que algunos aclaman como la llegada de la AGI"
 author: Álvaro Barbero Jiménez
 date: 2024-12-27
-image: media/fig-01.webp
 toc: true
 toc-title: En este artículo
 lightbox: true
 ---
+
+![](media/fig-01.webp)
 
 En artículos anteriores comentábamos sobre [la historia de la IA](../que-ha-llegado-la-agi-spoiler-no/index.qmd) y sus hypes y sobre cómo se van creando las [innovaciones que dan apariencia de crecimiento exponencial](../la-enganosa-aceleracion-exponencial/index.qmd). Hoy estamos sufriendo una nueva oleada de hype debido a los resultados presentados por OpenAI relativos a su nuevo modelo o3. Esta excitación viene principalmente motivada por una serie de hitos en benchmarks para LLMs:
 

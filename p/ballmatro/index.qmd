@@ -3,11 +3,12 @@ title: "BaLLMatro"
 subtitle: "Expectativas infladas y pinchadas, benchmaxxing, y una nueva forma de poner a prueba a los LLM del estado del arte"
 author: Álvaro Barbero Jiménez
 date: 2025-12-30
-image: media/fig-01.png
 toc: true
 toc-title: En este artículo
 lightbox: true
 ---
+
+![](media/fig-01.png)
 
 Nos dijeron que GPT-5 cambiaría el mundo. Que [tendría la inteligencia de un doctor (PhD) para tareas específicas](https://www.digitaltrends.com/computing/openai-says-gpt-5-will-be-phd-level/). Que tenía [nivel de medalla de oro en competiciones de matemáticas](https://x.com/sama/status/1946569252296929727). Y en general, escuchamos voces por toda la red contándonos que automatizaría gran parte de los trabajos, entre ellos el del desarrollo de software. A día de hoy, varios meses tras la inauguración de este sistema de IA, nada de eso ha ocurrido.
 

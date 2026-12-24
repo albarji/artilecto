@@ -3,11 +3,12 @@ title: "La teoría del internet muerto"
 subtitle: "¿Cómo ha cambiado internet desde sus inicios? ¿Cómo afrontaremos su eventual saturación de contenidos generados por IA?"
 author: Álvaro Barbero Jiménez
 date: 2025-08-14
-image: media/fig-01.png
 toc: true
 toc-title: En este artículo
 lightbox: true
 ---
+
+![](media/fig-01.png)
 
 Hace unos meses hablaba con un amigo en una cafetería, y me contó algo que ya había oído resonar en otras personas: cada vez es más difícil encontrar algo en internet. O mejor dicho, encontrar **algo** **de verdad** en internet.
 

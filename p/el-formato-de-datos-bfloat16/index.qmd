@@ -3,11 +3,12 @@ title: "El formato de datos bfloat16"
 subtitle: "Revisando cómo representamos los números en una máquina, y cómo funciona el formato de datos bfloat16 para redes neuronales."
 author: Álvaro Barbero Jiménez
 date: 2024-09-12
-image: media/fig-01.webp
 toc: true
 toc-title: En este artículo
 lightbox: true
 ---
+
+![](media/fig-01.webp)
 
 A los grandes modelos de lenguaje (LLMs) no se les llama **grandes** por nada: estas redes neuronales artificiales contienen desde miles de millones hasta cientos de miles de millones de parámetros, que son los que gobiernan el funcionamiento de la red. Un LLM que hoy día se puede considerar “pequeño” como [Llama-3.1-8B](https://huggingface.co/meta-llama/Meta-Llama-3.1-8B) contiene aproximadamente 8 mil millones de parámetros, mientras que si nos vamos a modelos realmente grandes como [Llama-3.1-405B](https://huggingface.co/meta-llama/Meta-Llama-3.1-405B) ya llegamos a los 405 mil millones. Estos tamaños tan descomunales de modelos dificultan su transferencia y almacenamiento, pero también sus procesos de entrenamiento e inferencia debido a la gran cantidad de cálculos que implican.
 

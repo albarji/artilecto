@@ -3,11 +3,12 @@ title: "Los Shoggots y el efecto Waluigi"
 subtitle: "Desalineamiento emergente en LLMs"
 author: Álvaro Barbero Jiménez
 date: 2025-07-09
-image: media/fig-01.webp
 toc: true
 toc-title: En este artículo
 lightbox: true
 ---
+
+![](media/fig-01.webp)
 
 Hace unos días me encontraba con [un hilo en Twitter](https://x.com/juddrosenblatt/status/1939041209449652700) comentando el reciente artículo [“The Monster Inside ChatGPT”](https://www.wsj.com/opinion/the-monster-inside-chatgpt-safety-training-ai-alignment-796ac9d3) (El monstruo dentro de ChatGPT), publicado en el Wall Street Journal, y con firma de [Cameron Berg](https://www.linkedin.com/in/cameron-berg-080b8b1b7/) y [Judd Rosenblatt](https://x.com/juddrosenblatt?lang=es), investigador y CEO de la empresa [AE.STUDIO](https://ai-alignment.ae.studio/), respectivamente. Es un artículo que llamó mucho mi atención, ya que siguiendo la línea general del periodismo actual, se basa en un fondo de verdad para presentarnos una historia de miedo, sobre el terrible horror que ya vive junto a nosotros sin que seamos conscientes de ello.
 

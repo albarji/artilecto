@@ -4,15 +4,14 @@ subtitle: Borrador
 author: Álvaro Barbero Jiménez
 draft: true
 order: 1
-image: media/fig-01.png
 toc: true
 toc-title: En este artículo
 lightbox: true
 ---
 
-Cuando arranqué este blog allá por el verano de 2024 empecé con un [análisis bastante crítico del uso de LLM para el desarrollo de software](../pueden-las-ias-generativas-reemplazar/index.qmd). Frente al hype generalizado de la época en redes sociales acerca del tema, las conclusiones eran claras: los LLM no eran capaces de resolver problemas de programación complejos.
-
 ![Porcentaje promedio de usuarios que consiguen completar una kata, y porcentaje de katas completadas con éxito por el LLM, divididas según rango de dificultad, independientemente del lenguaje de programación utilizado. [Álvaro Barbero - An evaluation of LLM code generation capabilities through graded exercises](https://arxiv.org/abs/2410.16292)](media/fig-01.png)
+
+Cuando arranqué este blog allá por el verano de 2024 empecé con un [análisis bastante crítico del uso de LLM para el desarrollo de software](../pueden-las-ias-generativas-reemplazar/index.qmd). Frente al hype generalizado de la época en redes sociales acerca del tema, las conclusiones eran claras: los LLM no eran capaces de resolver problemas de programación complejos.
 
 No obstante, tal análisis y sus conclusiones han quedado totalmente obsoletos en poco más de 2 años, como veremos en este artículo. Donde antes eran unos pocos los que anunciaban que el escribir código era una profesión muerta, hoy el uso de agentes programación como Claude Code o Codex está totalmente normalizado en las empresas de desarrollo de software. Y esto no se ha debido simplemente a una mayor aceptación de esta tecnología; más bien es que la tecnología subyacente ha cambiado radicalmente.
 

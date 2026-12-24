@@ -3,11 +3,12 @@ title: "Flujos rectificados"
 subtitle: "Estudiamos en detalle una de las técnicas actuales para la generación de imágenes por IA"
 author: Álvaro Barbero Jiménez
 date: 2026-09-05
-image: media/portada.png
 toc: true
 toc-title: En este artículo
 lightbox: true
 ---
+
+![](media/portada.png)
 
 Aunque hoy la mayoría de los focos de la IA están centrados en los agentes, los MCP y el consumo desmesurado de tokens de los LLM subyacentes, otras ramas de la inteligencia artificial han seguido evolucionando con algo menos de alboroto pero tal vez mayor interés científico. Una de ellas es la generación de imágenes y vídeos, para la cual hemos presenciado los frutos de su evolución en aplicaciones como ChatGPT, Gemini o Seedance, y de las que podemos ver muestras a diario en redes sociales.
 

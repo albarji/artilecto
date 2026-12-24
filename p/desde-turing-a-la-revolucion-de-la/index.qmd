@@ -3,11 +3,12 @@ title: "Desde Turing a la revolución de la IA Generativa"
 subtitle: "Una brevísima historia de la Inteligencia Artificial"
 author: Álvaro Barbero Jiménez
 date: 2025-12-17
-image: media/fig-01.png
 toc: true
 toc-title: En este artículo
 lightbox: true
 ---
+
+![](media/fig-01.png)
 
 El pasado 28 de octubre de 2025 tuve el honor de impartir una ponencia en el [Instituto de Ingeniería de España](https://www.iies.es/), en el marco de las Jornadas sobre la Educación en la era de Inteligencia Artificial. El vídeo de la jornada completa está disponible en [Youtube](https://www.youtube.com/watch?v=JcAsmPwJwSc), y en este artículo me dispongo a presentar una versión ampliada de mi intervención, la cual versó sobre cómo la Inteligencia Artificial ha ido evolucionando desde su concepción y primeras ideas propuestas por Alan Turing hasta el día de hoy.
 
