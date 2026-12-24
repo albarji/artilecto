@@ -136,3 +136,9 @@ main section li p { margin-bottom: .6rem; }
 @media (max-width: 360px) {
   #demo-beta { height: 765px; }
 }
+
+/* Set of images of the same height */
+.equal-height img {
+  height: var(--img-height, 300px);
+  object-fit: contain;
+}
