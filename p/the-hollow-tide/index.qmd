@@ -1,0 +1,559 @@
+---
+title: "The Hollow Tide"
+subtitle: "O sobre la creación de videojuegos con vide coding"
+author: Álvaro Barbero Jiménez
+categories: [Videojuegos, Desarrollo de software, Agentes]
+draft: true
+order: 1
+date: 2026-12-24
+toc: true
+toc-title: En este artículo
+lightbox: true
+---
+
+![](media/banner.png)
+
+El paso 11 de diciembre de 2026 OpenAI publicó su último modelo de frontera, [GPT-6.3 Astra](https://openai.com/es-ES/index/introducing-gpt-6-3-astra/), y como ya suele ser habitual en estos eventos las redes sociales estallaron con las trilladas reacciones de júbilo, hiperoptimismo y terror; todas al mismo tiempo. No suelo dedicar entradas en este blog a hablar sobre nuevos modelos por varias razones: es prácticamente imposible mantenerse al día de cada nuevo avance de las megacompañías de IA, las cuales además no suelen dar detalles reales sobre cómo han logrado esos avances, y en general no me gusta subirme a las olas del hype. Pero en este caso me llamó especialmente la atención que varias cuentas de X afirmaban haber conseguido desarrollar videojuegos o entornos 3D muy llamativos empleando este nuevo modelo, sin ningún esfuerzo de programación por su parte. Algunos ejemplos representativos de esto son los siguientes:
+
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">GPT-6.3 Astra just killed a lot of game developers. https://t.co/QJIn5vST3w</p>&mdash; Token Gremlin (@TokenGremlin) <a href="https://x.com/TokenGremlin/status/2132373429483417744?ref_src=twsrc%5Etfw">December 14, 2026</a></blockquote>
+<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">GPT 6.3 Astra. 12 hours of work.
+
+Unreal × fal × Blender
+
+Something ends. Something begins.
+
+Early preview: https://t.co/bLdOmkIUti</p>&mdash; Shikhar (@xikhar) <a href="https://x.com/xikhar/status/2131710174582960467?ref_src=twsrc%5Etfw">December 12, 2026</a></blockquote>
+<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+
+<blockquote class="twitter-tweet"><p lang="ja" dir="ltr">はい、これも GPT-6.3 Astra (max) が33分で出してきたものです。今回は使用したプロンプトも下に載せてるので、実際に試してみてください。まじで30～40分でこのレベルができちゃいます（飛行機とカラスだけは後から足しました）
+#threejs
+
+プロンプト：
+Three.js を使用し、HDR対応のグローバルイルミネーション（間接光・バウンスライト）を用いて、ブラウザ上でリアルタイムに動作する可能な限りフォトリアリスティックで印象的な3Dシーンを完全なコードで実装してください。
+
+【舞台・モチーフ】
+舞台は雨上がりの日本の住宅街の細い路地（生活道路）にしてください。両側には瓦屋根やモルタル壁・板張りの古い2階建て日本家屋が密集して並び、ブロック塀や木製の塀、門柱と番地プレート、玄関先の植木鉢や植え込み、エアコンの室外機、雨樋、側溝（U字溝）など、日常の生活感が漂うディテールを徹底的に作り込んでください。
+頭上にはコンクリートの電柱と複雑に交差する電線・引き込み線を張り巡らせ、家々の間からは大きな庭木（松や広葉樹）が路地へ張り出すように配置してください。緩やかにカーブする路地の奥には、ヘッドライトを点灯させた車が1台見える構成にしてください。
+空間は均一にせず、アスファルトのひび割れや摩耗、外壁の雨だれ・汚れ、塀の苔や風化といったリアルな使用感を表現してください。特に、雨上がりの濡れたアスファルト路面と随所にできた水たまりによる強い鏡面反射と、乾きかけた舗装面・モルタル・木材などのマットな質感とのラフネス差によるコントラストを強調し、実写的な説得力を持たせてください。
+
+【ライティングと大気表現】
+時間帯は雨上がりの夕暮れ時（ゴールデンアワーからブルーアワーへ移り変わるマジックアワー）としてください。空には夕日に照らされてオレンジ・ピンク・紫から深い青へとグラデーションする立体的な積雲（入道雲）を配置し、大きな庭木や電線・屋根のシルエットを際立たせてください。
+冷たく澄んだ夕暮れの空の環境光（アンビエント・スカイライト）と、路地沿いのレトロな街灯、民家の窓や玄関から漏れる暖色の室内光、奥の車のヘッドライトといった人工照明との鮮やかな色温度コントラストを作り出してください。それらの空の色と街灯・窓の明かりが、濡れた路面と水たまりに長く伸びて映り込む美しいリフレクションとバウンスライトを表現してください。
+
+【カメラと体験設計】
+リアルな一人称視点の歩行体験としてプレイできるようにしてください。ボディカメラを装着して雨上がりの路地を歩き回っているような感覚を目指し、適切なアイレベル（目線の高さ）、歩行時の微細な揺れ（ヘッドボブ）、広角レンズ特有のパース感、露出の自動調整（Auto Exposure）、わずかなレンズ歪みやフィルムグレインなど、生々しく（グリッティで）実写映像に近いカメラワークとポストプロセスを実装してください。
+
+【開発ワークフローと品質基準】
+- 必要な参考画像を積極的に取得し、視覚理解ツールを活用してください。
+- コードを書くだけで終わらせず、実際にブラウザ上でシーンを起動・歩行し、複数の視点からスクリーンショットを撮影して視覚的に評価してください。スケール感の破綻、ライティングの白飛び・黒つぶれ、オブジェクトの浮き、CG特有の不自然さを検知し、リファレンスに近づくまで反復的に改善（ルックデブ）を行ってください。
+- サブエージェントは好きなだけ活用し、「レンダリング基盤・HDR/GI・空と雲のシェーダー」「住宅街の建築シェル・路面と側溝」「電柱・電線・街灯・室外機・植木鉢・車両などの細部プロップ」「濡れたアスファルトや風化した壁のオリジナルテクスチャ・ラフネスマップ生成」などを適切に分業・並列化して、圧倒的な情報密度を実現してください。</p>&mdash; norio (@norio) <a href="https://x.com/norio/status/2132064425373016086?ref_src=twsrc%5Etfw">December 13, 2026</a></blockquote>
+<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+
+Todo esto me ha tocado especialmente de cerca porque llevo unos 2 meses con un proyecto de implementar un videjuego haciendo un uso muy significativo de la IA, y estos resultados me han parecido muy sorprendentes. En mi experiencia con la versión inmediatamente anterior de GPT Astra, el modelo de IA es bastante bueno en entender y añadir al proyecto lo que le estás pidiendo, pero en general es incapaz de crear una experiencia de juego de calidad y divertida, y además el código generado sobre de problemas de rendimiento que afectan a la jugabilidad. En cambio estos videos muestran escenarios muy complejos y fluidos. ¿Tan grande ha sido realmente la mejora en el último modelo Astra? ¿Están justificadas algunas afirmaciones lapidarias de estos tuiteros como "Astra just killed a lot of game developers"? Pues bien, decidí dedicar parte de un fin de semana (unas 8 horas) a hacer un experimento sobre este tema.
+
+## El resultado
+
+Al más puro estilo influencerista, empezamos presentando el proyecto de manera prosopopéyica y performativa con un trailer creado con el propio GPT-6.3 Astra:
+
+{{< video media/trailer.mp4 >}}
+\
+
+Ahora tocaría soltar expresiones apocalípticas aderezadas con hashtags, como "LOS VIDEOJUEGOS HAN MUERTO ESTAMOS COCINADOS #cooked #singularity #ethereum" o algo así. Menos mal que no me dedico a las redes en demasía.
+
+Lo primero que he de decir es que un trailer lleva mucho al engaño, porque permite enseñar solo lo que tiene mejor aspecto y hacer ver que toda la experiencia será como lo mejor de ella. Por eso os animo a que no os conforméis con un vídeo, y probéis el juego vosotros mismos. Podéis hacerlo en cualquier PC a través de vuestro navegador, no se requiere instalación ninguna:
+
+[The Hollow Tide](https://albarji-games.s3.eu-west-1.amazonaws.com/The+Hollow+Tide.html)
+
+Una vez jugado y juzgado por vosotros mismos, vamos a explicar primero el proceso de creación, para después hacer una revisión crítica del resultado y finalmente ahondar en cómo ha hecho el modelo de IA para crear un juego funcional en el navegador.
+
+## El proceso
+
+### El prompt one-shot
+
+La pregunta habitual en estas situaciones es: ¿cuál es el prompt que se utilizó para crear estos juegos? Pues bien, inspirándome en lo que se estaba compartiendo por X, lancé GPT-6.3 Astra en razonamiento Muy Alto con el siguiente prompt. Como se puede ver no se trata de algo muy trabajado: simplemente quería hacer un experimento para comprobar si con un prompt sencillo se podía crear un juego funcional a la primera (lo que se viene a llamar "one-shot"), y decidí basar la temática en algunos de mis juegos de mesa favoritos como son [Eldritch Horror](https://boardgamegeek.com/boardgame/146021/eldritch-horror) y las [Mansiones de la Locura](https://boardgamegeek.com/boardgame/205059/mansions-of-madness-second-edition).
+
+::: {.callout-tip collapse="true"}
+#### Prompt inicial
+
+ Create a 3D HTML game using three.js with the following specs:
+
+\- Cthulhu mythos inspired game
+
+\- Survival Horror
+
+\- Exploration of a victorian era mansion in 1920
+
+\- Protagonist: a female private detective
+
+\- Equipment: a flashlight and a revolver
+
+\- The player can find ammo and keys to other rooms inspecting the furniture in the house
+
+\- Monsters: cultists, ghouls, betentacled horrors (all inspired in the Cthulhu mythos)
+
+\- Darkened rooms, requiring to use the flashlight to explore and spot monsters.
+
+\- Combat should be hard and challenging, forcing the player to aim to weak spots in the creatures and to save ammo. When out of ammo, the player can hit with her gun for small damage.
+ 
+ Style:
+
+
+\- Photorealistic
+
+\- AAA-quality
+
+\- Third-person
+
+\- Volumetric fog
+
+\- Cinematic lighting,
+
+\- Prioritize environmental detail, immersive exploration, atmospheric depth, and exceptional visual fidelity.
+
+\- Make everything fully procedural, without external assets.
+
+:::
+
+Tras 32 minutos de ejecución, GPT me entregó un único fichero HTML de poco más de 1MB. Mi primera impresión fue que claramente algo había salido mal, puesto que en un fichero más pequeño que una fotografía no podía estar la experiencia que me habían prometido. Pero lo cierto es que sí, el HTML podía cargarse en el navegador y era jugable. Aunque se notaba falto en muchos aspectos: gráficos demasiado luminosos que no transmitían la atmósfera de terror, menús mal diseñados, animaciones toscas de los personajes, final abrupto... pero sobre todo, no era divertido jugarlo. En definitiva, un resultado sorprendente para haber dedicado solo el tiempo de escribir ese prompt y el de cálculo de GPT, pero claramente insuficiente.
+
+### ¿Second shot?
+
+Bueno, parece que la leyenda de "le pedí a una IA que hiciera un juego increíble y lo hizo" no ha terminado de materializarse. Salta la sorpresa en Las Gaunas: no tenemos una obra maestra de la industria con un "one-shot". Lo cierto es que hubiera sido un cambio copernicano si así hubiera sido, no solo en el mundo del videojuego, sino probablemente en todos los ámbitos creativos. Pero no pasa nada, podemos seguir iterando y hacer "vibe coding", simplemente pidiéndole a la IA que lo haga mejor. Continuamos la conversación con GPT-6.3 Astra, ahora en razonamiento Ultra (el máximo), y en un alarde de genio sin parangón le pedimos... que lo haga mejor:
+
+> Keep iterating and improving the graphics and ambience of the game until it really looks and feels like an AAA game, and so that it really conveys an ambience of dread and horror.
+
+Puede que esto parezca un chiste, pero tras otros 23 minutos de gepeteo, efectivamente el juego mejoró: iluminación más conseguida, mejores texturas y diseño de los muebles de la mansión, etc. Cabría preguntarse por qué si GPT podía hacerlo, no lo hizo antes. Probablemente esto se deba a las propias políticas que rigen el comportamiento del modelo, como la capacidad de pensamiento que le pedimos. Desde luego el modelo debería haberse dado cuenta de que un [juego de nivel AAA](https://es.wikipedia.org/wiki/Videojuego_triple_A) no se hace en 30 minutos, pero eso no quita que no vaya a intentarlo. Curiosamente, una de las funcionalidades que han añadido a este nuevo modelo es el modo "persistente" que puede hacer que continúe trabajando hasta 24 horas seguidas para alcanzar su objetivo. Por desgracia este modo aún no está disponible a través de la aplicación de GPT (solo por la API), de forma que ahora mismo si no queremos arruinarnos solo nos queda pedirle que lo siga intentando.
+
+En cualquier caso, aunque mejores que en la primera intentona, los resultados seguían siendo bastante pobres. La protagonista se movía con una animación terrible, evitar a los monstruos resultaba trivial porque nunca abandonaban sus habitaciones y se les podía disparar desde otro cuarto sin riesgo, ¡incluso en la batalla final! Los menús eran o demasiado explicativos o poco útiles, ... En fin, muchas pegas por todas partes. Puesto decirle constantemente a un LLM que lo haga mejor y así esperar que lo consiga es una miseria intelectual y económica, pasamos a un modo de vibe coding algo más útil: emplear nuestra experiencia como jugador o diseñador, y dar feedback al modelo sobre qué puntos concretos debe mejorar.
+
+### Iterando refinamientos
+
+El primer refinamiento dando guías e instrucciones concretas fue el siguiente:
+
+::: {.callout-tip collapse="true"}
+#### Prompt de refinamiento
+
+I like the ambience and the graphics, but the gameplay is very lacking. Here are some improvements for you to implement:
+
+
+\- The walking animation of the protagonist is extremely clunky. Implement a more natural walking animation.
+
+\- Monsters should follow you through rooms.
+
+\- Implement a parry mechanism that allows countering the enemy attacks. An effect should warn the player that an enemy attack is about to happen, and if the player presses the parry button in the precise moment, the enemy should get staggered for an instant, thus making it easier for the player to shoot into the monster's weak point.
+
+\- Add an intro cinematic, and another one when opening the boss room.
+
+\- During the boss fight the player should not be allowed to flee the room. Make the doors violently close at the end of the boss cinematic, leaving the player trapped inside.
+
+\- The player should be able to find enough ammo for the boss fight. Right now I am unable to defeat the boss with the available ammo.
+
+\- When an object is picked up, show a fast close-up view of it on the screen, following the style earlier Resident Evil games.
+
+\- When a journal note is picked up, show it on the screen in a way that the player can actually read the written message there. The game should pase while the player is reading the note, until dismissing it.
+
+\- Do not include a menu with a map of the mansion, or direct the user in any way. The player must find their way through the mansion without help.
+
+:::
+
+Aquí estamos dando ya un feedback más concreto sobre qué puntos mejorar, en varios de ellos dando indicaciones sobre cómo hacer esta mejora. Esto es, aquí ya no esperamos que el modelo lo haga mejor simplemente por decirle "hazlo mejor", sino que estamos focalizando su atención en puntos de mejora concretos.
+
+Iterando este proceso de "testear -> proponer mejoras -> regenerar" durante 5 turnos más ya se tenía una primera versión mínimamente aceptable. Esta versión (que aún no es la final) está disponible [aquí](https://albarji-games.s3.eu-west-1.amazonaws.com/history/The+Hollow+Tide+-+v1.0.html) si tenéis la curiosidad de compararla contra la final.
+
+### Ampliando contenidos y calidad
+
+Tras esa primera versión me planteé si era posible hacer la experiencia el triple de larga, añadiendo más habitaciones a la mansión, más cinemáticas y alguna mecánica adicional. En esta ocasión en lugar de dar de forma iterativa una lista de puntos a mejorar, preparé una descripción más detallada (~10K caracteres) de la ampliación de contenidos que quería realizar.
+
+::: {.callout-tip collapse="true"}
+#### Prompt de ampliación de contenidos
+
+OK, now we are going to do a significant overhaul of the game, so that the experience is longer and the player feels more progression. The game will be divided into 3 stages, although these will connect seamlessly, without the player noticing the transitions. Each stage will take place in a different part of the mansions, featuring different enemies, mechanics, ambience and puzzles.
+\
+
+
+Stage 1: bottom floor.
+
+Similar layout to the current bottom floor, exploring several rooms that required finding the adequate keys, and ending in the chapel, where an arena fight takes place.
+
+In this stage the player must use the revolver to defeat monsters. Other combat skills will be unlocked later.
+
+Monsters: only cultists, in small quantities to give the player pace for learning the shooting mechanics, until the stage final battle at the chapel.
+
+The door to the chapel will require not only finding a key, but also solving a 4x4 sliding puzzle on a table featuring an eerie bassrelief inspired by this original drawing by HP Lovecraft (https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Cthulhu3.jpg/1280px-Cthulhu3.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail) (just the image, not the writings). All pieces can be swapped with adjacent pieces, there is no empty tile like in classic physical sliding puzzles.
+
+Upon entering the chapel, a cinematic should show three cultists amid some ritual, one of them raising a bloody cup which Eleanor shoots and shatters into pieces. At this moment the cultists turn around with eyes filled of rage, the entry door closes violently, and the battle starts. New cultists will appear as others die, entering the room through hidden doors that the player cannot traverse. Upon defeating 10 cultists, the fight will end, and the player will find a key that unlocks a large door in the new top floor, up the entry stairs and walking around the balcony.
+\
+
+
+Stage 2: top floor.
+
+The new second floor should feature rooms that could be found at a colonial era mansion, but that hint at occult studies taking place there: strange scupltures and drawings, some weird writings in some walls... but in a moderate quantity.
+
+Upon entering the first room of this floor the player shall find a small altar holding a stone with the Elder sign on it, surrounded in a blue light. Upon picking it, a cinematic starts, which shows Eleanor seeing a short dream-like vision of N'tse-Kaambl (https://yogwiki.cthulhueternal.com/wiki/index.php?title=N%27tse-Kaambl) surrounded by a blazing light. The vision should work as flashes of small secuencies, seemingly like as flashes of recollection of a forgotten memory. Then the cinematic goes back to the mansion and Eleanor holing the stone with the Elder sign on her right hand. After that, a Ghoul will enter the scene and upon attacking Eleanor the tutorial for parrying with the Elder Sign must appear.
+
+After that, the game continues by exploring this new floor, with a number of rooms similar to the bottom floor.
+
+Monsters: a mix of ghouls and cultists, but no enemies should be encountered until the Elder Sign is picked up.
+
+The final room should be a large elevated balcony upon which a dark surrounding forest can be seen. To enter this room, the player must solve a puzzle in which pieces of stained glass in the form of Cthulhu must be placed together in the correct positions. Those pieces of stained glass must be found across the other rooms in the floor.
+
+Upon entering the balcony, a cinematic shows the camera approaching the edge of the forest, and a large number of red and menacing eyes appearing from the dark between the trees, then a number of ghouls emerging. This starts a fight in which ghouls keep flowing from the forst, escalating the mansion wall up to the balcony, and try to attack Eleanor. A total of 15 ghouls should appear, and upon defeating them Eleanor should be able to open a door into an adjacent small but ornate room, but a chest holding the key for a grandfather clock.
+
+The grandfather clock will be located in entry hall, so the player will have to backtrack there. Upon using the key on the clock, a puzzle must be solved, involving placing gears of different sizes in a clockwork mechanism. By mounting the correct gears at the correct places, the clockwork mechanism will start spinning, and a wall will slide to show some stone stairs to the basement.
+\
+
+
+Stage 3: basement
+
+The new basement should feature stone corridors and large vaults, decorated with occult paraphernalia, with eldrith inscriptions on the walls.
+
+The first room visited by the player should feature an altar holding an ancient book with eldritch inscriptions, similar to the infamous necronomicon. Upon picking it, another cinematic of a dream-like vision starts, with Eleanor walking to the edge of a maritime cliff on an alien planet, with three green translucent moons in the night sky. Eleanor looks down the cliff and sees a giant maelstrom with a black pit at its center. Then, in a flash, a giant eye appears in the center of the pit, and Eleanor is taken aback and is suddenly again in the basement. The game continues and a message in large wretched letters says "You have been touched by the abyss...", together with some whispers in an unknown message, and disappears. Then the player can move on to other rooms in the basement, which will be organizade mostly in a linear fashion, and where he will fight monsters and find bullets for the final fight.
+
+Monsters: cultists (25%), ghouls (50%), betentacled horrors (25%).
+
+Upon finding the first enemy on this floor after picking the ancient book, the tutorial for the Wither spell (which was learned from the ancient book). Wither can be casted by pressing the F key for 2 seconds, during which Eleanor raises her right hand (without gun), purple flames will start sprouing from her hand in increasing sizes, and a faint whispering in an unknown language can be heard. When the 2 seconds end Ellenor launches a purple ray from her hand and the enemy will burst in flames, inflicting damage equal to 2 shots. But using this spell has a cost: the screen will get surrounded by purple writhing tentacles that reduce the player's vision. Using the spell repeateadly will make the tentacles grow towards the center of the screen, covering it entirely if used 3 times in a row. As time passes the tentacles will slowly recede, at a rate of requiring 30 seconds to completely remove the effect of one spell usage.
+
+The final room in this floor can be accessed through a large stone door. The door features seven large concentric stone disks, that can be rotated by the player, and will show another bass relief of Cthulu when correctly aligned, upon which the door will open.
+
+This final room should be a huge vault with a black well of ink-like water in its center. Entering the room starts a cinematic in which a person looking like Professor Vale is seen from the back while he looks into the water. Eleanor says "At last! Professor, we need to hurry and flee this cursed place!" and Vale answers "... a fruitless endeavor my dear. I am already there. I am here. I am everywhere. You, too, shall join us". Then Vale turns around and his eyes can be seen in red colour, with tentacles sprouting from then. A large tentacle then raises from the well, grabbing Vale and pulling him into the well. Then the final boss emerges from the well and the final battle starts.
+
+Upon defeating the boss, the ending cinematic should be almost the same as the current one, but with the real professor Vale emerging through a trapdoor in the new final boss room, then fleeing the room together with Eleanor. The rest of the ending should be the same as the current one.
+\
+
+
+Some additional info about enemies:
+
+\* Cultists: they walk slowly and hold a large knife in their hands, which is the weapon they use for attacking. When parrying, time should slow down to a pace similar to the current parrying tutorial. A hit from a cultist removes 10% of Eleanor life. Should take damage equivalent to 1 bullet to defeat.
+
+\* Gouls: move faster than Eleanor, so parrying correctly is essential for defeating them. When parrying, time should also slow down, but only half as with the cultists. A hit from a goul removes 15% of Eleanor life. Should take damage equivalent to 2 bullets to defeat.
+
+\* Betentacled horrors: move slowly, but parrying slow down is only 25% that of cultists, so timing should be hard to the user. Should take damage equivalent to 5 bullets to defeat. Sometimes will focus a laser-like gaze on Eleanor, and the player should move a way to avoid suffering damages. A hit from a horror, either direct or laster, removes 20% of Eleanor life.
+
+\* Final boss: doesn't move from the center of the well, but has two kind of attacks. The first is a laser-like fire that must be stepped out to avoid damage. The second is a tentacle raising up, then crushing down on Eleanor, which must be parried, but even if successfull the boss is not staggered. The optimal way for the player to play is to move around the well while firing at the boss's eye and parrying attacks. Defeating boss should take damage equivalent to 30 bullets.
+\
+
+
+About the notes found throghout the game: they should look like journal entries from Professor Vale, roughly in chronological order. The history told by this notes shold be as follows:
+
+\* Stage 1 (bottom floor): notes about the daily life in the mansion, but mentioning weird or eerie events, disturbing facts about Vale's lineage, or the origins of the mansions.
+
+\* Stage 2 (top floor): notes about Vale's experimenting with the occult, and suspicions about some dark entity following him in his dreams, visions about worlds and languages he cannot comprehend, but that hold unheard-of power.
+
+\* Stage 3 (basement): notes written in crazed tones, about hidden doors in reality, plunging into the abyss, becoming one with the entity, chants and non-sensical notes.
+\
+
+
+Go on!
+
+:::
+
+Aquí estamos aproximándonos algo más a lo que podría ser un [Spec-Driven Development](https://specdriven.ai/), ya que estamos definiendo con mayor detalle la estructura del juego, cinemáticas, monstruos y notas que el jugador encontrará. Tras otros 33 minutos de gepeteo, efectivamente el juego ha sido ampliado incluyendo esos nuevos contenidos.
+
+::: {layout-ncol=3}
+
+![Congregación de sectarios](media/The Congregation.png){.lightbox}
+
+![Terraza norte de la mansión](media/North Terrace.png){.lightbox}
+
+![Visión de un mundo alienígena](media/Three Moons.png){.lightbox}
+
+:::
+
+Pero hay algo muy llamativo: las nuevas zonas de la mansión son muy aburridas. Reutilizan elementos que ya existían, y por tanto solo consiguen alargar la duración de la experiencia pero sin aportar nada nuevo. Igualmente, las cinemáticas que sí incluyen algún elemento nuevo tienen un aspecto bastante "cutre", que en lugar de provocar impresión o una cierta sensación de miedo como demandaría la situación, básicamente parecen ridículas. En general, al juego le falta mucho trabajo de pulido. Así que es aquí donde tiramos de nuevo de "criterio experto" y seguimos iterando en puntos a corregir.
+
+::: {.callout-tip collapse="true"}
+#### Prompt de refinamiento de la ampliación de contenidos
+
+Some adjustments:
+
+\- The stone tablet for opening the chapel must be placed vertically on a wall, instead of in the desk. Also, provide a more subtler hint on what happened after completion, like "You hear a faint noise somewhere..."
+
+\- Something is wrong with the flashlight, it does not shine at all when getting to close to an object or a wall.
+
+\- Make the chapel room larger, so the player has time to aim to the cultists before they reach Eleanor.
+
+\- Adjust the cinematic of the chapel, so that the lead cultist correctly holds the grail of blood.
+
+\- In the chapel, the cultists should emerge from some curtains at the back of the room.
+
+\- Make the second level of the entry floor a little bit wider, so that the furniture with the drawers lies in a more sensical position.
+
+\- The cinematic when picking the Elder Sign is not very impressive, because the model for N'tse-Kaambl looks cheap. Try to do something better, and to use fade effects so the player can only partially see what is going on.
+
+\- After such cinematic ends, the ghouls must enter through the door, not appeary inside the room.
+
+\- Add more variety of sculptures and pictures, so the same model does not repeat over and over.
+
+\- Use a different set of furnitures and wallpapers for the rooms in the second floor, so the player can feel a change in the scenery
+
+\- Monsters should charge towards the player the moment there is a direct vision line between Eleanor and the monster.
+
+\- There are too many drawers providing ammo and bandages. Reduce the number of them so that the player does not feel overloaded with resources.
+
+\- Reduce the number of ghouls in the balcony to 10
+
+\- The cinematic at the balcony shows red ayes in the middle of the air. The woods should end in a wall of darkness, and the ghouls should emerge from there.
+
+\- In the balcony, instead of drawers use a new model for a box of ammo that the player can pickup
+
+\- In the balcony, the door to the adjacent room is floating in the air, which does not make physical sense
+
+\- Some tree branches enter the room adjacent to the balcony
+
+\- Add more variety of models for the keys, so each key looks distinctly different. Important keys to end-of-stage rooms should look larger and more ominous.
+
+\- The stamina meter for running should have twice the capacity
+
+\- Basement rooms should have no windows
+
+\- Visions cinematics should have some hazy filter, so everything looks fuzzy and distorted
+
+\- Review the basement rooms so no intersection between furniture objects takes place.
+
+\- Drawers should not show names
+
+\- The tentacles appearing from using wither should grow in number as usage increases, so they fully cover the screen at 3 usages
+
+\- In the final battle the boss should choose its attacks at random, and not always alternate them in the same way.
+
+\- In general the second floor and the basement rooms feel ininspired and empty. Make them more diverse and decorated with objects that fit the descriptions above.
+
+\- At the final cinematic, when Vale gets out of the trapdoor, add a line for a surprised Eleanor saying "Professor?!", and Vale answer "Eleanor! Thanks God you came! You subdued that sinister shadow! But don't let your  guard down, let's hurry!", then the two of them flee the mansion.
+
+\- Add gunfire effects to Eleanor shots.
+
+:::
+
+
+::: {layout-ncol=3}
+
+![Visión de N'tse-Kaambl](media/The Apparition.png){.lightbox}
+
+![El sótano](media/The Archive.png){.lightbox}
+
+![Fachada anexa a la terraza](media/Crown Cabinet Exterior.png){.lightbox}
+
+:::
+
+Parece que el patrón va quedando claro: la magia de "hacerlo todo en un prompt" no termina de funcionar, incluso con prompts más detallados. Es necesario un juicio humano de lo que se está creando para detectar los problemas y dirigir al modelo de IA para que los corrija. Lo sorprendente es que una vez se da la tarea al modelo, este resulta ser muy efectivo a la hora de comprender lo que le estamos pidiendo, pero al mismo tiempo también parece carecer de criterio para implementarlo con calidad.
+
+Pues bien, a partir de aquí el trabajo consistió en seguir este mismo ciclo de "testear -> proponer mejoras -> regenerar" durante unos 8 turnos más, puliendo mecánicas, aspectos gráficos, comportamiento de enemigos, algunos diálogos, etc. Sí que hay dos puntos destacables de entre estas mejoras:
+
+**Idioma**: dado que todo el prompting se hizo en inglés, el juego se generó 100% en este idioma. Para realizar una localización a español bastó con solicitarlo en uno de estos turnos de propuesta de mejoras. La traducción me resulta extraña o incorrecta en algún punto, donde parece que ni el propio modelo que generó el juego tenía muy claro el contexto del texto bajo traducción. Pero en general la calidad es razonablemente aceptable para el tiempo que se le ha dedicado.
+
+**Voces**: animado por otros experimentos que vi en X, me creé una cuenta gratuita en [Eleven Labs](https://elevenlabs.io/) para sustituir las voces sintéticas existentes por otras de más calidad. Bastó con conectar el plugin de Eleven Labs para ChatGPT y pedíselo al modelo. Me resulta curioso que la voz elegida para la protagonista es esencialmente la misma que la que puede escucharse en otros proyectos similares, por lo que parece que GPT tiende a inclinarse por esa voz en particular. Y en cuanto a calidad, es claro que en algún punto la entonación no es muy adecuada a la situación. Pero considerando que el prompt básicamente fue el siguiente, el resultado es bastante llamativo, y con un uso de solo el 15% de la cuota mensual de la capa gratuita para este servicio.
+
+> I have added to ChatGPT a plugin for Eleven Labs, connected to my account. Please now use this service to generate the voices from the game, instead of the current generator you are using. Make sure to add in the credits a mention to the voiceover generated with Eleven Labs, according to their current policy for free accounts. If there are not sufficient credits for all the generations, start with the spanish voices.
+
+Y este es el final del proceso. Podría haber seguido iterando con mejoras y ampliaciones, pero mi objetivo era comprobar hasta dónde podía llegar esta tecnología en un tiempo limitado.
+
+## Análisis crítico
+
+Más allá del proceso, cabe ahora preguntarse si los resultados son o no de calidad. ¿Hemos conseguido crear un juego aceptable en un fin de semana?
+
+Como uno siempre está sujeto a sesgos positivos cuando evalúa su propia obra, estuve compartiendo el juego con varios amigos y conocidos. Probablemente la reacción que mejor describe la experiencia fue la siguiente:
+
+> Es a la vez horrible y muy impresionante  XDDDD
+
+Ciertamente, si tuviera que ponerlo en mis palabras, diría que el juego está poco pulido. Hay algo de [gimmick](https://en.wikipedia.org/wiki/Gimmick) en todo esto: es muy impresionante comprobar que en tan poco tiempo puede crearse algo así, pero al mismo tiempo le falta profundidad y contenido real. En cierta manera es lo mismo que pasa con los textos o las presentaciones generadas por IA: llamativas, pero al mismo tiempo anodinas. En redes sociales ahora se habla mucho del "gusto" que tiene un diseñador o un experto en un tema, y que los modelos de IA carecen. Yo lo llamaría criterio.
+
+::: {.callout-tip collapse="true"}
+### Otras opiniones
+"Espectacular, felicidades!!! Eso sí, soy un negado. Me han matado 3 veces🤣"
+
+"me ha ganado el malo final. jajajaja yo mejoraria las dinamicas de muerte jajaja. y los malos necrofagos son muy duros"
+
+"Me quedé sin balas y he perecido. Joder pero muy bien, me ha sorprendido, se ve bastante bien. Lo unico el movimiento del ratón no se integra en el nevegador hay que clicar para mover la orientación"
+
+"Si hablaramos de juegos reales, serviría como prueba de concepto"
+:::
+
+En toda honestidad, la verdad es que me chirría un poco llamar videojuego a esto que he creado. Formalmente lo es, pero al mismo tiempo creo que no pasa de un prototipo o de una demostración técnica. Tengo mucho respeto a los creativos que trabajan en el mundo de los videojuegos, al esmero al detalle que ponen, a las emociones e ideas que nos intentan transmitir. Para mí el videojuego es una forma de arte, y esto no está a la altura. Podríamos hablar en términos algo difusos para decir que "no tiene alma", pero en términos más llanos diríamos que es algo aburrido, no engancha y no transmite gran cosa. Mi experiencia creándolo ha sido extraña: emoción ante el hecho de comprobar que la tecnología permite crear algo así, pero al mismo tiempo el sentimiento de que hay poco de mí en el resultado. Si el autor no siente gran cosa por su obra, difícilmente va a poder transmitir algo a quienes interactúan con ella.
+
+No obstante, aunque como juego o arte deje mucho que desear, a nivel técnico el software generado tiene algunos elementos muy interesantes y en los que merece la pena ahondar.
+
+## Aspectos técnicos
+
+El juego en su versión final es un fichero HTML de tan solo 3.98 MB. No hay trampa ni cartón: no se realizan descargas de internet ni se utilizan otros archivos. El HTML incluye una gran cantidad de código JavaScript, pero no necesita de otras librerías externas, y su única dependencia ([Three.js](https://threejs.org/)) se encuentra incrustada con todo su código en el propio fichero. Comparando esto con cualquier videojuego contemporáneo que requiere GB de espacio, ¿cómo es posible algo así?
+
+Pues el truco está en que prácticamente todo en este juego es código. Pero veamos en detalle qué significa eso exactamente.
+
+### Organización a alto nivel
+
+```{=html}
+<div lang="es" role="group" aria-label="Distribución del tamaño del archivo HTML de The Hollow Tide" style="margin:1.6rem 0;color:#172f39;font:1rem/1.4 'Source Sans Pro',system-ui,sans-serif;font-variant-numeric:tabular-nums">
+  <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1rem;margin-bottom:.75rem">
+    <strong style="font-size:1.00rem;letter-spacing:-.025em">Tamaño del archivo HTML</strong>
+    <strong style="font-size:1.00rem">3,98 MB</strong>
+  </div>
+  <div role="img" aria-label="Voces, 60,9 %. Código del juego y la interfaz, 21,9 %. Three.js, 17,2 %." style="display:grid;grid-template-columns:2426892fr 871177fr 686225fr;border-radius:.4rem;overflow:hidden;text-align:center;color:white;font-weight:700;white-space:nowrap;font-size:clamp(12px,3.5vw,17px);line-height:2.8rem;print-color-adjust:exact">
+    <span style="background:#006d68">60,9 %</span>
+    <span style="background:#385779">21,9 %</span>
+    <span style="background:#963f24">17,2 %</span>
+  </div>
+  <div style="display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.55rem .65rem;margin-top:1rem">
+    <span aria-hidden="true" style="color:#006d68">●</span>
+    <span>Voces <small style="color:#48606a">(24 MP3 en Base64)</small></span>
+    <span>2.426.892 bytes</span>
+    <span aria-hidden="true" style="color:#385779">●</span>
+    <span>Código del juego y la interfaz</span>
+    <span>871.177 bytes</span>
+    <span aria-hidden="true" style="color:#963f24">●</span>
+    <span>Three.js</span>
+    <span>686.225 bytes</span>
+  </div>
+</div>
+```
+
+Gran parte del espacio (60.9%) se emplea para almacenar los archivos de voz creados con Eleven Labs, que van incrustados en el fichero en formato [Base64](https://es.wikipedia.org/wiki/Base64). Sin estas voces el tamaño del fichero se reduciría a unos 1,5 MB; casi podríamos almacenarlo en un [disquete](https://es.wikipedia.org/wiki/Disquete).
+
+El segundo bloque es la librería [Three.js](https://threejs.org/), que se ha copiado entera dentro del propio fichero, incluyendo el texto de su licencia MIT. Esta librería ya aporta una funcionalidad tremenda para crear modelos 3D, escenas y animaciones. Os invito encarecidamente a curioseéis en su web para juguetear con los diferentes ejemplos que incluye. Para mí el comprobar que con una librería tan compacta pueden conseguirse estos resultados tan potentes ha sido un auténtico descubrimiento, y explica en parte cómo el juego que hemos creado aquí ha sido posible. También sospecho que GPT Astra ha sido entrenado a conciencia con todos los casos existentes de uso de Three.js.
+
+En cuanto al resto del fichero, se trata únicamente de código JavaScript que hace uso de Three.js para generar todos los demás activos del juego, así como controlarlo. Navegar este código es una tarea demencial, porque como salida de un proceso de vibe coding el estilo o la organización del código es irrelevante, y solo importa el resultado final. Práctico para el corto plazo, pero nefasto para el entendimiento necesario a medio-largo plazo. Aún así, por suerte o por desgracia, con ayuda del propio GPT podemos iluminar algunos puntos del laberinto que él mismo ha creado y obtener algo de comprensión.
+
+Esta sección del artículo será larga y probablemente muy básica para el lecturo que tenga experiencia en gráficos 3D, pero para los profanos creo que puede resultar muy interesante; al menos para mí ha sido un ejercicio de descubrimiento del que he aprendido mucho más que "vibecodeando".
+
+### Texturas procedurales
+
+Pongamos como ejemplo la siguiente textura, que se emplea como base en las diferentes ventanas de la mansión:
+
+![Ejemplo de textura empleada en el juego](media/texturesample.png){.lightbox width=50%}
+
+Esta imagen en formato PNG ya ocupa 881 KB, y en la mansión existen múltiples variantes de la misma porque ninguna ventana es exactamente igual, por lo que ya de entrada algo no cuadra. La clave está prácticamente al inicio de este párrafo: "en formato PNG". Una imagen se guarda como el valor de intensidad en Rojo, Verde y Azul (RGB) de cada uno de sus píxeles, lo cual implica que para una imagen de resolución 768x768 como esta tendrían que guardarse 1.769.472 valores. Incluso impleando 1 solo byte para cada valor, estaríamos hablando de 1.7 MB. El tamaño observado de 881 KB corresponde a la capacidad de compresión que aporta el formato PNG.
+
+Pero almacenar el valor de cada píxel de la imagen, comprimido o no, no es la única manera de almacenarla. También podemos representar una imagen como el **procedimiento** que permite generarla. El caso más simple de esto sería una imagen completamente negra: podemos escribir un script sencillo que cree una imagen vacía, recorra cada píxel y le asigne el color negro. El código que realizaría este procedimiento sería muy pequeño, mucho más que el de la imagen que produce. Es un caso extremo, pero la idea está clara: no necesitamos guardar explícitamente cada una de las texturas del juego si contamos con un código capaz de generarlas.
+
+Como ejemplo de esto, se muestra a continuación paso a paso cómo se realiza en código la generación de las texturas empleadas para las ventanas. En cada diapositiva se puede interactuar con algunos de los parámetros para comprobar el efecto visual que produce. El código que se muestra es una versión comentada y adaptada del código generado por GPT que ese emplea en el propio juego.
+
+```{=html}
+<iframe src="media/ventana-procedural.html" width="100%" height="620" style="border:0;" loading="lazy"></iframe>
+```
+
+### Modelos 3D procedurales
+
+Siguiendo técnicas similares es posible crear un modelo 3D: donde antes empleábamos líneas y elipses con diferentes colores y transparencias, ahora utilizaremos esferas, cilindros, etc. Trabajar con matemática en 3D siempre es más complejo que sobre un plano, pero usando objetos básicos uno a uno es posible construir un objeto complejo como puede ser un candelabro:
+
+```{=html}
+<iframe src="media/lampara-3d.html" width="100%" height="630" style="border:0;" loading="lazy"></iframe>
+```
+
+### Uniendo modelos 3D y texturas
+
+En aquellos objetos que son más aparentes para el jugador, como los objetos que se recogen por la mazmorra, se combina la generación de un modelo 3D con el mapeado de una textura generada sobre el mismo. Además en este caso es necesario añadir mayor detalle tanto en el modelo como la textura, puesto que el tamaño al que se va a renderizar el objeto es grande, y por tanto los detalles cobran mayor relevancia. En el siguiente cuadro se presenta paso a paso cómo se construyen las caja de municiones que pueden encontrarse en diferentes puntos de la mansión, y que a nivel general implican:
+
+* Crear una caja 3D en base a rectángulo con biselado redondeado que luego se extruye para mostrar profundidad, y al que se añaden otros elementos 3D decorativos.
+* Creación de la textura de la etiqueta de la caja, incluyendo textos renderizados según el idioma.
+* Colocación de la textura sobre el frontal de la caja.
+
+```{=html}
+<iframe src="media/caja-cartuchos.html" width="100%" height="675" style="border:0;" loading="lazy"></iframe>
+```
+
+### Modelos complejos
+
+Construir modelos 3D a base de cilindros y esferas es perfecto para elementos del juego sencillos, o en los que el jugador no va a poner mucha atención. Pero crear personajes humanoides o criaturas es mucho más complejo, y el resultado de apilar objetos 3D básicos no resultaría natural: las cabezas de la gente no son esferas, ni sus brazos (o tentáculos) son cilíndricos. Es por ello que para crear los modelos 3D más complejos el juego hace uso de estrategias más avanzadas. Esto ya empieza a ser café para los muy cafeteros, pero vamos a cubrir algunas de estas técnicas porque son realmente interesantes.
+
+#### Lofting
+
+El [lofting](https://en.wikipedia.org/wiki/Lofting) consiste en generar una curva compleja a base de elegir las posiciones de algunos puntos a lo largo de su trayectoria, y luego unir esos puntos mediante segmentos curvos. En el juego se emplea esta técnica para modelos que deban asemejar telas, como las túnicas de los sectarios que intentan asaltarnos en la mansión. En el siguiente cuadro podemos ver el proceso:
+
+* Empezar con una elipse base.
+* Generar varias elipses a diferentes alturas, cada una con un tamaño que siga la forma del cuerpo.
+* Generar triángulos que unan cada elipse con la siguiente, formando así la malla base del modelo 3D.
+* Aplicar plieges a la superficie, con la forma de ondas.
+* Recortar la zona inferior de la túnica.
+* ... y continuar de forma similar para añadir las mangas y la capucha, además de otros elementos decorativos, añadiendo también las texturas.
+
+```{=html}
+<iframe src="media/tunica-cultista.html" width="100%" height="640" style="border:0;" loading="lazy"></iframe>
+```
+
+#### Superficies paramétricas
+
+Puesto que una superficie en un espacio 3D es en realidad un objeto en 2D que se pliega a lo largo del espacio, podemos plantear expresarla a través de una expresión como la siguiente:
+
+$$
+S(u,v)=(x(u,v),y(u,v),z(u,v))
+$$
+
+O sea, la función $S$ recibe dos valores que indican cuánto nos movemos por la superificie a lo largo de dos dimensiones latentes $u$ y $v$, y nos devuelve las coordenadas 3D $(x, y, z)$ correspondientes. Tenemos con esto una [superficie paramétrica](https://en.wikipedia.org/wiki/Parametric_surface). Un ejemplo sencillo de esto sería representar la superficie de un cilindro de la siguiente forma:
+
+$$
+S(u,v)=(\sin(u 2 \pi), v, \cos(u 2 \pi))
+$$
+
+Esto es, con la coordenada latente $u$ se recorre el perímetro del cilindro, y con la coordenada $v$ la longitud del mismo (a lo largo del eje de coordenadas $y$). Empezaremos por un caso muy similar a este en el siguiente cuadro interactivo.
+
+Esta técnica es la que se emplea para generar el sombrero de nuestra protagonista:
+
+* Preparar una superficie paramétrica para un anillo (el ala del sombrero).
+* Añadir a la fórmula de esa superficie una serie de ondulaciones sinusoidales que producen los efectos deseados en el sombrero: inclinación, curvas en los laterales y bordes.
+* Dividir esta superficie en triángulos (en parejas que forman cuadrados) de manera uniforme a lo largo de los ejes latentes $u$ y $v$, que serán los que se rendericen en el juego.
+* El resto de elementos del sombrero se generan combinando esta técnica y lofting.
+
+```{=html}
+<iframe src="media/sombrero-parametrico.html" width="100%" height="650" style="border:0;" loading="lazy"></iframe>
+```
+
+#### Escultura digital
+
+Las superficies paramétricas son una idea potente y flexible, pero no por ello fácil de configurar. Una caso evidente sería modelar una cabeza humana: no es nada evidente cómo escribir una ecuación de superficie que defina una "esfera" con ojos, nariz, labios, y todos los demás rasgos de una cara. En estas situaciones podemos partir de una forma simple y realizar modificaciones sobre la misma en las zonas donde nos interese, elevándolas o retrayéndolas. Esta técnica se conoce en el mundillo como [escultura digital](https://es.wikipedia.org/wiki/Escultura_digital) y es bastante común en herramientas como [Blender](https://www.blender.org/features/sculpting/) o Maya. Aunque sorprendentemente he necesitado de varias iteraciones con GPT para que se diera cuenta de que efectivamente esa es la técnica que ha estado empleando: insistía en llamarla "Gaussian Sculpting", dándome como evidencia una tesis doctoral inaccesible y un paper sobre reconocimiento de rostros humanos que no venía realmente a cuento.
+
+La técnica consiste en aplicar deformaciones a los vértices que definen una superficie previamente creada. Un ejemplo sencillo de esto, que es el que aplica en el caso que vamos a ver, sería el de añadir o restar profundidad a esos vértices mediante la aplicación de funciones gaussianas. Podemos ver un ejemplo en el [manual de Maya](https://download.autodesk.com/us/maya/Maya_2014_GettingStarted/index.html?url=files/Sculpting_a_NURBS_surface_Sculpting_eye_sockets.htm,topicNumber=d30e11134) de cómo "tirando" y "empujando" una superficie mediante la adición o resta de gaussianas a un elipsoide conseguimos formar una nariz y la cuenca de los ojos.
+
+::: {.equal-height layout-ncol=3}
+
+![Elipsoide inicial](media/maya1.png)
+
+![Esculpido de nariz mediante gaussianas positivas](media/maya2.png)
+
+![Esculpido de cuencas de ojos mediante gaussianas negativas](media/maya3.png)
+
+:::
+
+Veamos ahora paso a paso cómo se usa esta técnica, junto con las anteriores, para construir el rostro de nuestra protagonista:
+
+```{=html}
+<iframe src="media/rostro-eleanor.html" width="100%" height="710" style="border:0;" loading="lazy"></iframe>
+```
+
+Con todo esto ya nos hacemos una idea más clara sobre cómo es posible que todas las texturas y modelos 3D del juego puedan caber en un fichero HTML tan pequeño: todo se genera en base a procedimientos de código. Pero aún queda un componente importante más: ¿cómo se ponen en juego estos recursos?
+
+### Renderizado
+
+La librería Three.js no solo permite crear los activos gráficos, sino también realizar todos los cálculos para colocarlos en pantalla. Esto implica efectuar operaciones como las siguientes en cada frame:
+
+* Calcular la posición relativa de cada modelo 3D respecto de la cámara del juego, y proyectarla sobre la pantalla 2D.
+* Aplicar los colores y texturas a los triángulos de los modelos.
+* Modificar esos colores y texturas según la iluminación que proyectan diferentes elementos del juego: una luz ambiente de base, velas colocadas en la mansión, y la propia linterna de la protagonista. Esto incluye calcular las sombras que proyectan algunas de estas fuentes de luz.
+* Calcular reflejos de texturas como algunos tipos de suelos reflectantes.
+* Aplicar dispersión de la luz a través de la niebla que envuelve las salas de la mansión, y aplicar un difuminado a las fuentes de luz.
+* Y por último, dar un toque cinematográfico a toda la escena que se está dibujando, ajustando exposición o saturación, y añadiendo un grano.
+
+Todo esto se consigue mediante la aplicación de [shaders](https://es.wikipedia.org/wiki/Sombreador), scripts que conforman el proceso de renderizado y aplican transformaciones sucesivas a vértices y otros elementos de los modelos 3D para acabar generando los píxeles que finalmente se observan en pantalla.
+
+```{=html}
+<iframe src="media/shaders.html" width="100%" height="710" style="border:0;" loading="lazy"></iframe>
+```
+
+## Cierre
+
+Que el videojuego es una forma de arte es algo que llevo defendiendo durante años, al igual que mucha más gente que disfruta de esta forma de expresión, o que directamente se dedica a crearlos. También opino que la comparación que se suele realizar con las bellas artes clásicas es bastante injusta, puesto que los exponentes más visibles de este arte son los "Call of Dutys", los "FIFAs" y similares, y es palmario que esto no está a la altura de lo que a uno le viene a la cabeza cuando piensa en el arte de la pintura o la escultura, donde nuestra imaginación inmediatemente salta a un museo. Pero falta realizar un paso más de razonamiento para darnos cuenta de que aquí estamos comparando la moda de una distribución (los "FIFAs") contra el máximo de otra distribución (los "Rembrandt"). Una comparación más justa sería tal vez comparar el videojuego medio contra la película media que ponen después de comer en Antena 3, o un Van Gogh contra algo como [Expedition 33](https://www.expedition33.com/). Lo mediocre con lo mediocre, y lo excelente con lo excelente.
+
+Saco esta comparativa a colación porque creo que es la trampa en la que se cae cuando en redes se alucinan pepinillos con lo que ha generado un modelo de IA. Desde mi punto de vista, los juegos que hoy se generan por IA y poco esfuerzo no distan tanto de las montañas de juegos Flash que existían en internet hace 20 años, la mayoría de ellos bastante deplorables. La evolución de la tecnología lleva aparejado reducir el esfuerzo que conlleva crear algo, puesto que precisamente ese suele ser su principal objetivo. El resultado de esto es que mientras crear algo mediocre hace 20 años podía llevar algunas semanas, hoy podemos hacerlo en horas. Y se podría argumentar que los vídeos con los que arrancábamos este artículo están a años luz de aquellos juegos Flash de hace 20 años. Lo están. Pero es que también lo están los juegos excelentes de hace 20 años y los de ahora. Probablemente ambos siguen siendo excelentes a día de hoy si se aprecian en su contexto (no se desprecia El Quijote por ser antiguo), pero la distribución ha cambiado tremendamente estos años. Por eso un juego como el que hemos creado aquí, que hace 20 años habría sido un demo técnica legendaria, hoy se queda en algo mediocre.
+
+![Distribución (ilustrativa) de calidad tras los años](media/mediadistribution.png)
+
+Pero es que además la trampa de estos juegos generados es que caen en la [falacia del portero](https://en.wikipedia.org/wiki/Rory_Sutherland_(advertising_executive)#Doorman_fallacy): asumir que toda la labor de un profesional se reduce a su tarea más básica, y que por tanto puede automatizarse. Rory Sutherland lo explica de la siguiente manera: imaginemos un hotel prestigioso que tiene en plantilla a un portero que se encuentra apostado en la entrada del hotel y se encarga de abrir la puerta a los huéspedes. En la era actual de la tecnología este trabajo parece absurdo, pues se podría reemplazar por una puerta giratoria y el hotel se estaría ahorrando el salario de una persona. Pero la falacia precisamente está en asumir que la única función del portero es abrir la puerta. En realidad hace muchas más tareas: saluda a los huéspedes, recoge sus maletas, les da indicaciones o pide taxis por ellos, desempeña también una labor de seguridad, ... y casi la función más importante: proporciona al hotel una imagen de establecimiento de calidad. Por tanto, no solo hay muchas funciones que dejan de realizarse si se despide al portero y que un automatismo no puede reemplazar, sino que además se pierde esa imagen de lujo o exclusividad que podría permitir al hotel cobrar un precio más alto que otros hospedajes.
+
+Del mismo modo, un trailer de un juego oculta toda una plétora de elementos esenciales que no pueden valorarse hasta que no se experimenta el propio juego: diversión, fluidez de las mecánicas, narrativa, progresión, rendimiento, capacidad interpretativa de los actores de movimiento y de doblaje, e incluso las emociones que nos transmite. Decimos que no puede juzgarse un libro por su portada, pero lo mismo podríamos decir de un trailer, ya sea de película o de un videojuego.
+
+Porque de nuevo, seamos justos: el videojuego es el arte que ahora mismo está en el foco de las compañías de IA, pero antes lo fueron otros artes y disciplinas como las matemáticas, la programación, la creación de vídeo y de imágenes, y la generación de texto. Y sobre esta última ya nos alarmaban con tañidos funestos cuando GPT 2 escribía noticias que parecían realistas: tiremos de hemeroteca para recordar que en 2019 [OpenAI anunciaba que liberar GPT 2 podría ser demasiado peligroso por su capacida de generación de textos falsos](https://www.theguardian.com/technology/2019/feb/14/elon-musk-backed-ai-writes-convincing-news-fiction). En 2026 se publican una gran cantidad de "novelas" generadas por IA, pero creo no equivocarme si digo que el consenso general es que son basura y nadie quiere leerlas. El aclamado escritor Brandom Sanderson, el cual os recomiendo encarecidamente, [parodiaba precisamente esta situación con motivo de la publicación de su último libro](https://www.youtube.com/watch?v=c3p-DSKf3yo).
+
+En resumen: es innegable que las tecnologías de IA han acelerado brutalmente el desarrollo de software, y la creación de videojuegos no es una excepción. Estoy seguro de que muchos estudios adoptarán la IA, al igual que una gran cantidad de empresas de desarrollo de software, eso si es que no lo han hecho ya. Y esto les permitirá crear obras a menor coste y/o mayor calidad, moviendo la distribución que veíamos antes aún más a la derecha. Pero asumir que toda la labor de creación de un videojuego puede reducirse a cambiar personas por modelos de IA es un tremendo error: creo ya lo es en el desarrollo de software "estándar", más aún en un caso más artístico y creativo como es el mundo de los juegos.
+
+Por mi parte The Hollow Tide termina aquí. Pero seguiré trabajando en el proyecto de videojuego que comentaba al inicio del artículo, y del que de momento prefiero no publicar nada. No quiero prometer lo que no estoy seguro de que podré entregar. Sí he sacado en claro de esta experiencia que sigue habiendo mucho valor en la dirección, en el toque personal, en la atención a los detalles y en cómo queremos que se sienta el jugador cuando entre en el mundo que hemos creado. Y eso no es cosa de un par de prompts, sino de aprendizaje, experiencia y dedicación.
+
+Seguiremos informando.
