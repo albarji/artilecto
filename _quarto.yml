@@ -8,7 +8,6 @@ project:
     - "p/*/index.qmd"
 
 website:
-  draft-mode: gone
   title: Investigando el Artilecto
   navbar:
     background: light
@@ -17,8 +16,9 @@ website:
         href: index.qmd
       - text: Acerca de
         href: about/index.qmd
-    search: false
-  search: false
+  search: 
+    location: navbar
+    type: overlay
 
 lang: es
 format:
