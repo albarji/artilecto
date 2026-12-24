@@ -4,7 +4,7 @@ Código fuente del blog "Investigando el Artilecto", por Alvaro Barbero Jiménez
 
 ## Licencia
 
-Todos los contenidos de este repositorio se acogen a la licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Como regla general todos los contenidos de este repositorio se acogen a la licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), exceptuando aquellos contenidos para los que se indique una licencia diferente.
 
 ![](https://creativecommons.org/wp-content/themes/vocabulary-theme/vocabulary/svg/cc/license_badges/big/by_nc_sa.svg)
 
@@ -15,7 +15,7 @@ Puedes utilizar el código fuente o los artículos, siempre sin fines comerciale
 ### Vista previa local
 
 ```sh
-./quarto preview --no-browser --host 127.0.0.1 --port 4242
+quarto preview --no-browser --host 127.0.0.1 --port 4242 --profile dev
 ```
 
 ### Generación de páginas HTML
@@ -31,7 +31,3 @@ El sitio se genera en `_site/index.html`.
 Cada entrada está en `p/<slug>/index.qmd` y tiene su propia carpeta `media/`.
 
 La portada se genera desde `index.qmd` y la sección «Acerca de» se edita en `about/index.qmd`. La configuración está en `_quarto.yml` y el diseño en `styles.css`.
-
-### Borradores
-
-El sitio está configurado con `draft-mode: visible` para poder revisar borradores también al abrir el HTML sin servidor. Para quitar la marca de borrador cuando el texto esté terminado, se elimina `draft: true`, `order: 1` y el subtítulo provisional, y se añade la fecha.
