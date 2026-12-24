@@ -2,6 +2,7 @@
 title: "Comparando modelos de difusión en 2025"
 subtitle: "3 años después de la irrupción de los grandes modelos de generación de imágenes, repasamos sus capacidades actuales"
 author: Álvaro Barbero Jiménez
+categories: [Generación de imágenes, Modelos de difusión]
 date: 2025-09-07
 toc: true
 toc-title: En este artículo

@@ -2,6 +2,7 @@
 title: "Análisis de o3"
 subtitle: "Revisamos los resultados publicados para el modelo o3, que algunos aclaman como la llegada de la AGI"
 author: Álvaro Barbero Jiménez
+categories: [LLM]
 date: 2024-12-27
 toc: true
 toc-title: En este artículo

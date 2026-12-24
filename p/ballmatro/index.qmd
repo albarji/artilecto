@@ -2,6 +2,7 @@
 title: "BaLLMatro"
 subtitle: "Expectativas infladas y pinchadas, benchmaxxing, y una nueva forma de poner a prueba a los LLM del estado del arte"
 author: Álvaro Barbero Jiménez
+categories: [LLM]
 date: 2025-12-30
 toc: true
 toc-title: En este artículo

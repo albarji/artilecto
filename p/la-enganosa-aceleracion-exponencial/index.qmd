@@ -2,6 +2,7 @@
 title: "La engañosa aceleración exponencial de la IA"
 subtitle: "Sobre cómo una aparente aceleración exponencial se basa en sucesivas mejoras sigmoidales y una mayor inversión"
 author: Álvaro Barbero Jiménez
+categories: [LLM, Historia de la IA]
 date: 2024-12-27
 toc: true
 toc-title: En este artículo

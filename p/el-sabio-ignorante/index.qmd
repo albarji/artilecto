@@ -2,6 +2,7 @@
 title: "El sabio-ignorante"
 subtitle: "¿El hombre que sabía demasiado? ¿O demasiado poco?"
 author: Álvaro Barbero Jiménez
+categories: [Batallitas, Filosofía]
 date: 2024-10-18
 toc: true
 toc-title: En este artículo

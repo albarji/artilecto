@@ -2,6 +2,7 @@
 title: "Modelos de difusión"
 subtitle: "Una revisión a los fundamentos de la tecnología detrás de las IAs de generación de imágenes y vídeos"
 author: Álvaro Barbero Jiménez
+categories: [Generación de imágenes, Modelos de difusión]
 date: 2024-11-03
 toc: true
 toc-title: En este artículo

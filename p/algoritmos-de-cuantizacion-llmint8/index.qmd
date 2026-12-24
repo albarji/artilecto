@@ -2,6 +2,7 @@
 title: "Algoritmos de cuantización: LLM.int8()"
 subtitle: "Revisamos las técnicas más básicas de cuantización de redes neuronales artificiales, y cómo refinando las mismas llegamos al algoritmo LLM.int8()"
 author: Álvaro Barbero Jiménez
+categories: [LLM, Optimización]
 date: 2024-12-08
 toc: true
 toc-title: En este artículo

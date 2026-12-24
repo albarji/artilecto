@@ -2,6 +2,7 @@
 title: "Flujos rectificados"
 subtitle: "Estudiamos en detalle una de las técnicas actuales para la generación de imágenes por IA"
 author: Álvaro Barbero Jiménez
+categories: [Generación de imágenes, Flujos rectificados]
 date: 2026-09-05
 toc: true
 toc-title: En este artículo

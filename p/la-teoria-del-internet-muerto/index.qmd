@@ -2,6 +2,7 @@
 title: "La teoría del internet muerto"
 subtitle: "¿Cómo ha cambiado internet desde sus inicios? ¿Cómo afrontaremos su eventual saturación de contenidos generados por IA?"
 author: Álvaro Barbero Jiménez
+categories: [Filosofía, WWW]
 date: 2025-08-14
 toc: true
 toc-title: En este artículo

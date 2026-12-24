@@ -2,6 +2,7 @@
 title: "Las llamas ya no son europeas"
 subtitle: "La prohibición de usar en la Unión Europea los últimos modelos multimodales Llama ha causado revuelo. ¿Qué nos estamos perdiendo en la UE? ¿Cuáles son los motivos reales detrás de esta prohibición?"
 author: Álvaro Barbero Jiménez
+categories: [LLM]
 date: 2024-09-29
 toc: true
 toc-title: En este artículo

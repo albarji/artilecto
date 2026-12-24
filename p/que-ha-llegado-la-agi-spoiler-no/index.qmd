@@ -2,6 +2,7 @@
 title: "¡Que ha llegado la AGI! (spoiler: no)"
 subtitle: "Una revisión histórica"
 author: Álvaro Barbero Jiménez
+categories: [LLM, Historia de la IA]
 date: 2024-12-27
 toc: true
 toc-title: En este artículo

@@ -2,6 +2,7 @@
 title: "El formato de datos bfloat16"
 subtitle: "Revisando cómo representamos los números en una máquina, y cómo funciona el formato de datos bfloat16 para redes neuronales."
 author: Álvaro Barbero Jiménez
+categories: [LLM, Optimización]
 date: 2024-09-12
 toc: true
 toc-title: En este artículo

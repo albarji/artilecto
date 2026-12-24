@@ -2,6 +2,7 @@
 title: "Los Shoggots y el efecto Waluigi"
 subtitle: "Desalineamiento emergente en LLMs"
 author: Álvaro Barbero Jiménez
+categories: [LLM]
 date: 2025-07-09
 toc: true
 toc-title: En este artículo

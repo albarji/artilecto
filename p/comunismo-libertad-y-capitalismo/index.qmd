@@ -2,6 +2,7 @@
 title: "Comunismo, libertad y capitalismo del software"
 subtitle: "MIT, Apache, BSD, GPL, .... sobre las diferencias licencias de software y cómo impactan en el mundo del desarrollo"
 author: Álvaro Barbero Jiménez
+categories: [Desarrollo de software]
 date: 2024-09-21
 toc: true
 toc-title: En este artículo

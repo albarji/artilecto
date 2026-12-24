@@ -3,6 +3,7 @@ title: "Capacidades y puntos flacos del desarrollo de software con agentes"
 subtitle: Borrador
 author: Álvaro Barbero Jiménez
 draft: true
+categories: [LLM, Agentes, Desarrollo de software]
 order: 1
 toc: true
 toc-title: En este artículo
