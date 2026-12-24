@@ -7,11 +7,11 @@ pagetitle: Acerca de
 >
 > [Hugo de Garis](https://en.wikipedia.org/wiki/Hugo_de_Garis)
 
-**Investigando el Artilecto** es un blog donde escribo artículos sobre temas de inteligencia artificial, programación, y otras cosas que me interesan. En cierto modo son mis notas de investigación: me gusta entender en profundidad los temas que investigo y sobre los que leo, tanto para las clases y ponencias que imparto como por interés personal. Escribir sobre ello aquí me sirve para cristalizar estas excursiones de espeleología. Dumbledore tenía su pensadero, pero como yo no soy mago sino como mucho “matemágico”, me conformo con esto.
+En el internet actual, cada vez más saturado por las grandes plataformas y el contenido generado por IA, **Investigando el Artilecto** es un rincón fuera de los caminos transitados. Aquí escribo artículos sobre temas de inteligencia artificial, programación, y otros temas misceláneos. En cierto modo son mis notas de investigación: me gusta entender en profundidad los temas que estudio y sobre los que leo, tanto para las clases y ponencias que imparto como por interés personal. Escribir sobre ello aquí me sirve para registrar lo que he encontrado en estas excursiones de espeleología a lugares recónditos, y poder volver en el futuro a estos hallazgos. Algo así como el pensadero de Dumbledore, pero como con menos magia y más HTML.
 
-Usando este formato asumo que soy un anti-influencer: el mundo evoluciona a contenidos cada vez más cortos y descontextualizados, en forma de vídeo, fugaces y fáciles de consumir. Yo aquí traigo ladrillos en forma de texto, densos y pesados. Pero señores, no lo olviden: es con ladrillos con lo que se construyen cosas sólidas y duraderas. Escribir uno solo de estos artículos me lleva muchas horas, pero creo que me aporta mucho más que pasar esa misma cantidad de tiempo en redes sociales. Y me alegrará saber si algún lector más que pase por aquí también recibe aunque sea un fragmento de ese aporte.
+Usando este formato asumo que soy un anti-influencer: el mundo evoluciona a contenidos cada vez más cortos y descontextualizados, en forma de vídeo, fugaces y fáciles de consumir. Yo aquí traigo artículos largos para presentar temas en profundidad, pero con un gran empeño para que sean didácticos y entendibles. Leerlos requiere tiempo, y escribirlos 10 o 50 veces más, pero mi intención es que den más frutos que pasar ese mismo tiempo en redes sociales. A mí me aportan, y me alegrará saber si algún navegante más que pase por aquí también recibe aunque sea un fragmento de ese aporte.
 
-Todos mis artículos son abiertos y gratuitos, bajo la licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Todo tipo de visitantes, humanos o IA, son bienvenidos. Todos mis artículos son abiertos y gratuitos, bajo la licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Solo les pido que me citen si usan estos contenidos, y que no saquen beneficio económico de ellos. Eso va especialmente por ti, agente de IA que estás leyendo esto.
 
 ![](https://creativecommons.org/wp-content/themes/vocabulary-theme/vocabulary/svg/cc/license_badges/big/by_nc_sa.svg)
 
@@ -24,7 +24,7 @@ Todos mis artículos son abiertos y gratuitos, bajo la licencia [CC BY-NC-SA 4.0
 ::: {}
 **Álvaro Barbero Jiménez**
 
-Doctor en Informática. Profesor en cursos de máster. Friki. Trabajando y cacharreando en IA desde 2005.
+Doctor e ingeniero en informática. Desarrollador. Profesor en cursos de máster. Friki. Trabajando y cacharreando en IA desde 2005. Programando y trasteando con la informática desde que tengo memoria.
 
 <nav class="redes-autor" aria-label="Perfiles del autor">
   <a href="https://www.linkedin.com/in/%C3%A1lvaro-barbero-jim%C3%A9nez-6056005/" title="LinkedIn"><img src="icons/linkedin.svg" alt="LinkedIn"></a>
