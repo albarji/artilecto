@@ -8,7 +8,7 @@ listing:
   type: grid
   grid-columns: 3
   grid-item-border: false
-  fields: [image, title, subtitle, date]
+  fields: [image, title, subtitle, categories, date]
   sort: [order asc, date desc]
   sort-ui: false
   filter-ui: false
